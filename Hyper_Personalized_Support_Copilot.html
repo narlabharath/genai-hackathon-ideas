@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyper-Personalized Support Co-pilot - GenAI Hackathon</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ========================================
+           MAIN CONTAINER & LAYOUT
+           ======================================== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #0078D4;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #444444;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #555555;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #444444;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #444444;
+        }
+
+        strong {
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           PAGE HEADER
+           ======================================== */
+        .page-header {
+            background: linear-gradient(135deg, #F9F9F9 0%, #FFFFFF 100%);
+            padding: 32px 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-header-content {
+            flex: 1;
+        }
+
+        .page-header-image {
+            max-width: 280px;
+            margin-left: 24px;
+        }
+
+        .page-header-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #666666;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        /* ========================================
+           PILL TAGS
+           ======================================== */
+        .pill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-tag.secondary {
+            background-color: #FF8C42;
+        }
+
+        .pill-tag.neutral {
+            background-color: #666666;
+        }
+
+        /* ========================================
+           METADATA ROW
+           ======================================== */
+        .metadata-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 16px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888888;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .metadata-value {
+            font-size: 15px;
+            color: #333333;
+            font-weight: 500;
+        }
+
+        /* ========================================
+           TABLE OF CONTENTS / NAVIGATION
+           ======================================== */
+        .toc {
+            background-color: #F3F3F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            border-left: 4px solid #00A3A3;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #00A3A3;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #0078D4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #00A3A3;
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        /* ========================================
+           CALLOUT BOXES
+           ======================================== */
+        .callout {
+            background-color: #F9F9F9;
+            border-left: 4px solid #00A3A3;
+            padding: 20px 24px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .callout h4 {
+            font-size: 18px;
+            color: #00A3A3;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .callout ul {
+            margin-left: 20px;
+        }
+
+        .callout.warning {
+            border-left-color: #FF8C42;
+            background-color: #FFF8F3;
+        }
+
+        .callout.warning h4 {
+            color: #FF8C42;
+        }
+
+        /* ========================================
+           METRIC CARDS
+           ======================================== */
+        .metric-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .metric-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .metric-card.highlight {
+            background-color: #FFF8F3;
+            border-color: #FF8C42;
+        }
+
+        .metric-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #888888;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 4px;
+        }
+
+        .metric-card.highlight .value {
+            color: #FF8C42;
+        }
+
+        .metric-card .description {
+            font-size: 13px;
+            color: #666666;
+        }
+
+        /* ========================================
+           TABLES
+           ======================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid #E0E0E0;
+            color: #444444;
+        }
+
+        tbody tr:hover {
+            background-color: #F9F9F9;
+        }
+
+        /* ========================================
+           CODE BLOCKS
+           ======================================== */
+        .code-block {
+            background-color: #F3F3F3;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333333;
+        }
+
+        .code-block code {
+            font-family: inherit;
+        }
+
+        /* ========================================
+           DIAGRAMS (Mermaid)
+           ======================================== */
+        .diagram {
+            margin: 32px 0;
+            padding: 24px;
+            background-color: #FAFAFA;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .diagram-caption {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           IMAGES
+           ======================================== */
+        .image-block {
+            margin: 24px auto;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .image-caption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           HIGHLIGHT SPAN
+           ======================================== */
+        .highlight {
+            background-color: #FFF8E1;
+            color: #333333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           BEFORE / AFTER COMPARISON
+           ======================================== */
+        .comparison {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .comparison-card {
+            flex: 1;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .comparison-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        .comparison-card.after h4 {
+            color: #00A3A3;
+        }
+
+        .comparison-card p {
+            font-size: 14px;
+            color: #555555;
+            margin: 0;
+        }
+
+        .comparison-card ul {
+            margin: 8px 0 0 20px;
+            font-size: 14px;
+        }
+
+        /* ========================================
+           SITE NAVIGATION
+           ======================================== */
+        .site-nav {
+            background-color: #FFFFFF;
+            border-bottom: 2px solid #E0E0E0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .site-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .site-nav-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0078D4;
+            text-decoration: none;
+            margin-right: 24px;
+        }
+
+        .site-nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .site-nav-link {
+            color: #555555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .site-nav-link:hover {
+            background-color: #F3F9FF;
+            color: #0078D4;
+        }
+
+        .site-nav-link.active {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 16px 0;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .breadcrumb a {
+            color: #0078D4;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Page Navigation */
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 48px;
+            padding: 24px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .nav-button:hover {
+            background-color: #005A9E;
+        }
+
+        .nav-button.secondary {
+            background-color: #00A3A3;
+        }
+
+        .nav-button.secondary:hover {
+            background-color: #008080;
+        }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .site-nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .site-nav-links {
+                gap: 8px;
+            }
+
+            .site-nav-link {
+                font-size: 13px;
+                padding: 5px 10px;
+            }
+
+            .page-navigation {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .page-header-image {
+                margin-left: 0;
+                margin-top: 16px;
+                max-width: 100%;
+            }
+
+            .comparison {
+                flex-direction: column;
+            }
+
+            .metric-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Site Navigation -->
+    <nav class="site-nav">
+        <div class="site-nav-container">
+            <a href="index.html" class="site-nav-title">GenAI Hackathon Use Cases</a>
+            <div class="site-nav-links">
+                <a href="index.html" class="site-nav-link">Overview</a>
+                <a href="Brand_Aware_Slide_Transformer.html" class="site-nav-link">Brand Slides</a>
+                <a href="Hyper_Personalized_Support_Copilot.html" class="site-nav-link active">Support Co-pilot</a>
+                <a href="Dynamic_Policy_Compliance_Assistant.html" class="site-nav-link">Policy Assistant</a>
+                <a href="Adaptive_Learning_Coach.html" class="site-nav-link">Learning Coach</a>
+                <a href="Adaptive_Ecommerce_Offer_Generator.html" class="site-nav-link">Offers & Copy</a>
+                <a href="Design_System_Code_Agent.html" class="site-nav-link">Design Agent</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Overview</a> ▸ Hyper-Personalized Support Co-pilot
+        </div>
+        
+        <!-- ========================================
+             PAGE HEADER
+             ======================================== -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1>Hyper-Personalized Support Co-pilot</h1>
+                <p class="tagline">An AI assistant for support teams that adapts its tone, policies, and escalation behavior per customer segment—and continuously tunes itself based on ticket outcomes.</p>
+                <div class="pill-tags">
+                    <span class="pill-tag">RAG</span>
+                    <span class="pill-tag">Agents</span>
+                    <span class="pill-tag secondary">SLM vs LLM</span>
+                    <span class="pill-tag">Prompt Evolution</span>
+                    <span class="pill-tag neutral">Evaluation</span>
+                </div>
+                <div class="metadata-row">
+                    <div class="metadata-item">
+                        <span class="metadata-label">Domain</span>
+                        <span class="metadata-value">Customer Support / CX</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Target Users</span>
+                        <span class="metadata-value">Support Agents, Team Leads, QA</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Difficulty</span>
+                        <span class="metadata-value">Intermediate</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Estimated Time</span>
+                        <span class="metadata-value">1-2 Days</span>
+                    </div>
+                </div>
+            </div>
+            <div class="page-header-image">
+                <img src="https://images.unsplash.com/photo-1556155092-8707de31f9c4?w=400&h=300&fit=crop" alt="Customer support agent providing assistance with headset and computer">
+            </div>
+        </div>
+
+        <!-- ========================================
+             TABLE OF CONTENTS
+             ======================================== -->
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#business-context">Business Context & Impact</a></li>
+                <li><a href="#ai-solution">AI Solution Overview</a></li>
+                <li><a href="#what-evolves">What Evolves? (Dynamic Behavior)</a></li>
+                <li><a href="#architecture">Architecture & Flow</a></li>
+                <li><a href="#hackathon-scope">Hackathon Scope & Tasks</a></li>
+                <li><a href="#data-evaluation">Data & Evaluation</a></li>
+                <li><a href="#risks">Risks & Simplifications</a></li>
+                <li><a href="#next-steps">Ownership & Next Steps</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             SECTION: BUSINESS CONTEXT & IMPACT
+             ======================================== -->
+        <div class="section" id="business-context">
+            <h2>Business Context & Impact</h2>
+            
+            <h3>Business Scenario</h3>
+            <p>Support teams handle a wide range of customers: high-value enterprise accounts, standard users, freemium users, and "at-risk" customers with ongoing issues. Today, agents manually adjust tone and generosity based on intuition and scattered policies—sometimes being overly strict with high-value customers or overcompensating with low-value accounts. Support playbooks exist, but are rarely followed consistently and rarely updated as customer behavior trends shift.</p>
+            
+            <p>A <strong>hyper-personalized support co-pilot</strong> sits in the agent's workflow, drafting replies and suggested actions that are automatically tuned to the customer's segment and evolving based on outcomes (resolution, escalation, CSAT). It doesn't just answer questions—it <span class="highlight">learns</span> which approach works best for each segment and updates its own prompts and behavior over time.</p>
+
+            <h3>Who Benefits?</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Frontline Support Agents (L1/L2)</strong></td>
+                        <td>Get segment-aware draft responses that match the customer's profile and needs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Support Team Leads & QA</strong></td>
+                        <td>Monitor consistency and quality across segments; see system improvements over time</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Head of Customer Support / CX</strong></td>
+                        <td>Improve resolution rates and CSAT scores through data-driven personalization</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Product / Success Teams</strong></td>
+                        <td>Reduce churn by proactively protecting high-value and at-risk accounts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Finance / Policy Teams</strong></td>
+                        <td>Enforce guardrails on refunds and credits while maintaining flexibility</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <h4>Business Impact</h4>
+                <ul>
+                    <li><strong>↑ First-contact resolution rate</strong> for key customer segments</li>
+                    <li><strong>↓ Unnecessary escalations</strong> and back-and-forth emails</li>
+                    <li><strong>↑ Consistency</strong> of responses vs defined support playbooks</li>
+                    <li><strong>Better proactive protection</strong> of high-value and at-risk accounts</li>
+                </ul>
+            </div>
+
+            <div class="metric-cards">
+                <div class="metric-card">
+                    <h4>Resolution Rate</h4>
+                    <div class="value">+10-15%</div>
+                    <p class="description">For high-value & at-risk segments</p>
+                </div>
+                <div class="metric-card highlight">
+                    <h4>Response Time</h4>
+                    <div class="value">-20%</div>
+                    <p class="description">Time to first meaningful response</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Policy Violations</h4>
+                    <div class="value">-15%</div>
+                    <p class="description">Over-promising or wrong refunds</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: AI SOLUTION OVERVIEW
+             ======================================== -->
+        <div class="section" id="ai-solution">
+            <h2>AI Solution Overview</h2>
+            
+            <h3>High-Level Description</h3>
+            <p>The co-pilot is an AI layer integrated into the support workflow that:</p>
+            
+            <ol>
+                <li><strong>Ingests</strong> a support ticket (subject, description, history)</li>
+                <li><strong>Looks up</strong> the customer profile and segment (e.g., High-value, Standard, Low-value, At-risk)</li>
+                <li><strong>Uses RAG</strong> to consult knowledge bases (FAQs, internal policy docs, prior solved tickets)</li>
+                <li><strong>Drafts a response</strong> whose tone, level of generosity, and escalation behavior are tuned to that segment using <span class="highlight">segment-specific prompts</span></li>
+                <li><strong>Observes outcomes</strong> (resolved, escalated, reopened, CSAT score) and periodically <span class="highlight">auto-tunes</span> the per-segment prompts and strategies</li>
+            </ol>
+
+            <h3>Training Themes Mapping</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Training Theme</th>
+                        <th>How This Idea Exercises It</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Model Trade-offs (SLM vs LLM)</strong></td>
+                        <td>SLM for intent classification / routing; LLM for complex answer synthesis and policy reasoning</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RAG (Retrieval)</strong></td>
+                        <td>Fetch relevant knowledge from FAQ, policy docs, and previous resolutions instead of relying only on parametric knowledge</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agents</strong></td>
+                        <td>Distinct agents: Intent classifier, Segment-aware Responder, Policy Checker, and a Prompt Tuner / Critic</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evaluation & Metrics</strong></td>
+                        <td>Ticket-level metrics (resolution vs escalation, policy compliance, quality scores) and segment-level metrics showing behavior changes after prompt updates</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================
+             SECTION: WHAT EVOLVES?
+             ======================================== -->
+        <div class="section" id="what-evolves">
+            <h2>What Evolves? (Dynamic Behavior)</h2>
+            
+            <h3>Evolving Elements</h3>
+            
+            <h4>Segment-Specific System Prompts / Playbooks</h4>
+            <ul>
+                <li><strong>High-value segment:</strong> More empathetic, more proactive, willing to offer partial refunds/credits within policy</li>
+                <li><strong>Standard segment:</strong> Neutral tone, stick more closely to standard SLA and policy</li>
+                <li><strong>Low-value or abusive segment:</strong> Firm boundaries, stricter adherence to policy, suggest self-service options first</li>
+                <li><strong>At-risk segment:</strong> Extra clarity, recap of previous issues, proactive reassurance, faster escalation path</li>
+            </ul>
+
+            <h4>Response Strategies / Templates</h4>
+            <ul>
+                <li>Whether to propose alternatives, ask for more details, or go straight to solution</li>
+                <li>Whether to suggest escalation or keep it at current tier</li>
+            </ul>
+
+            <h4>Routing & Model Choice (Optional)</h4>
+            <ul>
+                <li>For low-risk/simple intents → SLM-only pipeline</li>
+                <li>For ambiguous or high-risk tickets (billing disputes, legal topics) → route to LLM with stricter policy prompt</li>
+            </ul>
+
+            <h3>How It Learns & Updates</h3>
+            
+            <h4>Signals Feeding Evolution</h4>
+            <ul>
+                <li>Ticket resolution outcome (resolved / unresolved / escalated)</li>
+                <li>Customer reaction (CSAT rating, textual feedback)</li>
+                <li>Agent override (agent significantly edits or discards the AI draft)</li>
+            </ul>
+
+            <h4>Mechanism (Nightly Batch Job)</h4>
+            <p>For each segment, the system:</p>
+            <ol>
+                <li><strong>Aggregates recent tickets:</strong> prompt used → outcome</li>
+                <li><strong>Identifies failure patterns:</strong> low resolution rate, high escalation rate, frequent agent overrides</li>
+                <li><strong>Proposes edits</strong> to the segment's system prompt using a small LLM or rule engine:
+                    <ul>
+                        <li>"Always verify if this is a repeat issue before answering"</li>
+                        <li>"Provide two options: quick workaround and proper fix"</li>
+                        <li>"Add empathy phrase at the start for At-risk segment"</li>
+                    </ul>
+                </li>
+                <li><strong>Stores new prompt version:</strong> segment_prompt_v2, segment_prompt_v3, etc.</li>
+            </ol>
+
+            <h3>Observable Before/After Behavior</h3>
+            <div class="comparison">
+                <div class="comparison-card">
+                    <h4>Before Tuning (At-risk Segment)</h4>
+                    <p><strong>Behavior:</strong> Short, neutral replies that:</p>
+                    <ul>
+                        <li>Rarely acknowledge customer history</li>
+                        <li>Provide generic solutions</li>
+                        <li>Miss opportunities for proactive follow-up</li>
+                    </ul>
+                </div>
+                <div class="comparison-card after">
+                    <h4>After Tuning</h4>
+                    <p><strong>Improved behavior:</strong> Longer, more empathetic replies that:</p>
+                    <ul>
+                        <li>Acknowledge previous issues explicitly</li>
+                        <li>Summarize the problem clearly</li>
+                        <li>Offer clear resolution and follow-up plan</li>
+                        <li>Show measurable improvement on test tickets</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="callout">
+                <h4>Key Evolution Insight</h4>
+                <p>The system doesn't require manual playbook updates. Instead, it <strong>learns from outcomes</strong> which approaches work best for each segment and <span class="highlight">automatically adjusts its prompts</span> to improve resolution rates, reduce escalations, and maintain policy compliance.</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: ARCHITECTURE & FLOW
+             ======================================== -->
+        <div class="section" id="architecture">
+            <h2>Architecture & Flow</h2>
+            
+            <h3>System Modules</h3>
+            
+            <h4>Inputs</h4>
+            <ul>
+                <li><strong>Support ticket text:</strong> subject, description, prior conversation</li>
+                <li><strong>Customer metadata:</strong> segment, plan type, LTV, churn risk score (can be synthetic)</li>
+                <li><strong>Knowledge sources:</strong>
+                    <ul>
+                        <li>FAQ articles</li>
+                        <li>Internal policy docs (refund rules, SLAs, legal)</li>
+                        <li>Historical solved tickets (for similar issues)</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4>Core Components</h4>
+            <ol>
+                <li><strong>Intent Classifier (SLM):</strong> Classifies ticket into category (billing, technical issue, account, etc.) and urgency</li>
+                <li><strong>Segment Resolver:</strong> Looks up or computes the customer segment (High-value, Standard, etc.) via simple rule-based logic or small profile DB</li>
+                <li><strong>RAG Layer:</strong> Uses Azure AI Search on knowledge base (FAQ, internal docs) and optionally similar past tickets; retrieves top-k relevant docs/snippets</li>
+                <li><strong>Segment-Aware Responder (LLM / Agent):</strong> Builds a prompt that includes ticket summary, segment info, segment-specific system message, and retrieved snippets; generates draft reply + suggested actions</li>
+                <li><strong>Policy Compliance Checker (LLM / rule-based):</strong> Reviews draft against policy docs; flags violations and optionally corrects the reply</li>
+                <li><strong>Outcome Logger:</strong> Logs actual agent edits, final outcome (resolved? escalated?), and CSAT rating (synthetic)</li>
+                <li><strong>Prompt Tuner / Evolution Job:</strong> Periodically reads logs segmented by segment and category; identifies weaknesses; uses LLM to propose updated system prompts; stores new prompt version</li>
+            </ol>
+
+            <h4>Outputs</h4>
+            <ul>
+                <li>Draft support reply text + rationale (which policy/FAQ snippets were used)</li>
+                <li>Optionally, a confidence score or risk flag</li>
+            </ul>
+
+            <h3>End-to-End Flow Diagram</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph TB
+    Ticket[Support Ticket] --> Classifier[Intent Classifier<br/>SLM]
+    Classifier --> Segment[Segment<br/>Resolver]
+    Segment --> RAG[RAG Layer:<br/>Azure AI Search]
+    RAG --> Responder[Segment-Aware<br/>Responder LLM]
+    Responder --> PolicyCheck[Policy Compliance<br/>Checker]
+    PolicyCheck --> Agent[Human Agent<br/>Review & Approval]
+    Agent --> Logger[Outcome<br/>Logger]
+    Logger --> Tuner[Prompt Tuner<br/>Evolution Job]
+    Tuner -.Updates.-> SegmentPrompts[Segment-Specific<br/>Prompts Config]
+    SegmentPrompts -.Feeds.-> Responder
+    
+    KnowledgeBase[Knowledge Base:<br/>FAQ + Policy Docs] -.Indexed.-> RAG
+    
+    style Ticket fill:#E3F2FD
+    style Agent fill:#E8F5E9
+    style SegmentPrompts fill:#FFF8E1
+    style Tuner fill:#FFE0B2
+                </pre>
+                <p class="diagram-caption">Figure 1: Complete pipeline showing ticket processing, segment-aware response generation, and continuous prompt evolution loop</p>
+            </div>
+
+            <h3>Segment-Centered Evolution View</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph LR
+    SegmentS[Segment S<br/>e.g., At-risk] --> PromptV1[Segment Prompt<br/>v1]
+    PromptV1 --> Responses[Generated<br/>Responses]
+    Responses --> Outcomes[Ticket<br/>Outcomes]
+    Outcomes --> Metrics[Aggregated<br/>Metrics]
+    Metrics --> Tuner[Prompt<br/>Tuner]
+    Tuner --> PromptV2[Segment Prompt<br/>v2 Updated]
+    PromptV2 -.Next cycle.-> Responses
+    
+    Outcomes -.Resolution rate<br/>CSAT<br/>Agent edits.-> Metrics
+    
+    style SegmentS fill:#E3F2FD
+    style PromptV1 fill:#FFF8E1
+    style PromptV2 fill:#C8E6C9
+    style Tuner fill:#FFE0B2
+                </pre>
+                <p class="diagram-caption">Figure 2: Segment-specific evolution cycle showing how outcomes drive prompt improvements for each customer segment</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: HACKATHON SCOPE & TASKS
+             ======================================== -->
+        <div class="section" id="hackathon-scope">
+            <h2>Hackathon Scope & Tasks</h2>
+            
+            <h3>Hackathon MVP (1-2 Days)</h3>
+            <p>The <strong>minimal viable demonstration</strong> includes:</p>
+            
+            <ul>
+                <li><strong>Segments:</strong> Limit to 2-3 segments (e.g., High-value, Standard, At-risk)</li>
+                <li><strong>Categories:</strong> Limit to 1-2 ticket categories (e.g., billing issue + login issue)</li>
+                <li><strong>Data:</strong> Small synthetic or public ticket dataset subset (10-30 tickets) and simple knowledge base (FAQ + policy text)</li>
+            </ul>
+
+            <p><strong>Participants build:</strong></p>
+            <ul>
+                <li>A pipeline: Ticket → Segment-aware RAG + LLM → Draft reply</li>
+                <li>An <strong>evolution loop:</strong> After testing on a small labeled set of tickets, run a "prompt tuner" step that updates the per-segment system messages</li>
+                <li>A simple "before vs after" evaluation on held-out test tickets</li>
+            </ul>
+
+            <h3>Core Tasks for Participants</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Category</th>
+                        <th>Specific Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Azure OpenAI Setup</strong></td>
+                        <td>Connect to Azure OpenAI (SLM + LLM) for intent classification and response generation/rewriting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Segment Implementation</strong></td>
+                        <td>Implement simple segment lookup (dictionary / CSV)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RAG Development</strong></td>
+                        <td>Build RAG over a small FAQ/policy corpus</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prompt Management</strong></td>
+                        <td>Store segment-specific prompts in a config file (e.g., JSON or YAML)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evolution Mechanism</strong></td>
+                        <td>Implement one prompt evolution step: read outcomes log, use LLM/rules to update system prompt per segment, rerun responses and compare</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Stretch Goals</h3>
+            <div class="callout warning">
+                <h4>Advanced Features (Time Permitting)</h4>
+                <ul>
+                    <li><strong>Policy Checker step:</strong> Inspect replies against policy snippets and suggest changes</li>
+                    <li><strong>SLM-only path:</strong> Route simple tickets to SLM and complex ones to LLM; log latency and token usage comparisons</li>
+                    <li><strong>Simple UI:</strong> Build tiny web form to paste a ticket, choose a segment, and see AI reply before and after evolution</li>
+                    <li><strong>Multi-agent architecture:</strong> Separate planner, responder, and critic agents</li>
+                    <li><strong>Advanced metrics:</strong> Calculate resolution rate, CSAT scores, and policy adherence across segments</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: DATA & EVALUATION
+             ======================================== -->
+        <div class="section" id="data-evaluation">
+            <h2>Data & Evaluation</h2>
+            
+            <h3>Data Sources</h3>
+            
+            <h4>Ticket Data</h4>
+            <p>Use a small slice of a public support-ticket dataset or synthetic data with:</p>
+            <ul>
+                <li>Ticket subject, body, category</li>
+                <li><strong>Synthetic fields:</strong>
+                    <ul>
+                        <li>customer_segment (High-value / Standard / At-risk)</li>
+                        <li>outcome (resolved / escalated / reopened)</li>
+                        <li>CSAT score (e.g., 1-5)</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4>Knowledge Base</h4>
+            <ul>
+                <li>A handful of FAQ entries (Q-A pairs) for the chosen categories</li>
+                <li>A small <strong>policy doc</strong> containing:
+                    <ul>
+                        <li>Refund limits</li>
+                        <li>Escalation criteria</li>
+                        <li>Tone guidelines (e.g., required empathy phrases)</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4>Configuration</h4>
+            <div class="code-block">
+                <pre><code>// segment_prompts.json
+{
+  "high_value": {
+    "system_message": "You are a support assistant for high-value enterprise customers. Be empathetic, proactive, and willing to offer solutions within policy limits. Prioritize customer satisfaction.",
+    "version": "1.0"
+  },
+  "standard": {
+    "system_message": "You are a support assistant. Provide clear, helpful responses following standard procedures and SLAs.",
+    "version": "1.0"
+  },
+  "at_risk": {
+    "system_message": "You are a support assistant helping a customer with previous issues. Acknowledge their history, provide extra clarity, and offer proactive solutions to rebuild trust.",
+    "version": "1.0"
+  }
+}</code></pre>
+            </div>
+
+            <h3>Evaluation Approach</h3>
+            
+            <h4>Functional Evaluation</h4>
+            <ul>
+                <li>On a test set of tickets per segment:
+                    <ul>
+                        <li>Check if the AI reply uses relevant FAQ/policy content (e.g., mention of correct policy section)</li>
+                        <li>Check if response respects policy constraints (e.g., no over-refund)</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4>Evolution Evaluation</h4>
+            <ol>
+                <li>Freeze one version of per-segment prompts (v1), generate replies, log outcomes (synthetic scoring)</li>
+                <li>Run the tuner to produce v2 prompts</li>
+                <li>Regenerate replies and compare:
+                    <ul>
+                        <li>Better synthetic scores (resolution rate, policy adherence)</li>
+                        <li>Qualitative: more empathy for At-risk, more efficiency for Standard</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h4>Engineering Evaluation</h4>
+            <ul>
+                <li>Optionally log:
+                    <ul>
+                        <li>Average latency per ticket</li>
+                        <li>Token usage per model</li>
+                        <li>Compare SLM-only vs SLM+LLM approaches</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="callout">
+                <h4>Success Criteria</h4>
+                <ul>
+                    <li>✓ Same ticket produces different responses based on customer segment</li>
+                    <li>✓ After evolution, responses show measurable improvement in synthetic metrics</li>
+                    <li>✓ Policy compliance is maintained across all segments</li>
+                    <li>✓ Evolution mechanism updates prompts without manual intervention</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: RISKS & SIMPLIFICATIONS
+             ======================================== -->
+        <div class="section" id="risks">
+            <h2>Risks & Simplifications</h2>
+            
+            <h3>Risks & Complexity Hotspots</h3>
+            <div class="callout warning">
+                <h4>⚠️ Potential Challenges</h4>
+                <ul>
+                    <li><strong>Overcomplicating segmentation:</strong> Too many segments and outcome simulations</li>
+                    <li><strong>Evaluation complexity:</strong> Getting stuck on full-blown metrics and bandits instead of simple evaluation</li>
+                    <li><strong>Too many moving parts:</strong> Classifier + RAG + multi-prompt + tuner + policy checker may be overwhelming for available time</li>
+                    <li><strong>Data realism:</strong> Difficulty creating realistic synthetic outcomes and CSAT scores</li>
+                    <li><strong>Scope creep:</strong> Attempting production-level policy enforcement instead of demonstrating core concepts</li>
+                </ul>
+            </div>
+
+            <h3>Planned Simplifications for Hackathon</h3>
+            <ul>
+                <li><strong>Minimal segments:</strong> Use only ["high_value", "standard", "at_risk"]</li>
+                <li><strong>Small, fixed datasets:</strong> ~10-20 tickets per segment, 1-2 categories</li>
+                <li><strong>Single tuning pass:</strong>
+                    <ul>
+                        <li>Before: prompts = v1 (handwritten)</li>
+                        <li>After: prompts = v2 (updated by a single LLM call or simple rule logic)</li>
+                    </ul>
+                </li>
+                <li><strong>Simple policy checker:</strong> A few regex/rule checks + one optional LLM "sanity check"</li>
+                <li><strong>Synthetic outcomes:</strong> Manually assign or randomly generate outcome scores for demonstration</li>
+                <li><strong>Focus on core loop:</strong> Perfect the segment-aware response + one evolution cycle before adding complexity</li>
+            </ul>
+
+            <h3>Fit with Audience & Training</h3>
+            <div class="callout">
+                <h4>Strong Training Alignment</h4>
+                <p>This use case provides:</p>
+                <ul>
+                    <li><strong>Natural enterprise pattern:</strong> Real-world support co-pilot scenario</li>
+                    <li><strong>RAG demonstration:</strong> Clear use of retrieval over FAQ/policy documents</li>
+                    <li><strong>Segment-based personalization:</strong> Practical example of context-aware prompt design</li>
+                    <li><strong>Simple evolution loop:</strong> Uses outcomes to tune prompts automatically</li>
+                    <li><strong>SLM vs LLM comparison:</strong> Natural opportunities to compare model performance and trade-offs</li>
+                    <li><strong>Evaluation focus:</strong> Multiple evaluation approaches (functional, evolution, engineering)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: OWNERSHIP & NEXT STEPS
+             ======================================== -->
+        <div class="section" id="next-steps">
+            <h2>Ownership & Next Steps</h2>
+            
+            <h3>Internal Ownership</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Responsibilities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Content Owner</strong></td>
+                        <td>
+                            • Prepare synthetic ticket examples<br>
+                            • Create FAQ/policy docs for 1-2 categories<br>
+                            • Define 2-3 segment personas & basic playbooks
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tech Owner</strong></td>
+                        <td>
+                            • Provide starter code for Azure OpenAI calls<br>
+                            • Implement simple RAG (even if just in-memory lookups)<br>
+                            • Create templates for loading/storing segment prompts & outcomes
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Prep Work Before Hackathon</h3>
+            <ul>
+                <li>Deploy required models in Azure:
+                    <ul>
+                        <li>1 SLM (for classifiers, e.g., gpt-4o-mini)</li>
+                        <li>1 LLM (for responses & tuning, e.g., gpt-4o)</li>
+                    </ul>
+                </li>
+                <li>Prepare small JSON/CSV dataset for tickets with synthetic segments and outcomes</li>
+                <li>Create simple FAQ / policy documents (5-10 entries each)</li>
+                <li>Build initial segment prompt config JSON with v1 prompts for each segment</li>
+                <li>Document expected input/output format and evaluation criteria</li>
+            </ul>
+
+            <h3>Post-Hackathon Potential</h3>
+            <div class="callout">
+                <h4>Future Applications</h4>
+                <ul>
+                    <li><strong>Internal support-co-pilot pattern:</strong> Evolve into production support tool for internal teams</li>
+                    <li><strong>Training example:</strong> Canonical demonstration for:
+                        <ul>
+                            <li>Segment-based personalization</li>
+                            <li>RAG + agents architecture</li>
+                            <li>Prompt evolution from feedback loops</li>
+                        </ul>
+                    </li>
+                    <li><strong>Cross-domain adaptation:</strong> Apply pattern to sales, HR, or other customer-facing domains</li>
+                    <li><strong>Advanced features:</strong> Real-time learning, A/B testing of prompts, integration with CRM systems</li>
+                </ul>
+            </div>
+
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=480&h=320&fit=crop" alt="Support team members collaborating and reviewing customer service metrics on screens">
+                <p class="image-caption">Support teams leveraging AI co-pilot to deliver personalized, segment-aware customer service at scale</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             PAGE NAVIGATION
+             ======================================== -->
+        <div class="page-navigation">
+            <a href="Brand_Aware_Slide_Transformer.html" class="nav-button secondary">← Previous: Brand Slides</a>
+            <a href="index.html" class="nav-button">Back to Overview</a>
+            <a href="Dynamic_Policy_Compliance_Assistant.html" class="nav-button secondary">Next: Policy Assistant →</a>
+        </div>
+
+        <!-- ========================================
+             FOOTER
+             ======================================== -->
+        <div style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E0E0E0; color: #888888; font-size: 14px;">
+            <strong>Use Case:</strong> Hyper-Personalized Support Co-pilot | <strong>Last Updated:</strong> November 2025
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         MERMAID INITIALIZATION
+         ======================================== -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+
+</body>
+</html>

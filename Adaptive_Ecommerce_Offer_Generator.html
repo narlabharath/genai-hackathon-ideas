@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive E-commerce / CRM Offer & Copy Generator - GenAI Hackathon</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ========================================
+           MAIN CONTAINER & LAYOUT
+           ======================================== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #0078D4;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #444444;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #555555;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #444444;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #444444;
+        }
+
+        strong {
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           PAGE HEADER
+           ======================================== */
+        .page-header {
+            background: linear-gradient(135deg, #F9F9F9 0%, #FFFFFF 100%);
+            padding: 32px 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-header-content {
+            flex: 1;
+        }
+
+        .page-header-image {
+            max-width: 280px;
+            margin-left: 24px;
+        }
+
+        .page-header-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #666666;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        /* ========================================
+           PILL TAGS
+           ======================================== */
+        .pill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-tag.secondary {
+            background-color: #FF8C42;
+        }
+
+        .pill-tag.neutral {
+            background-color: #666666;
+        }
+
+        /* ========================================
+           METADATA ROW
+           ======================================== */
+        .metadata-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 16px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888888;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .metadata-value {
+            font-size: 15px;
+            color: #333333;
+            font-weight: 500;
+        }
+
+        /* ========================================
+           TABLE OF CONTENTS / NAVIGATION
+           ======================================== */
+        .toc {
+            background-color: #F3F3F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            border-left: 4px solid #00A3A3;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #00A3A3;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #0078D4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #00A3A3;
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        /* ========================================
+           CALLOUT BOXES
+           ======================================== */
+        .callout {
+            background-color: #F9F9F9;
+            border-left: 4px solid #00A3A3;
+            padding: 20px 24px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .callout h4 {
+            font-size: 18px;
+            color: #00A3A3;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .callout ul {
+            margin-left: 20px;
+        }
+
+        .callout.warning {
+            border-left-color: #FF8C42;
+            background-color: #FFF8F3;
+        }
+
+        .callout.warning h4 {
+            color: #FF8C42;
+        }
+
+        /* ========================================
+           METRIC CARDS
+           ======================================== */
+        .metric-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .metric-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .metric-card.highlight {
+            background-color: #FFF8F3;
+            border-color: #FF8C42;
+        }
+
+        .metric-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #888888;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 4px;
+        }
+
+        .metric-card.highlight .value {
+            color: #FF8C42;
+        }
+
+        .metric-card .description {
+            font-size: 13px;
+            color: #666666;
+        }
+
+        /* ========================================
+           TABLES
+           ======================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid #E0E0E0;
+            color: #444444;
+        }
+
+        tbody tr:hover {
+            background-color: #F9F9F9;
+        }
+
+        /* ========================================
+           CODE BLOCKS
+           ======================================== */
+        .code-block {
+            background-color: #F3F3F3;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333333;
+        }
+
+        .code-block code {
+            font-family: inherit;
+        }
+
+        /* ========================================
+           DIAGRAMS (Mermaid)
+           ======================================== */
+        .diagram {
+            margin: 32px 0;
+            padding: 24px;
+            background-color: #FAFAFA;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .diagram-caption {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           IMAGES
+           ======================================== */
+        .image-block {
+            margin: 24px auto;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .image-caption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           HIGHLIGHT SPAN
+           ======================================== */
+        .highlight {
+            background-color: #FFF8E1;
+            color: #333333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           BEFORE / AFTER COMPARISON
+           ======================================== */
+        .comparison {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .comparison-card {
+            flex: 1;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .comparison-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        .comparison-card.after h4 {
+            color: #00A3A3;
+        }
+
+        .comparison-card p {
+            font-size: 14px;
+            color: #555555;
+            margin-bottom: 8px;
+        }
+
+        .comparison-card ul {
+            margin: 8px 0 0 20px;
+            font-size: 14px;
+        }
+
+        /* ========================================
+           SITE NAVIGATION
+           ======================================== */
+        .site-nav {
+            background-color: #FFFFFF;
+            border-bottom: 2px solid #E0E0E0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .site-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .site-nav-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0078D4;
+            text-decoration: none;
+            margin-right: 24px;
+        }
+
+        .site-nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .site-nav-link {
+            color: #555555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .site-nav-link:hover {
+            background-color: #F3F9FF;
+            color: #0078D4;
+        }
+
+        .site-nav-link.active {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 16px 0;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .breadcrumb a {
+            color: #0078D4;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Page Navigation */
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 48px;
+            padding: 24px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .nav-button:hover {
+            background-color: #005A9E;
+        }
+
+        .nav-button.secondary {
+            background-color: #00A3A3;
+        }
+
+        .nav-button.secondary:hover {
+            background-color: #008080;
+        }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .site-nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .site-nav-links {
+                gap: 8px;
+            }
+
+            .site-nav-link {
+                font-size: 13px;
+                padding: 5px 10px;
+            }
+
+            .page-navigation {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .page-header-image {
+                margin-left: 0;
+                margin-top: 16px;
+                max-width: 100%;
+            }
+
+            .comparison {
+                flex-direction: column;
+            }
+
+            .metric-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Site Navigation -->
+    <nav class="site-nav">
+        <div class="site-nav-container">
+            <a href="index.html" class="site-nav-title">GenAI Hackathon Use Cases</a>
+            <div class="site-nav-links">
+                <a href="index.html" class="site-nav-link">Overview</a>
+                <a href="Brand_Aware_Slide_Transformer.html" class="site-nav-link">Brand Slides</a>
+                <a href="Hyper_Personalized_Support_Copilot.html" class="site-nav-link">Support Co-pilot</a>
+                <a href="Dynamic_Policy_Compliance_Assistant.html" class="site-nav-link">Policy Assistant</a>
+                <a href="Adaptive_Learning_Coach.html" class="site-nav-link">Learning Coach</a>
+                <a href="Adaptive_Ecommerce_Offer_Generator.html" class="site-nav-link active">Offers & Copy</a>
+                <a href="Design_System_Code_Agent.html" class="site-nav-link">Design Agent</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Overview</a> ▸ Adaptive E-commerce / CRM Offer & Copy Generator
+        </div>
+        
+        <!-- ========================================
+             PAGE HEADER
+             ======================================== -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1>Adaptive E-commerce / CRM Offer & Copy Generator</h1>
+                <p class="tagline">An AI system that generates personalized product offers and marketing copy, and automatically tunes its prompts and retrieval strategy per customer segment based on engagement signals.</p>
+                <div class="pill-tags">
+                    <span class="pill-tag">Recommenders</span>
+                    <span class="pill-tag">RAG</span>
+                    <span class="pill-tag secondary">SLM vs LLM</span>
+                    <span class="pill-tag">Bandit-Style Evolution</span>
+                    <span class="pill-tag neutral">Evaluation</span>
+                </div>
+                <div class="metadata-row">
+                    <div class="metadata-item">
+                        <span class="metadata-label">Domain</span>
+                        <span class="metadata-value">E-commerce / CRM / Marketing</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Target Users</span>
+                        <span class="metadata-value">Growth Teams, Marketing, Sales</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Difficulty</span>
+                        <span class="metadata-value">Intermediate</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Estimated Time</span>
+                        <span class="metadata-value">1-2 Days</span>
+                    </div>
+                </div>
+            </div>
+            <div class="page-header-image">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop" alt="E-commerce marketing dashboard with analytics and customer engagement">
+            </div>
+        </div>
+
+        <!-- ========================================
+             TABLE OF CONTENTS
+             ======================================== -->
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#business-context">Business Context & Impact</a></li>
+                <li><a href="#ai-solution">AI Solution Overview</a></li>
+                <li><a href="#what-evolves">What Evolves? (Dynamic Behavior)</a></li>
+                <li><a href="#architecture">Architecture & Flow</a></li>
+                <li><a href="#hackathon-scope">Hackathon Scope & Tasks</a></li>
+                <li><a href="#data-evaluation">Data & Evaluation</a></li>
+                <li><a href="#risks">Risks & Simplifications</a></li>
+                <li><a href="#next-steps">Ownership & Next Steps</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             SECTION: BUSINESS CONTEXT & IMPACT
+             ======================================== -->
+        <div class="section" id="business-context">
+            <h2>Business Context & Impact</h2>
+            
+            <h3>Business Scenario</h3>
+            <p>Marketing and growth teams send countless campaigns: email offers, in-app banners, recommendations on the website. Today, a lot of segmentation is static ("send this template to all Gold customers") and copy is manually A/B tested. As behavior shifts (seasonality, product launches, macro changes), old templates go stale.</p>
+            
+            <p>An <strong>Adaptive Offer & Copy Generator</strong> uses customer segments, basic behavioral data, and a product catalog to propose offers and personalized copy. Crucially, it <span class="highlight">learns which style works best for each segment over time</span>: tone, structure, call-to-action, even which products to highlight. It automatically updates its own prompt templates and retrieval biases per segment based on click/engagement signals, instead of relying on manual copy iterations.</p>
+
+            <h3>Who Benefits?</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Growth / CRM Teams</strong></td>
+                        <td>Automated generation of personalized campaign copy with continuous optimization</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Product Marketing Managers</strong></td>
+                        <td>Data-driven insights into which messaging resonates with specific segments</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sales / Account Teams</strong></td>
+                        <td>Personalized outbound sequences that adapt to prospect behavior</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Revenue & Growth Leadership</strong></td>
+                        <td>Higher conversion rates and better campaign ROI</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data / Analytics Teams</strong></td>
+                        <td>Rich engagement signals and segment-specific performance insights</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <h4>Business Impact</h4>
+                <ul>
+                    <li><strong>Higher engagement:</strong> Improved click-through rate (CTR) and conversion on campaigns</li>
+                    <li><strong>Better relevance:</strong> More appropriate product/feature recommendations per segment</li>
+                    <li><strong>Reduced manual effort:</strong> Less time spent writing and maintaining dozens of copy variants</li>
+                    <li><strong>Faster adaptation:</strong> Quick reaction to customer behavior changes without full re-campaigning</li>
+                </ul>
+            </div>
+
+            <div class="metric-cards">
+                <div class="metric-card highlight">
+                    <h4>CTR Uplift</h4>
+                    <div class="value">+10-20%</div>
+                    <p class="description">On selected segments</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Conversion Uplift</h4>
+                    <div class="value">+5-10%</div>
+                    <p class="description">For promoted products</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Manual Variants</h4>
+                    <div class="value">-50%</div>
+                    <p class="description">Reduction in copy maintenance</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: AI SOLUTION OVERVIEW
+             ======================================== -->
+        <div class="section" id="ai-solution">
+            <h2>AI Solution Overview</h2>
+            
+            <h3>High-Level Description</h3>
+            <p>This system is a <strong>segment-aware recommender + LLM copywriter</strong> that:</p>
+            
+            <ol>
+                <li><strong>Ingests customer segment info</strong> (new user, loyal, lapsed, deal-seeker, enterprise, etc.) and behavioral signals (recent views/purchases)</li>
+                <li><strong>Selects candidate products</strong> or features to promote (via a simple recommender or rule engine)</li>
+                <li><strong>Uses segment-specific prompt templates</strong> to generate subject lines and body copy for an email, notification, or in-app message</li>
+                <li><strong>Logs engagement outcomes</strong> (opens/clicks/conversions, simulated for the hackathon) per segment and template variant</li>
+                <li><strong>Periodically updates prompts</strong> and retrieval biases per segment using a bandit-like approach or a small "prompt tuner" loop</li>
+            </ol>
+
+            <h3>Training Themes Mapping</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Training Theme</th>
+                        <th>How This Idea Exercises It</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Recommenders / Retrieval</strong></td>
+                        <td>Retrieve candidate products or content items from catalog based on user behavior</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SLM vs LLM</strong></td>
+                        <td>SLM for segment classification and rule-based routing; LLM for rich copy generation and tone adaptation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RAG (Lightweight)</strong></td>
+                        <td>Use product descriptions and metadata as retrieved grounding content for the LLM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agents</strong></td>
+                        <td>Recommendation Agent, Copy Generation Agent, Feedback / Prompt Tuner Agent</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evaluation & Metrics</strong></td>
+                        <td>Simulated CTR/conversion per segment, before vs after template evolution</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================
+             SECTION: WHAT EVOLVES?
+             ======================================== -->
+        <div class="section" id="what-evolves">
+            <h2>What Evolves? (Dynamic Behavior)</h2>
+            
+            <h3>Evolving Elements</h3>
+            
+            <h4>1. Segment-Specific Prompt Templates</h4>
+            <p>For each segment, the base system message + example structure of the message:</p>
+            <ul>
+                <li><strong>New users:</strong> Welcoming tone, simple intro, one clear CTA</li>
+                <li><strong>Loyal users:</strong> "Thank you" tone, emphasis on exclusivity, loyalty perks</li>
+                <li><strong>Deal-seekers:</strong> Highlight discounts, urgency wording, multiple offers</li>
+                <li><strong>Enterprise:</strong> Value/ROI language, case-study snippets, invitations to demos</li>
+            </ul>
+
+            <h4>2. Tone and Framing</h4>
+            <ul>
+                <li><strong>Urgency level:</strong> "Limited time" vs neutral language</li>
+                <li><strong>Detail amount:</strong> Short & punchy vs more detailed story</li>
+                <li><strong>Benefits emphasis:</strong> Price vs quality vs reliability focus</li>
+            </ul>
+
+            <h4>3. Retrieval / Recommendation Bias</h4>
+            <p>For certain segments, bias toward:</p>
+            <ul>
+                <li>Discounted items</li>
+                <li>New arrivals</li>
+                <li>High-margin products</li>
+                <li>Features relevant to past behavior (recent category interest)</li>
+            </ul>
+
+            <h3>How It Learns & Updates</h3>
+            
+            <h4>Signals Feeding Evolution</h4>
+            <p>Per-campaign and per-segment:</p>
+            <ul>
+                <li><strong>Open rate / click-through:</strong> Simulated in hackathon</li>
+                <li><strong>Conversion signals:</strong> "Added to cart" or purchase (also simulated)</li>
+                <li><strong>Explicit feedback (optional):</strong> "Not interested", "Too many emails"</li>
+            </ul>
+
+            <h4>Mechanism: Bandit or Heuristic Tuner</h4>
+            <p>The system maintains <strong>multiple prompt variants per segment</strong> (e.g., A/B/C templates):</p>
+            <ol>
+                <li><strong>For each send (simulated):</strong> Assign a prompt variant to current user based on exploration vs exploitation strategy</li>
+                <li><strong>Log performance:</strong> Track metrics (e.g., click=1, no click=0) per template variant</li>
+                <li><strong>Periodically recompute:</strong>
+                    <ul>
+                        <li>Calculate scores for each template per segment</li>
+                        <li>Increase usage of higher-performing templates, reduce or retire poor performers</li>
+                        <li>Optionally call LLM to <strong>synthesize a new template</strong> from winner traits and add as "variant C" (evolution through generation)</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Observable Before/After Behavior</h3>
+            <div class="comparison">
+                <div class="comparison-card">
+                    <h4>Before Evolution (Standard Segment)</h4>
+                    <p><strong>Template Copy:</strong></p>
+                    <div class="code-block">
+                        <pre><code>Subject: Check out our latest offers
+Body: We have exciting new deals on electronics. 
+Browse our selection and find something perfect 
+for you today.</code></pre>
+                    </div>
+                    <p><strong>Performance:</strong></p>
+                    <ul>
+                        <li>Generic, formal copy</li>
+                        <li>Low click rates (simulated: 2.5%)</li>
+                        <li>No personalization based on recent behavior</li>
+                    </ul>
+                </div>
+                <div class="comparison-card after">
+                    <h4>After Evolution (Learned from Signals)</h4>
+                    <p><strong>Adapted Template Copy:</strong></p>
+                    <div class="code-block">
+                        <pre><code>Subject: Save on laptops you viewed last week
+Body: Still thinking about that Dell XPS? We've got 
+a special price just for you – see your picks and 
+save 15% today only.</code></pre>
+                    </div>
+                    <p><strong>Performance:</strong></p>
+                    <ul>
+                        <li>Shorter, more concrete CTAs</li>
+                        <li>Improved click rates (simulated: 5.8%)</li>
+                        <li>References specific recent behavior</li>
+                        <li><strong>+130% uplift in engagement</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="callout">
+                <h4>Key Evolution Insight</h4>
+                <p>The system doesn't just generate copy—it <span class="highlight">learns which copy style performs best</span> for each customer segment. By automatically tuning prompt templates based on engagement signals, it continuously improves relevance and conversion without manual A/B testing overhead.</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: ARCHITECTURE & FLOW
+             ======================================== -->
+        <div class="section" id="architecture">
+            <h2>Architecture & Flow</h2>
+            
+            <h3>System Modules</h3>
+            
+            <h4>Inputs</h4>
+            <ul>
+                <li><strong>Customer data:</strong>
+                    <ul>
+                        <li>Segment label (e.g., "new", "loyal", "deal_seeker")</li>
+                        <li>Basic behavior: last category viewed, recent purchase(s), recency</li>
+                    </ul>
+                </li>
+                <li><strong>Product catalog:</strong> Product IDs, names, descriptions, category, price, discount flag</li>
+                <li><strong>Prompt config:</strong> Per-segment prompt templates and variant definitions</li>
+                <li><strong>Engagement logs:</strong> For each send—segment, template variant, outcome (open/click/convert)</li>
+            </ul>
+
+            <h4>Core Components</h4>
+            <ol>
+                <li><strong>Segment Resolver / Classifier:</strong> Given user attributes, assigns a segment label (simple rule engine for hackathon)</li>
+                
+                <li><strong>Candidate Selector (Recommender / Rule-based):</strong> Picks 3-5 products or features to highlight based on segment, recent behavior, and business rules</li>
+                
+                <li><strong>Context Retriever:</strong> Retrieves product details (titles, descriptions, prices) and optionally brand/voice guidelines</li>
+                
+                <li><strong>Segment-Aware Copy Generator (LLM / Agent):</strong> Builds prompt with segment info, chosen template variant, and context; generates subject line, body copy, and CTA text</li>
+                
+                <li><strong>Outcome Simulator / Logger:</strong> For hackathon, simulates open/click behavior per segment & template using stochastic model; logs segment, template ID, products, outcomes</li>
+                
+                <li><strong>Prompt & Retrieval Tuner:</strong> Periodically analyzes logs to compute performance metrics per segment × template variant; adjusts template usage probabilities and retrieval biases; optionally uses LLM to generate new variants</li>
+            </ol>
+
+            <h4>Outputs</h4>
+            <ul>
+                <li>Generated offers & copy (for email, notifications, or web promo slot)</li>
+                <li>Updated configuration for per-segment templates and/or retrieval biases</li>
+                <li>Performance analytics per segment and template variant</li>
+            </ul>
+
+            <h3>Offer Generation Workflow</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph TB
+    Customer[Customer:<br/>Segment + Behavior] --> Resolver[Segment Resolver:<br/>Classify]
+    
+    Resolver --> Selector[Candidate Selector:<br/>Pick Products]
+    
+    Catalog[(Product<br/>Catalog)] -.Products.-> Selector
+    
+    Selector --> Retriever[Context Retriever:<br/>Product Details]
+    
+    Templates[(Segment-Specific<br/>Templates)] -.Template Variant.-> Generator[Copy Generator:<br/>LLM Agent]
+    
+    Retriever --> Generator
+    Resolver -.Segment Info.-> Generator
+    
+    Generator --> Offer[Personalized<br/>Offer Message]
+    
+    Offer --> Logger[Outcome<br/>Logger]
+    Logger --> Outcomes[(Engagement<br/>Logs)]
+    
+    Outcomes --> Tuner[Prompt &<br/>Retrieval Tuner]
+    Tuner -.Updates.-> Templates
+    
+    style Customer fill:#E3F2FD
+    style Catalog fill:#FFF8E1
+    style Templates fill:#FFE0B2
+    style Offer fill:#E8F5E9
+    style Outcomes fill:#F3F3F3
+                </pre>
+                <p class="diagram-caption">Figure 1: Complete offer generation workflow showing how customer data flows through the system and feedback loops back to improve templates</p>
+            </div>
+
+            <h3>Bandit / Evolution Loop (Per Segment)</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph LR
+    TemplatesABC[Templates A/B/C<br/>for Segment] --> Serve[Served to<br/>Users]
+    
+    Serve --> Interactions[User<br/>Interactions]
+    
+    Interactions --> Outcomes[Engagement<br/>Outcomes:<br/>Clicks, Conversions]
+    
+    Outcomes --> Bandit[Bandit / Tuner:<br/>Compute Performance]
+    
+    Bandit --> Updated[Updated Template<br/>Probabilities]
+    
+    Updated -.Exploit Best.-> TemplatesABC
+    
+    Bandit -.Optional.-> NewVariant[Generate<br/>New Variant D]
+    NewVariant -.Add.-> TemplatesABC
+    
+    style TemplatesABC fill:#E3F2FD
+    style Outcomes fill:#FFF8E1
+    style Bandit fill:#FFE0B2
+    style Updated fill:#C8E6C9
+    style NewVariant fill:#E8F5E9
+                </pre>
+                <p class="diagram-caption">Figure 2: Bandit-style evolution loop showing how template variants compete and the best performers are amplified</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: HACKATHON SCOPE & TASKS
+             ======================================== -->
+        <div class="section" id="hackathon-scope">
+            <h2>Hackathon Scope & Tasks</h2>
+            
+            <h3>Hackathon MVP (1-2 Days)</h3>
+            <p>Scope this small but meaningful:</p>
+            
+            <h4>Segments</h4>
+            <ul>
+                <li><code>NEW_USER</code>: First-time visitors or recent signups</li>
+                <li><code>LOYAL</code>: Repeat customers with high purchase history</li>
+                <li><code>DEAL_SEEKER</code>: Price-sensitive, discount-driven shoppers</li>
+            </ul>
+
+            <h4>Product Catalog</h4>
+            <p>20-50 synthetic products, each with:</p>
+            <ul>
+                <li>Product ID, name, category</li>
+                <li>Price and optional discount flag</li>
+                <li>Short description</li>
+            </ul>
+
+            <h4>Templates</h4>
+            <p>2 prompt variants per segment at start (A/B)</p>
+
+            <h4>Teams Implement</h4>
+            <ul>
+                <li><strong>Single end-to-end generation flow:</strong>
+                    <ul>
+                        <li>Input: User + segment + simple behavior</li>
+                        <li>Output: Subject + body copy + suggested products</li>
+                    </ul>
+                </li>
+                <li><strong>Evolution loop:</strong>
+                    <ul>
+                        <li>Simulate e.g. 100 "sends" per segment</li>
+                        <li>Log outcomes per template variant</li>
+                        <li>Update which template is preferred per segment based on performance</li>
+                    </ul>
+                </li>
+                <li><strong>Before vs after demonstration:</strong> Show how template usage or content changed per segment after tuning</li>
+            </ul>
+
+            <h3>Core Tasks for Participants</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Category</th>
+                        <th>Specific Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Segment Assignment</strong></td>
+                        <td>Implement simple rules to classify users into segments</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Candidate Selection</strong></td>
+                        <td>Implement product selection from catalog based on segment and behavior</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Copy Generation</strong></td>
+                        <td>Implement LLM-based generation using segment, template variant, and product context</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bandit Tuner</strong></td>
+                        <td>Implement simple bandit (epsilon-greedy or "pick max average reward" after simulation)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evaluation Script</strong></td>
+                        <td>Compare metrics per segment & template before vs after tuning</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Stretch Goals</h3>
+            <div class="callout warning">
+                <h4>Advanced Features (Time Permitting)</h4>
+                <ul>
+                    <li><strong>Multi-channel output:</strong> Generate copy for email subject/body + in-app banner + SMS-style short text</li>
+                    <li><strong>Brand-voice RAG:</strong> Add retrieval over a style guide for consistency</li>
+                    <li><strong>Fine-grained product retrieval:</strong> Shift biases (new arrivals vs discount) automatically based on segment performance</li>
+                    <li><strong>Tiny UI:</strong> Build interface to select segment, generate offer, show simulated reaction and updated stats</li>
+                    <li><strong>LLM-generated variants:</strong> Use LLM to synthesize new template variants from top performers</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: DATA & EVALUATION
+             ======================================== -->
+        <div class="section" id="data-evaluation">
+            <h2>Data & Evaluation</h2>
+            
+            <h3>Data Sources</h3>
+            
+            <h4>Product Catalog (Synthetic or Public Subset)</h4>
+            <p>For hackathon, simplest is synthetic:</p>
+            <div class="code-block">
+                <pre><code>// products.json
+[
+  {
+    "id": "prod_001",
+    "name": "Dell XPS 15 Laptop",
+    "category": "Laptops",
+    "price": 1499.99,
+    "discount": 0.15,
+    "description": "Premium ultrabook with 4K display and long battery life"
+  },
+  {
+    "id": "prod_002",
+    "name": "Sony WH-1000XM5 Headphones",
+    "category": "Headphones",
+    "price": 399.99,
+    "discount": 0.0,
+    "description": "Industry-leading noise cancelling with exceptional sound quality"
+  },
+  // ... 20-50 products
+]</code></pre>
+            </div>
+
+            <h4>User Segment Data</h4>
+            <p>Simulated users with:</p>
+            <ul>
+                <li>Segment label (NEW_USER, LOYAL, DEAL_SEEKER)</li>
+                <li>Last viewed category</li>
+                <li>Basic recency/frequency measures if desired</li>
+            </ul>
+
+            <h4>Engagement Model</h4>
+            <p>Hard-coded or sampled probabilities of click given:</p>
+            <ul>
+                <li>Segment type</li>
+                <li>Template variant used</li>
+                <li>Alignment between promoted products and user's category interest</li>
+            </ul>
+            
+            <div class="code-block">
+                <pre><code>// Simple engagement model (example)
+click_probability = {
+  ('NEW_USER', 'template_A'): 0.025,
+  ('NEW_USER', 'template_B'): 0.018,
+  ('LOYAL', 'template_A'): 0.045,
+  ('LOYAL', 'template_B'): 0.062,
+  ('DEAL_SEEKER', 'template_A'): 0.038,
+  ('DEAL_SEEKER', 'template_B'): 0.071,
+}</code></pre>
+            </div>
+
+            <h3>Evaluation Approach</h3>
+            
+            <h4>Functional Evaluation</h4>
+            <p>Are offers:</p>
+            <ul>
+                <li><strong>Reasonable:</strong> Appropriate given the segment?</li>
+                <li><strong>Grounded:</strong> Using product details correctly?</li>
+                <li><strong>Accurate:</strong> Free from hallucinated product attributes (within reason)?</li>
+            </ul>
+
+            <h4>Evolution Evaluation</h4>
+            <p>Run simulations:</p>
+            <ul>
+                <li><strong>Before tuning:</strong> Random or equal template probabilities</li>
+                <li><strong>After tuning:</strong> Use learned best-performing template per segment</li>
+            </ul>
+            <p>Compare:</p>
+            <ul>
+                <li>Average simulated CTR / conversion per segment before vs after</li>
+                <li>Show that chosen templates per segment changed in a sensible way</li>
+            </ul>
+
+            <h4>Engineering Discussion Points</h4>
+            <ul>
+                <li><strong>Token usage:</strong> Per generated message across segments</li>
+                <li><strong>Latency differences:</strong> If SLM vs LLM are used differently</li>
+                <li><strong>Trade-offs:</strong> Heavier model for high-value segments vs cheaper model for bulk segments</li>
+            </ul>
+
+            <div class="callout">
+                <h4>Success Criteria</h4>
+                <ul>
+                    <li>✓ Generated copy varies appropriately by segment</li>
+                    <li>✓ Bandit tuner identifies better-performing templates per segment</li>
+                    <li>✓ Simulated metrics show improvement after evolution</li>
+                    <li>✓ Product recommendations are grounded in catalog data</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: RISKS & SIMPLIFICATIONS
+             ======================================== -->
+        <div class="section" id="risks">
+            <h2>Risks & Simplifications</h2>
+            
+            <h3>Risks & Complexity Hotspots</h3>
+            <div class="callout warning">
+                <h4>⚠️ Potential Challenges</h4>
+                <ul>
+                    <li><strong>Recommender complexity:</strong> Overcomplicating the recommendation system (trying to build full ML recsys)</li>
+                    <li><strong>A/B test math:</strong> Getting bogged down in realistic engagement modeling or sophisticated statistics</li>
+                    <li><strong>Template explosion:</strong> Too many segments or template variants to manage in hackathon time</li>
+                    <li><strong>UI distraction:</strong> Making the interface heavy instead of focusing on AI + evolution logic</li>
+                    <li><strong>Integration overhead:</strong> Attempting to connect to real e-commerce platforms</li>
+                </ul>
+            </div>
+
+            <h3>Planned Simplifications for Hackathon</h3>
+            <ul>
+                <li><strong>Simple recommender:</strong> Rule-based or "random products within category" (not full ML)</li>
+                <li><strong>Simulated engagement:</strong> Small lookup table mapping (segment, template variant) → click probability</li>
+                <li><strong>Limited scope:</strong> 3 segments, 2 template variants per segment initially</li>
+                <li><strong>Single tuning pass:</strong> Enough to show that system "learns" better template for each segment</li>
+                <li><strong>Synthetic data:</strong> Made-up product catalog and user profiles</li>
+            </ul>
+
+            <h3>Fit with Audience & Training</h3>
+            <div class="callout">
+                <h4>Why This Use Case Works</h4>
+                <p>Very familiar pattern for product / growth-minded engineers. Strongly showcases:</p>
+                <ul>
+                    <li><strong>LLMs as copy generators:</strong> Grounded in structured product data</li>
+                    <li><strong>Segment-based prompt design:</strong> Dynamic prompts that adapt to customer types</li>
+                    <li><strong>Bandit / experimentation:</strong> Basic reinforcement learning ideas in GenAI context</li>
+                    <li><strong>SLM vs LLM trade-offs:</strong> In a revenue-critical system where costs matter</li>
+                    <li><strong>Real business value:</strong> Directly applicable to e-commerce and marketing workflows</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: OWNERSHIP & NEXT STEPS
+             ======================================== -->
+        <div class="section" id="next-steps">
+            <h2>Ownership & Next Steps</h2>
+            
+            <h3>Internal Ownership</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Responsibilities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Content / Growth Owner</strong></td>
+                        <td>
+                            • Define segments and initial templates<br>
+                            • Create simple "business behavior model" for simulated clicks<br>
+                            • Provide brand voice guidelines if using RAG
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tech Owner</strong></td>
+                        <td>
+                            • Provide synthetic product catalog JSON/CSV<br>
+                            • Create simple user generator<br>
+                            • Build skeleton pipeline: segment assignment, candidate selection, LLM copy generation, simulation + tuning<br>
+                            • Deploy Azure OpenAI for copy generation
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Prep Work Before Hackathon</h3>
+            <ul>
+                <li><strong>Product catalog:</strong> Create JSON/CSV with 20-50 products across 3-4 categories</li>
+                <li><strong>Segment definitions:</strong> Document initial template snippets for each segment & variant</li>
+                <li><strong>Engagement simulation:</strong> Build function or table for click/conversion probabilities</li>
+                <li><strong>Azure OpenAI setup:</strong> Deploy model for LLM copy generation with appropriate context window</li>
+                <li><strong>Starter code:</strong> Skeleton pipeline with basic segment classification and product selection</li>
+                <li><strong>Evaluation framework:</strong> Script template for comparing metrics before/after tuning</li>
+            </ul>
+
+            <h3>Post-Hackathon Potential</h3>
+            <div class="callout">
+                <h4>Future Applications</h4>
+                <ul>
+                    <li><strong>Internal playground:</strong> Marketing / growth teams test AI-driven personalization patterns</li>
+                    <li><strong>Reference implementation:</strong> "LLM + recsys + bandit" architecture for other use cases</li>
+                    <li><strong>Segment-aware prompt evolution:</strong> Apply pattern to other domains (support, sales, product)</li>
+                    <li><strong>Production deployment:</strong> Scale to real customer segments and live campaigns</li>
+                    <li><strong>Multi-channel expansion:</strong> Extend to SMS, push notifications, in-app messaging</li>
+                    <li><strong>Advanced bandit strategies:</strong> Implement Thompson Sampling or contextual bandits</li>
+                </ul>
+            </div>
+
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=480&h=320&fit=crop" alt="Marketing analytics dashboard with customer engagement metrics">
+                <p class="image-caption">AI-powered personalized offers that continuously learn and adapt to customer segment behavior</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             PAGE NAVIGATION
+             ======================================== -->
+        <div class="page-navigation">
+            <a href="Adaptive_Learning_Coach.html" class="nav-button secondary">← Previous: Learning Coach</a>
+            <a href="index.html" class="nav-button">Back to Overview</a>
+            <a href="Design_System_Code_Agent.html" class="nav-button secondary">Next: Design Agent →</a>
+        </div>
+
+        <!-- ========================================
+             FOOTER
+             ======================================== -->
+        <div style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E0E0E0; color: #888888; font-size: 14px;">
+            <strong>Use Case:</strong> Adaptive E-commerce / CRM Offer & Copy Generator | <strong>Last Updated:</strong> November 2025
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         MERMAID INITIALIZATION
+         ======================================== -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+
+</body>
+</html>

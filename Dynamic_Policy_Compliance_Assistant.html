@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Policy & Compliance Assistant - GenAI Hackathon</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ========================================
+           MAIN CONTAINER & LAYOUT
+           ======================================== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #0078D4;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #444444;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #555555;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #444444;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #444444;
+        }
+
+        strong {
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           PAGE HEADER
+           ======================================== */
+        .page-header {
+            background: linear-gradient(135deg, #F9F9F9 0%, #FFFFFF 100%);
+            padding: 32px 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-header-content {
+            flex: 1;
+        }
+
+        .page-header-image {
+            max-width: 280px;
+            margin-left: 24px;
+        }
+
+        .page-header-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #666666;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        /* ========================================
+           PILL TAGS
+           ======================================== */
+        .pill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-tag.secondary {
+            background-color: #FF8C42;
+        }
+
+        .pill-tag.neutral {
+            background-color: #666666;
+        }
+
+        /* ========================================
+           METADATA ROW
+           ======================================== */
+        .metadata-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 16px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888888;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .metadata-value {
+            font-size: 15px;
+            color: #333333;
+            font-weight: 500;
+        }
+
+        /* ========================================
+           TABLE OF CONTENTS / NAVIGATION
+           ======================================== */
+        .toc {
+            background-color: #F3F3F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            border-left: 4px solid #00A3A3;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #00A3A3;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #0078D4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #00A3A3;
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        /* ========================================
+           CALLOUT BOXES
+           ======================================== */
+        .callout {
+            background-color: #F9F9F9;
+            border-left: 4px solid #00A3A3;
+            padding: 20px 24px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .callout h4 {
+            font-size: 18px;
+            color: #00A3A3;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .callout ul {
+            margin-left: 20px;
+        }
+
+        .callout.warning {
+            border-left-color: #FF8C42;
+            background-color: #FFF8F3;
+        }
+
+        .callout.warning h4 {
+            color: #FF8C42;
+        }
+
+        /* ========================================
+           METRIC CARDS
+           ======================================== */
+        .metric-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .metric-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .metric-card.highlight {
+            background-color: #FFF8F3;
+            border-color: #FF8C42;
+        }
+
+        .metric-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #888888;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 4px;
+        }
+
+        .metric-card.highlight .value {
+            color: #FF8C42;
+        }
+
+        .metric-card .description {
+            font-size: 13px;
+            color: #666666;
+        }
+
+        /* ========================================
+           TABLES
+           ======================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid #E0E0E0;
+            color: #444444;
+        }
+
+        tbody tr:hover {
+            background-color: #F9F9F9;
+        }
+
+        /* ========================================
+           CODE BLOCKS
+           ======================================== */
+        .code-block {
+            background-color: #F3F3F3;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333333;
+        }
+
+        .code-block code {
+            font-family: inherit;
+        }
+
+        /* ========================================
+           DIAGRAMS (Mermaid)
+           ======================================== */
+        .diagram {
+            margin: 32px 0;
+            padding: 24px;
+            background-color: #FAFAFA;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .diagram-caption {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           IMAGES
+           ======================================== */
+        .image-block {
+            margin: 24px auto;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .image-caption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           HIGHLIGHT SPAN
+           ======================================== */
+        .highlight {
+            background-color: #FFF8E1;
+            color: #333333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           BEFORE / AFTER COMPARISON
+           ======================================== */
+        .comparison {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .comparison-card {
+            flex: 1;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .comparison-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        .comparison-card.after h4 {
+            color: #00A3A3;
+        }
+
+        .comparison-card p {
+            font-size: 14px;
+            color: #555555;
+            margin: 0;
+        }
+
+        .comparison-card ul {
+            margin: 8px 0 0 20px;
+            font-size: 14px;
+        }
+
+        /* ========================================
+           SITE NAVIGATION
+           ======================================== */
+        .site-nav {
+            background-color: #FFFFFF;
+            border-bottom: 2px solid #E0E0E0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .site-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .site-nav-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0078D4;
+            text-decoration: none;
+            margin-right: 24px;
+        }
+
+        .site-nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .site-nav-link {
+            color: #555555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .site-nav-link:hover {
+            background-color: #F3F9FF;
+            color: #0078D4;
+        }
+
+        .site-nav-link.active {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 16px 0;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .breadcrumb a {
+            color: #0078D4;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Page Navigation */
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 48px;
+            padding: 24px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .nav-button:hover {
+            background-color: #005A9E;
+        }
+
+        .nav-button.secondary {
+            background-color: #00A3A3;
+        }
+
+        .nav-button.secondary:hover {
+            background-color: #008080;
+        }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .site-nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .site-nav-links {
+                gap: 8px;
+            }
+
+            .site-nav-link {
+                font-size: 13px;
+                padding: 5px 10px;
+            }
+
+            .page-navigation {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .page-header-image {
+                margin-left: 0;
+                margin-top: 16px;
+                max-width: 100%;
+            }
+
+            .comparison {
+                flex-direction: column;
+            }
+
+            .metric-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Site Navigation -->
+    <nav class="site-nav">
+        <div class="site-nav-container">
+            <a href="index.html" class="site-nav-title">GenAI Hackathon Use Cases</a>
+            <div class="site-nav-links">
+                <a href="index.html" class="site-nav-link">Overview</a>
+                <a href="Brand_Aware_Slide_Transformer.html" class="site-nav-link">Brand Slides</a>
+                <a href="Hyper_Personalized_Support_Copilot.html" class="site-nav-link">Support Co-pilot</a>
+                <a href="Dynamic_Policy_Compliance_Assistant.html" class="site-nav-link active">Policy Assistant</a>
+                <a href="Adaptive_Learning_Coach.html" class="site-nav-link">Learning Coach</a>
+                <a href="Adaptive_Ecommerce_Offer_Generator.html" class="site-nav-link">Offers & Copy</a>
+                <a href="Design_System_Code_Agent.html" class="site-nav-link">Design Agent</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Overview</a> ▸ Dynamic Policy & Compliance Assistant
+        </div>
+        
+        <!-- ========================================
+             PAGE HEADER
+             ======================================== -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1>Dynamic Policy & Compliance Assistant</h1>
+                <p class="tagline">An internal assistant that answers "Can I do X?" questions over fast-changing HR / security / legal policies, and automatically adapts its retrieval and guardrail strategy as policies evolve.</p>
+                <div class="pill-tags">
+                    <span class="pill-tag">RAG</span>
+                    <span class="pill-tag secondary">Dynamic Retrieval</span>
+                    <span class="pill-tag">Guardrails</span>
+                    <span class="pill-tag">Agents</span>
+                    <span class="pill-tag neutral">Evaluation</span>
+                </div>
+                <div class="metadata-row">
+                    <div class="metadata-item">
+                        <span class="metadata-label">Domain</span>
+                        <span class="metadata-value">HR / InfoSec / Legal / Governance</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Target Users</span>
+                        <span class="metadata-value">All Employees, HR, InfoSec, Legal Teams</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Difficulty</span>
+                        <span class="metadata-value">Intermediate</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Estimated Time</span>
+                        <span class="metadata-value">1-2 Days</span>
+                    </div>
+                </div>
+            </div>
+            <div class="page-header-image">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=300&fit=crop" alt="Business documents and policy guidelines with professional workspace">
+            </div>
+        </div>
+
+        <!-- ========================================
+             TABLE OF CONTENTS
+             ======================================== -->
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#business-context">Business Context & Impact</a></li>
+                <li><a href="#ai-solution">AI Solution Overview</a></li>
+                <li><a href="#what-evolves">What Evolves? (Dynamic Behavior)</a></li>
+                <li><a href="#architecture">Architecture & Flow</a></li>
+                <li><a href="#hackathon-scope">Hackathon Scope & Tasks</a></li>
+                <li><a href="#data-evaluation">Data & Evaluation</a></li>
+                <li><a href="#risks">Risks & Simplifications</a></li>
+                <li><a href="#next-steps">Ownership & Next Steps</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             SECTION: BUSINESS CONTEXT & IMPACT
+             ======================================== -->
+        <div class="section" id="business-context">
+            <h2>Business Context & Impact</h2>
+            
+            <h3>Business Scenario</h3>
+            <p>Employees constantly ask policy-related questions: "Can I work from another country?", "Can I share this dataset with a vendor?", "What's the travel approval process?" Today, they dig through long PDFs, outdated wikis, or ping the HR/InfoSec team. Policies change frequently, and different regions have different rules, so it's easy to give outdated or non-compliant answers.</p>
+            
+            <p>A <strong>Dynamic Policy & Compliance Assistant</strong> gives employees a single entry point: they ask in natural language, and the assistant answers based on the <span class="highlight">latest policy documents</span>, citing sources. Behind the scenes, it adapts its <span class="highlight">retrieval strategy</span> (which docs, how many, with what filters) and its <span class="highlight">guardrail prompts</span> when policies change or when it detects high-risk queries.</p>
+
+            <h3>Who Benefits?</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>All Employees</strong></td>
+                        <td>Get instant, accurate answers to HR, travel, and security policy questions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HR / InfoSec / Legal Teams</strong></td>
+                        <td>Reduce manual policy clarification workload; ensure consistent answers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compliance / Risk Officers</strong></td>
+                        <td>Lower risk of non-compliant behavior from outdated policy interpretations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HR Leadership</strong></td>
+                        <td>Faster policy rollout and automatic propagation of updates</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security Leadership</strong></td>
+                        <td>Fewer policy violations and ad-hoc approval requests</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <h4>Business Impact</h4>
+                <ul>
+                    <li><strong>↓ Time</strong> employees spend searching through dense policy documents</li>
+                    <li><strong>↓ Risk</strong> of non-compliant behavior from outdated interpretations</li>
+                    <li><strong>↑ Consistency</strong> of policy answers across teams & regions</li>
+                    <li><strong>Faster rollout</strong> of new policies: new docs → updated assistant, automatically</li>
+                </ul>
+            </div>
+
+            <div class="metric-cards">
+                <div class="metric-card">
+                    <h4>Manual Tickets</h4>
+                    <div class="value">-50%</div>
+                    <p class="description">Fewer policy clarification tickets to HR/InfoSec</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Citation Accuracy</h4>
+                    <div class="value">90%</div>
+                    <p class="description">Answers include relevant citations to current policy</p>
+                </div>
+                <div class="metric-card highlight">
+                    <h4>Policy Rollout</h4>
+                    <div class="value">&lt;24h</div>
+                    <p class="description">From new policy release to assistant using it</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: AI SOLUTION OVERVIEW
+             ======================================== -->
+        <div class="section" id="ai-solution">
+            <h2>AI Solution Overview</h2>
+            
+            <h3>High-Level Description</h3>
+            <p>The assistant is a <strong>policy-aware RAG system</strong> that:</p>
+            
+            <ol>
+                <li><strong>Ingests and indexes</strong> policy documents (HR policies, security guidelines, travel policies, etc.) across versions and regions</li>
+                <li><strong>Uses an intent + risk classifier</strong> to understand the type and sensitivity of each question</li>
+                <li><strong>Adapts the retrieval strategy</strong> based on intent/risk (which index, what filters, top-k, recency, etc.)</li>
+                <li><strong>Generates answers</strong> through an LLM, always including policy citations and disclaimers</li>
+                <li><strong>Automatically re-indexes and updates guardrail prompts</strong> when new policies are published or existing ones change</li>
+            </ol>
+
+            <h3>Training Themes Mapping</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Training Theme</th>
+                        <th>How This Idea Exercises It</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Model Trade-offs (SLM vs LLM)</strong></td>
+                        <td>SLM for intent/risk classification; LLM for nuanced synthesis and reasoning over policy text</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RAG (Retrieval)</strong></td>
+                        <td>Azure AI Search indexing policy docs; dynamic retrieval config depending on query type (HR vs security vs travel)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agents</strong></td>
+                        <td>Policy Query Router, RAG Answerer, Compliance Checker, Policy Watcher</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evaluation & Metrics</strong></td>
+                        <td>Answer correctness vs test set; coverage of relevant policies; sensitivity to policy version changes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================
+             SECTION: WHAT EVOLVES?
+             ======================================== -->
+        <div class="section" id="what-evolves">
+            <h2>What Evolves? (Dynamic Behavior)</h2>
+            
+            <h3>Evolving Elements</h3>
+            
+            <h4>1. Retrieval Policy</h4>
+            <ul>
+                <li><strong>Index selection:</strong> Which index(es) to search (HR, Security, Legal)</li>
+                <li><strong>Filters:</strong> Region, effective date, policy type</li>
+                <li><strong>Ranking strategy:</strong> <code>top_k</code> and ranking approach; stricter retrieval for high-risk queries</li>
+            </ul>
+
+            <h4>2. Guardrail / System Prompts</h4>
+            <ul>
+                <li><strong>General safety instructions:</strong> Base compliance guidance</li>
+                <li><strong>Policy-specific phrasing:</strong> "If not clearly allowed, advise to consult Compliance"</li>
+                <li><strong>Region-specific disclaimers:</strong> "Note: Local laws may override this; contact local HR"</li>
+            </ul>
+
+            <h4>3. Policy Corpus & Version-Awareness</h4>
+            <ul>
+                <li><strong>New documents added:</strong> Fresh policy publications</li>
+                <li><strong>Old ones deprecated:</strong> Or superseded by newer versions</li>
+                <li><strong>Urgent updates flagged:</strong> Certain sections marked "urgent update" (e.g., new security protocol)</li>
+            </ul>
+
+            <h3>How It Learns & Updates</h3>
+            
+            <h4>Signals Feeding Evolution</h4>
+            <ul>
+                <li>New/updated policy docs in the source repository (SharePoint, Git, blob storage)</li>
+                <li><strong>Feedback flags:</strong>
+                    <ul>
+                        <li>"Answer was outdated"</li>
+                        <li>"Contradicted current policy"</li>
+                        <li>"Needed escalation"</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4>Mechanisms</h4>
+            
+            <p><strong>Policy Watcher:</strong></p>
+            <ul>
+                <li>Detects new/updated policy files</li>
+                <li><strong>Triggers:</strong>
+                    <ul>
+                        <li>Re-index of those docs into Azure AI Search</li>
+                        <li>Rebuild of retrieval configuration for related topics (e.g., security queries now always include "Security Policy v3")</li>
+                        <li>Regeneration of guardrail / summary prompts by asking an LLM to summarize "What changed?" and "Key constraints"</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <p><strong>Risk-based Routing Updates (Optional):</strong></p>
+            <ul>
+                <li>For detected high-risk topics (e.g., data-sharing, legal), config is updated to:
+                    <ul>
+                        <li>Increase <code>top_k</code></li>
+                        <li>Force inclusion of certain sections (e.g., "exceptions", "regional requirements")</li>
+                        <li>Possibly route to "human required" if ambiguous</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>Observable Before/After Behavior</h3>
+            <div class="comparison">
+                <div class="comparison-card">
+                    <h4>Before New Remote-Work Policy</h4>
+                    <p><strong>Question:</strong> "Can I work remotely from another country?"</p>
+                    <p><strong>Answer:</strong> "Yes, you can work remotely up to 2 weeks per year according to the current policy."</p>
+                    <p><em>Based on old policy documents (v1)</em></p>
+                </div>
+                <div class="comparison-card after">
+                    <h4>After New Policy Ingested</h4>
+                    <p><strong>Same Question:</strong> "Can I work remotely from another country?"</p>
+                    <p><strong>Updated Answer:</strong> "Yes, up to 4 weeks per year is now allowed. See Remote Work Policy v2, Section 3.2 for details and approval requirements."</p>
+                    <p><em>Watcher updated index and guardrails automatically—no manual prompt edits</em></p>
+                </div>
+            </div>
+
+            <div class="callout">
+                <h4>Key Evolution Insight</h4>
+                <p>The system continuously monitors policy sources. When documents change, it <strong>automatically re-indexes</strong>, updates retrieval configurations, and regenerates guardrail prompts. This means the assistant <span class="highlight">stays current without human intervention</span>, reducing the risk of outdated or non-compliant guidance.</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: ARCHITECTURE & FLOW
+             ======================================== -->
+        <div class="section" id="architecture">
+            <h2>Architecture & Flow</h2>
+            
+            <h3>System Modules</h3>
+            
+            <h4>Inputs</h4>
+            <ul>
+                <li><strong>Natural-language user queries:</strong> Questions about policies and compliance</li>
+                <li><strong>Policy documents:</strong>
+                    <ul>
+                        <li>HR policies, security guidelines, IT acceptable use, travel policy, etc.</li>
+                        <li>Multiple versions, possibly per region (e.g., global, EU, US)</li>
+                    </ul>
+                </li>
+                <li><strong>Feedback signals:</strong> "Helpful / Not helpful", "Outdated / inaccurate"</li>
+            </ul>
+
+            <h4>Core Components</h4>
+            <ol>
+                <li><strong>Intent & Risk Classifier (SLM / rules):</strong> Classifies the question into policy domain (HR, Security, IT, Travel, Legal) and risk level (low, medium, high)</li>
+                <li><strong>Dynamic Retrieval Configurator:</strong> Given domain + risk, chooses index/sub-index, sets filters (region, current version, effective date), tunes retrieval depth</li>
+                <li><strong>Policy RAG Layer:</strong> Queries Azure AI Search using above config; returns policy snippets + metadata (doc, section, version, effective date)</li>
+                <li><strong>Answer Synthesizer (LLM / Agent):</strong> Builds prompt with user question, retrieved snippets, and system instructions for tone, citations, and escalation guidance</li>
+                <li><strong>Compliance Checker / Self-Critic:</strong> Optional LLM step that re-reads answer + snippets, checks for contradictions or overconfident claims, suggests corrections</li>
+                <li><strong>Policy Watcher / Evolution Job:</strong> Periodically scans policy sources; on change, re-indexes documents, updates retrieval config, regenerates guardrail snippets</li>
+            </ol>
+
+            <h4>Outputs</h4>
+            <ul>
+                <li>Final answer with:
+                    <ul>
+                        <li>Clear statement</li>
+                        <li>1-3 citations (doc names / sections)</li>
+                        <li>Optional "When in doubt" disclaimer</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>End-to-End Query Flow</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph TB
+    User[User Query] --> Classifier[Intent & Risk<br/>Classifier SLM]
+    Classifier --> Configurator[Dynamic Retrieval<br/>Configurator]
+    Configurator --> RAG[Policy RAG Layer:<br/>Azure AI Search]
+    RAG --> Synthesizer[Answer Synthesizer<br/>LLM]
+    Synthesizer --> Checker[Compliance<br/>Checker Self-Critic]
+    Checker --> Response[Final Response<br/>with Citations]
+    
+    PolicySource[Policy Document<br/>Sources] -.Monitors.-> Watcher[Policy Watcher<br/>Evolution Job]
+    Watcher -.Re-indexes.-> RAG
+    Watcher -.Updates.-> Configurator
+    
+    style User fill:#E3F2FD
+    style Response fill:#E8F5E9
+    style PolicySource fill:#FFF8E1
+    style Watcher fill:#FFE0B2
+                </pre>
+                <p class="diagram-caption">Figure 1: Complete query processing pipeline with dynamic retrieval configuration and automatic policy evolution</p>
+            </div>
+
+            <h3>Policy Evolution Loop</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph LR
+    PolicySource[Policy Source:<br/>SharePoint/Git/Blob] --> Watcher[Policy<br/>Watcher]
+    Watcher --> Index[Re-index Docs<br/>Azure AI Search]
+    Watcher --> Config[Update Retrieval<br/>Configuration]
+    Watcher --> Guardrails[Regenerate<br/>Guardrail Prompts]
+    
+    Index --> Pipeline[Answering<br/>Pipeline]
+    Config --> Pipeline
+    Guardrails --> Pipeline
+    
+    Pipeline --> Users[Users Get<br/>Updated Answers]
+    Users --> Feedback[User<br/>Feedback]
+    Feedback -.Informs.-> ConfigTweaks[Optional Config<br/>Tweaks]
+    ConfigTweaks -.Adjusts.-> Config
+    
+    style PolicySource fill:#FFF8E1
+    style Watcher fill:#FFE0B2
+    style Pipeline fill:#E3F2FD
+    style Users fill:#E8F5E9
+                </pre>
+                <p class="diagram-caption">Figure 2: Continuous policy evolution cycle showing automatic updates from source changes through to user-facing improvements</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: HACKATHON SCOPE & TASKS
+             ======================================== -->
+        <div class="section" id="hackathon-scope">
+            <h2>Hackathon Scope & Tasks</h2>
+            
+            <h3>Hackathon MVP (1-2 Days)</h3>
+            <p>Keep scope small but realistic:</p>
+            
+            <ul>
+                <li><strong>Policy domains:</strong> Choose 2-3 (e.g., HR leave policy, remote work policy, security classification)</li>
+                <li><strong>Documents:</strong> Short synthetic Markdown/HTML docs for each domain with clear sections</li>
+                <li><strong>Queries:</strong> 10-20 example questions covering each domain</li>
+            </ul>
+
+            <p><strong>Participants build:</strong></p>
+            <ul>
+                <li>A <strong>static RAG baseline</strong> (single index, fixed <code>top_k</code>)</li>
+                <li>A <strong>dynamic RAG</strong> variant: uses classifier output to select domain-specific subset and tuned retrieval params</li>
+                <li>A <strong>simple policy watcher:</strong> simulate policy v1 → v2 update (e.g., change leave days, remote days); re-index new version and update config</li>
+            </ul>
+
+            <p><strong>Key demo:</strong> Same query → different answer after policy update, with no manual prompt editing</p>
+
+            <h3>Core Tasks for Participants</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Category</th>
+                        <th>Specific Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Azure OpenAI Setup</strong></td>
+                        <td>Connect for intent/risk classification (SLM or few-shot) and answer synthesis with optional self-check</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Search Infrastructure</strong></td>
+                        <td>Set up small Azure AI Search index OR in-memory retriever if time is short</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dynamic Retrieval</strong></td>
+                        <td>Implement dynamic retrieval logic based on domain + risk classification</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Policy Watcher</strong></td>
+                        <td>Build minimal watcher: script that swaps in "v2" docs, refreshes index or config mapping</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Stretch Goals</h3>
+            <div class="callout warning">
+                <h4>Advanced Features (Time Permitting)</h4>
+                <ul>
+                    <li><strong>Self-critic/compliance step:</strong> Re-evaluates answers against policies for contradictions</li>
+                    <li><strong>Version-awareness:</strong> Show both v1 and v2 policies, but favor latest unless user asks "under old policy"</li>
+                    <li><strong>Simple UI:</strong> Build tiny web interface where user can ask a question, see answer, citations, and policy version used</li>
+                    <li><strong>Advanced routing:</strong> Route high-risk queries to human review workflow</li>
+                    <li><strong>Multi-region support:</strong> Handle region-specific policy variations (US, EU, APAC)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: DATA & EVALUATION
+             ======================================== -->
+        <div class="section" id="data-evaluation">
+            <h2>Data & Evaluation</h2>
+            
+            <h3>Data Sources</h3>
+            
+            <h4>Policy Documents (Synthetic)</h4>
+            <p>Create files like:</p>
+            <ul>
+                <li><code>hr_leave_policy_v1.md</code>, <code>hr_leave_policy_v2.md</code></li>
+                <li><code>remote_work_policy_v1.md</code></li>
+                <li><code>infosec_policy_v1.md</code></li>
+            </ul>
+            
+            <p>Each document should contain:</p>
+            <ul>
+                <li><strong>Overview:</strong> Purpose and scope</li>
+                <li><strong>Who is eligible:</strong> Applicability criteria</li>
+                <li><strong>Limits / thresholds:</strong> Specific numbers and constraints</li>
+                <li><strong>Exceptions / regional differences:</strong> Special cases</li>
+            </ul>
+
+            <h4>Question Set</h4>
+            <p>A small list of questions per domain:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Domain</th>
+                        <th>Example Questions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>HR</strong></td>
+                        <td>"How many days of annual leave do I get after 1 year?"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Remote Work</strong></td>
+                        <td>"Can I work from another country for 3 weeks?"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security</strong></td>
+                        <td>"Can I share this dataset with a third-party vendor?"</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>For each question, note the expected answer under v1 and v2 (to check evolution behavior).</p>
+
+            <h4>Configuration</h4>
+            <div class="code-block">
+                <pre><code>// domain_config.json
+{
+  "hr": {
+    "index": "hr_policies",
+    "default_top_k": 3,
+    "filters": {
+      "version": "current",
+      "region": "global"
+    }
+  },
+  "security": {
+    "index": "infosec_policies",
+    "default_top_k": 5,
+    "filters": {
+      "version": "current",
+      "classification": "confidential"
+    },
+    "high_risk_top_k": 8
+  },
+  "remote_work": {
+    "index": "hr_policies",
+    "default_top_k": 3,
+    "filters": {
+      "policy_type": "remote_work",
+      "version": "current"
+    }
+  }
+}</code></pre>
+            </div>
+
+            <h3>Evaluation Approach</h3>
+            
+            <h4>Functional Evaluation</h4>
+            <ul>
+                <li>Does the assistant pull relevant sections for each question?</li>
+                <li>Does it correctly reflect the <strong>current</strong> policy version?</li>
+                <li>Are citations accurate (correct doc name, section, version)?</li>
+            </ul>
+
+            <h4>Evolution Evaluation</h4>
+            <ol>
+                <li>Run all test questions under v1, capture answers</li>
+                <li>Switch to v2 (updated docs + config), rerun</li>
+                <li><strong>Confirm:</strong>
+                    <ul>
+                        <li>Answers changed where policy changed</li>
+                        <li>Answers stayed stable where policy was unchanged</li>
+                        <li>Citations reference new policy version</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h4>Engineering Evaluation</h4>
+            <ul>
+                <li>Measure RAG latency vs simple "read from one big doc"</li>
+                <li>Token usage for including different numbers of snippets</li>
+                <li>Discussion: how dynamic retrieval can reduce hallucinations vs naive single-prompt approach</li>
+            </ul>
+
+            <div class="callout">
+                <h4>Success Criteria</h4>
+                <ul>
+                    <li>✓ Assistant provides accurate answers with proper citations to current policies</li>
+                    <li>✓ Dynamic retrieval successfully adapts based on query domain and risk level</li>
+                    <li>✓ After policy update, answers automatically reflect new version without code changes</li>
+                    <li>✓ No hallucination: all answers grounded in retrieved policy snippets</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: RISKS & SIMPLIFICATIONS
+             ======================================== -->
+        <div class="section" id="risks">
+            <h2>Risks & Simplifications</h2>
+            
+            <h3>Risks & Complexity Hotspots</h3>
+            <div class="callout warning">
+                <h4>⚠️ Potential Challenges</h4>
+                <ul>
+                    <li><strong>Overcomplicated policy corpus:</strong> Too long / too many documents to handle in limited time</li>
+                    <li><strong>Azure AI Search setup overhead:</strong> Getting fully wired during hackathon time constraints</li>
+                    <li><strong>Confusing versioning logic:</strong> v1 vs v2 management with too many variants</li>
+                    <li><strong>Scope creep:</strong> Trying to cover too many domains at once (HR + legal + security + travel)</li>
+                    <li><strong>Real-world policy complexity:</strong> Actual policy documents are dense and ambiguous</li>
+                </ul>
+            </div>
+
+            <h3>Planned Simplifications for Hackathon</h3>
+            <ul>
+                <li><strong>Short, readable policies:</strong> Use human-readable synthetic policies (1-2 pages each)</li>
+                <li><strong>Limited domains:</strong> Focus on 2-3 domains and 1-2 versions each</li>
+                <li><strong>Simulated RAG option:</strong> If Azure AI Search is too heavy, simulate with in-memory embeddings or simple keyword matching while keeping "dynamic retrieval" concept</li>
+                <li><strong>Clear file naming:</strong> Use <code>*_v1</code>, <code>*_v2</code> in filenames and configs for clarity</li>
+                <li><strong>Curated question set:</strong> Focus evaluation on a small, carefully designed test set (10-20 questions)</li>
+                <li><strong>Single-region focus:</strong> Start with global policies; add regional variations only as stretch goal</li>
+            </ul>
+
+            <h3>Fit with Audience & Training</h3>
+            <div class="callout">
+                <h4>Strong Enterprise Relevance</h4>
+                <p>This use case is <strong>very realistic</strong> for enterprise / Microsoft context and strongly showcases:</p>
+                <ul>
+                    <li><strong>RAG design:</strong> Practical retrieval over structured documents</li>
+                    <li><strong>Dynamic retrieval configuration:</strong> Vs static RAG—adapts based on query characteristics</li>
+                    <li><strong>Guardrail prompts:</strong> Policy-aware behavior and compliance</li>
+                    <li><strong>"System evolves when docs change":</strong> Clear story of continuous adaptation</li>
+                    <li><strong>Real business value:</strong> Solves actual pain point in large organizations</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: OWNERSHIP & NEXT STEPS
+             ======================================== -->
+        <div class="section" id="next-steps">
+            <h2>Ownership & Next Steps</h2>
+            
+            <h3>Internal Ownership</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Responsibilities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Policy Content Owner</strong></td>
+                        <td>
+                            • Write synthetic HR/security/remote-work policies<br>
+                            • Create v2 updates with clear deltas<br>
+                            • Design canonical question set with expected answers
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tech Owner</strong></td>
+                        <td>
+                            • Prepare basic Azure OpenAI deployment<br>
+                            • Set up Azure AI Search index or simple embedding-based retriever<br>
+                            • Build starter scripts for intent classification, retrieval, and answer synthesis
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Prep Work Before Hackathon</h3>
+            <ul>
+                <li>Create and store policies in shared repo / storage (e.g., Azure Blob, GitHub)</li>
+                <li>Prepare v1 and v2 versions with clear delta (e.g., leave days: 10 → 15, remote days: 2 weeks → 4 weeks)</li>
+                <li>Build small JSON config for domain mappings:
+                    <ul>
+                        <li><code>domain_config[domain] = { index, filters, default_top_k }</code></li>
+                    </ul>
+                </li>
+                <li>Deploy required Azure OpenAI models (1 SLM for classification, 1 LLM for synthesis)</li>
+                <li>Optionally build minimal baseline solution teams can extend</li>
+                <li>Document expected Q&A pairs for evaluation</li>
+            </ul>
+
+            <h3>Post-Hackathon Potential</h3>
+            <div class="callout">
+                <h4>Future Applications</h4>
+                <ul>
+                    <li><strong>Real internal policy assistant:</strong> Deploy for actual HR/InfoSec/Legal teams</li>
+                    <li><strong>Training example:</strong> Canonical demonstration for:
+                        <ul>
+                            <li>RAG design and implementation</li>
+                            <li>Adaptive retrieval strategies</li>
+                            <li>"Policy-as-code" style automation</li>
+                        </ul>
+                    </li>
+                    <li><strong>Cross-functional expansion:</strong> Extend to other compliance domains (finance, ethics, procurement)</li>
+                    <li><strong>Integration opportunities:</strong> Connect with HR systems, compliance tracking, audit logs</li>
+                    <li><strong>Multi-language support:</strong> Handle policy questions in multiple languages for global teams</li>
+                </ul>
+            </div>
+
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=480&h=320&fit=crop" alt="Professional reviewing compliance documents and policy guidelines on laptop">
+                <p class="image-caption">Employees accessing instant, accurate policy guidance through AI-powered compliance assistant</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             PAGE NAVIGATION
+             ======================================== -->
+        <div class="page-navigation">
+            <a href="Hyper_Personalized_Support_Copilot.html" class="nav-button secondary">← Previous: Support Co-pilot</a>
+            <a href="index.html" class="nav-button">Back to Overview</a>
+            <a href="Adaptive_Learning_Coach.html" class="nav-button secondary">Next: Learning Coach →</a>
+        </div>
+
+        <!-- ========================================
+             FOOTER
+             ======================================== -->
+        <div style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E0E0E0; color: #888888; font-size: 14px;">
+            <strong>Use Case:</strong> Dynamic Policy & Compliance Assistant | <strong>Last Updated:</strong> November 2025
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         MERMAID INITIALIZATION
+         ======================================== -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+
+</body>
+</html>

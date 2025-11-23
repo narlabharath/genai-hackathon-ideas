@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design-System Code Agent for On-Brand UI Components - GenAI Hackathon</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ========================================
+           MAIN CONTAINER & LAYOUT
+           ======================================== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #0078D4;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #444444;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #555555;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #444444;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #444444;
+        }
+
+        strong {
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           PAGE HEADER
+           ======================================== */
+        .page-header {
+            background: linear-gradient(135deg, #F9F9F9 0%, #FFFFFF 100%);
+            padding: 32px 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-header-content {
+            flex: 1;
+        }
+
+        .page-header-image {
+            max-width: 280px;
+            margin-left: 24px;
+        }
+
+        .page-header-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #666666;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        /* ========================================
+           PILL TAGS
+           ======================================== */
+        .pill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-tag.secondary {
+            background-color: #FF8C42;
+        }
+
+        .pill-tag.neutral {
+            background-color: #666666;
+        }
+
+        /* ========================================
+           METADATA ROW
+           ======================================== */
+        .metadata-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 16px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888888;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .metadata-value {
+            font-size: 15px;
+            color: #333333;
+            font-weight: 500;
+        }
+
+        /* ========================================
+           TABLE OF CONTENTS / NAVIGATION
+           ======================================== */
+        .toc {
+            background-color: #F3F3F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            border-left: 4px solid #00A3A3;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #00A3A3;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #0078D4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #00A3A3;
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        /* ========================================
+           CALLOUT BOXES
+           ======================================== */
+        .callout {
+            background-color: #F9F9F9;
+            border-left: 4px solid #00A3A3;
+            padding: 20px 24px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .callout h4 {
+            font-size: 18px;
+            color: #00A3A3;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .callout ul {
+            margin-left: 20px;
+        }
+
+        .callout.warning {
+            border-left-color: #FF8C42;
+            background-color: #FFF8F3;
+        }
+
+        .callout.warning h4 {
+            color: #FF8C42;
+        }
+
+        /* ========================================
+           METRIC CARDS
+           ======================================== */
+        .metric-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .metric-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .metric-card.highlight {
+            background-color: #FFF8F3;
+            border-color: #FF8C42;
+        }
+
+        .metric-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #888888;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 4px;
+        }
+
+        .metric-card.highlight .value {
+            color: #FF8C42;
+        }
+
+        .metric-card .description {
+            font-size: 13px;
+            color: #666666;
+        }
+
+        /* ========================================
+           TABLES
+           ======================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid #E0E0E0;
+            color: #444444;
+        }
+
+        tbody tr:hover {
+            background-color: #F9F9F9;
+        }
+
+        /* ========================================
+           CODE BLOCKS
+           ======================================== */
+        .code-block {
+            background-color: #F3F3F3;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333333;
+        }
+
+        .code-block code {
+            font-family: inherit;
+        }
+
+        /* ========================================
+           DIAGRAMS (Mermaid)
+           ======================================== */
+        .diagram {
+            margin: 32px 0;
+            padding: 24px;
+            background-color: #FAFAFA;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .diagram-caption {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           IMAGES
+           ======================================== */
+        .image-block {
+            margin: 24px auto;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .image-caption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           HIGHLIGHT SPAN
+           ======================================== */
+        .highlight {
+            background-color: #FFF8E1;
+            color: #333333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           BEFORE / AFTER COMPARISON
+           ======================================== */
+        .comparison {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .comparison-card {
+            flex: 1;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .comparison-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        .comparison-card.after h4 {
+            color: #00A3A3;
+        }
+
+        .comparison-card p {
+            font-size: 14px;
+            color: #555555;
+            margin-bottom: 8px;
+        }
+
+        .comparison-card ul {
+            margin: 8px 0 0 20px;
+            font-size: 14px;
+        }
+
+        /* ========================================
+           SITE NAVIGATION
+           ======================================== */
+        .site-nav {
+            background-color: #FFFFFF;
+            border-bottom: 2px solid #E0E0E0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .site-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .site-nav-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0078D4;
+            text-decoration: none;
+            margin-right: 24px;
+        }
+
+        .site-nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .site-nav-link {
+            color: #555555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .site-nav-link:hover {
+            background-color: #F3F9FF;
+            color: #0078D4;
+        }
+
+        .site-nav-link.active {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 16px 0;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .breadcrumb a {
+            color: #0078D4;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Page Navigation */
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 48px;
+            padding: 24px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .nav-button:hover {
+            background-color: #005A9E;
+        }
+
+        .nav-button.secondary {
+            background-color: #00A3A3;
+        }
+
+        .nav-button.secondary:hover {
+            background-color: #008080;
+        }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .site-nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .site-nav-links {
+                gap: 8px;
+            }
+
+            .site-nav-link {
+                font-size: 13px;
+                padding: 5px 10px;
+            }
+
+            .page-navigation {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .page-header-image {
+                margin-left: 0;
+                margin-top: 16px;
+                max-width: 100%;
+            }
+
+            .comparison {
+                flex-direction: column;
+            }
+
+            .metric-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Site Navigation -->
+    <nav class="site-nav">
+        <div class="site-nav-container">
+            <a href="index.html" class="site-nav-title">GenAI Hackathon Use Cases</a>
+            <div class="site-nav-links">
+                <a href="index.html" class="site-nav-link">Overview</a>
+                <a href="Brand_Aware_Slide_Transformer.html" class="site-nav-link">Brand Slides</a>
+                <a href="Hyper_Personalized_Support_Copilot.html" class="site-nav-link">Support Co-pilot</a>
+                <a href="Dynamic_Policy_Compliance_Assistant.html" class="site-nav-link">Policy Assistant</a>
+                <a href="Adaptive_Learning_Coach.html" class="site-nav-link">Learning Coach</a>
+                <a href="Adaptive_Ecommerce_Offer_Generator.html" class="site-nav-link">Offers & Copy</a>
+                <a href="Design_System_Code_Agent.html" class="site-nav-link active">Design Agent</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Overview</a> ▸ Design-System Code Agent
+        </div>
+        
+        <!-- ========================================
+             PAGE HEADER
+             ======================================== -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1>Design-System Code Agent for On-Brand UI Components</h1>
+                <p class="tagline">An AI coding assistant that generates and updates UI components from design tokens and guidelines, so components stay on-brand as the design system evolves.</p>
+                <div class="pill-tags">
+                    <span class="pill-tag">RAG</span>
+                    <span class="pill-tag">Codegen</span>
+                    <span class="pill-tag secondary">Design Tokens</span>
+                    <span class="pill-tag">Agents</span>
+                    <span class="pill-tag neutral">Dynamic Prompts</span>
+                </div>
+                <div class="metadata-row">
+                    <div class="metadata-item">
+                        <span class="metadata-label">Domain</span>
+                        <span class="metadata-value">Frontend / Design Systems</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Target Users</span>
+                        <span class="metadata-value">Frontend Engineers, Design Teams</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Difficulty</span>
+                        <span class="metadata-value">Intermediate → Advanced</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Estimated Time</span>
+                        <span class="metadata-value">1-2 Days</span>
+                    </div>
+                </div>
+            </div>
+            <div class="page-header-image">
+                <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=400&h=300&fit=crop" alt="Design system components and UI elements on modern interface">
+            </div>
+        </div>
+
+        <!-- ========================================
+             TABLE OF CONTENTS
+             ======================================== -->
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#business-context">Business Context & Impact</a></li>
+                <li><a href="#ai-solution">AI Solution Overview</a></li>
+                <li><a href="#what-evolves">What Evolves? (Dynamic Behavior)</a></li>
+                <li><a href="#architecture">Architecture & Flow</a></li>
+                <li><a href="#hackathon-scope">Hackathon Scope & Tasks</a></li>
+                <li><a href="#data-evaluation">Data & Evaluation</a></li>
+                <li><a href="#risks">Risks & Simplifications</a></li>
+                <li><a href="#next-steps">Ownership & Next Steps</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             SECTION: BUSINESS CONTEXT & IMPACT
+             ======================================== -->
+        <div class="section" id="business-context">
+            <h2>Business Context & Impact</h2>
+            
+            <h3>Business Scenario</h3>
+            <p>Frontend teams maintain design systems—buttons, cards, banners, nav bars—plus token sets for colors, typography, spacing, radii. When design changes (new color palette, new radius, updated accessibility rules), engineers must manually touch many components. Docs get out of sync, and teams often ship UI that is subtly off-brand or inaccessible.</p>
+            
+            <p>A <strong>Design-System Code Agent</strong> reads the <span class="highlight">design tokens + design guidelines</span> and acts as a "code generator & migrator" for UI components. You give it a component spec ("primary button", "card with title, description, CTA"), and it generates React/HTML/Tailwind (or other) implementations matching the current design system. When tokens or guidelines change, the same spec produces updated code—without humans editing prompts or examples by hand.</p>
+
+            <h3>Who Benefits?</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Frontend Engineers</strong></td>
+                        <td>Generate on-brand components automatically without manual token updates</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Design System Teams</strong></td>
+                        <td>Scale component library maintenance with automated code generation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UX / Product Design</strong></td>
+                        <td>Ensure brand consistency across all UI implementations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Accessibility / QA Teams</strong></td>
+                        <td>Automated compliance checks baked into generated components</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Product Teams</strong></td>
+                        <td>Faster rollout of visual refreshes and rebrands</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <h4>Business Impact</h4>
+                <ul>
+                    <li><strong>Reduced manual work</strong> during rebrands or design system updates</li>
+                    <li><strong>Improved consistency</strong> between design and implementation (no stale components)</li>
+                    <li><strong>Accessibility compliance</strong> baked into generated code (contrast, sizes, semantics)</li>
+                    <li><strong>Faster experimentation</strong> with new visual variants (e.g., dark mode, high contrast themes)</li>
+                </ul>
+            </div>
+
+            <div class="metric-cards">
+                <div class="metric-card highlight">
+                    <h4>Manual Changes</h4>
+                    <div class="value">50-70%</div>
+                    <p class="description">Reduction per UI refresh</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Design Compliance</h4>
+                    <div class="value">90%+</div>
+                    <p class="description">Components pass checks automatically</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Update Speed</h4>
+                    <div class="value">&lt;1 Day</div>
+                    <p class="description">Token update to compliant components</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: AI SOLUTION OVERVIEW
+             ======================================== -->
+        <div class="section" id="ai-solution">
+            <h2>AI Solution Overview</h2>
+            
+            <h3>High-Level Description</h3>
+            <p>The Design-System Code Agent is a <strong>RAG + codegen pipeline</strong> that:</p>
+            
+            <ol>
+                <li><strong>Ingests design tokens</strong> (colors, typography, spacing, radii) and <strong>design guidelines</strong> (component rules, accessibility requirements)</li>
+                <li><strong>Accepts component specs</strong> (name, props, use cases, states) as input</li>
+                <li><strong>Retrieves relevant tokens</strong> and guideline snippets for that component</li>
+                <li><strong>Uses an LLM</strong> to generate or refactor component code (e.g., React + Tailwind / CSS / Fluent) that adheres to the current design system</li>
+                <li><strong>When tokens/guidelines change,</strong> a watcher job re-generates code examples and updates prompt few-shots so the agent's behavior evolves automatically</li>
+            </ol>
+
+            <h3>Training Themes Mapping</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Training Theme</th>
+                        <th>How This Idea Exercises It</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RAG (Retrieval)</strong></td>
+                        <td>Retrieval over design docs and component guidelines, not just natural language Q&A</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agents</strong></td>
+                        <td>Spec Interpreter Agent, Design-Context Retriever, Code Generator, Code Critic / Linter, Token Watcher</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Codegen</strong></td>
+                        <td>LLM-generated React/HTML/Tailwind, grounded in tokens and docs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Model Trade-offs (SLM vs LLM)</strong></td>
+                        <td>SLM for basic parsing/classification; LLM for heavy codegen and refactoring</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evaluation & Metrics</strong></td>
+                        <td>Check adherence to tokens, accessibility rules, and visual consistency before vs after token changes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================
+             SECTION: WHAT EVOLVES?
+             ======================================== -->
+        <div class="section" id="what-evolves">
+            <h2>What Evolves? (Dynamic Behavior)</h2>
+            
+            <h3>Evolving Elements</h3>
+            
+            <h4>1. Design Tokens and Theme Values</h4>
+            <ul>
+                <li><strong>Visual tokens:</strong> Colors, typography scales, spacing, radii, border styles, shadows</li>
+                <li><strong>Version files:</strong> <code>tokens_theme_v1.json</code>, <code>tokens_theme_v2.json</code></li>
+                <li><strong>Token structure:</strong> Semantic naming (primary, secondary, background, etc.)</li>
+            </ul>
+
+            <h4>2. Component Examples / Few-Shot Prompts</h4>
+            <ul>
+                <li><strong>Generated snippets:</strong> Examples of how a primary button, card, or alert should look</li>
+                <li><strong>Current tokens usage:</strong> Using active token values</li>
+                <li><strong>Pattern recommendations:</strong> Current recommended patterns (e.g., icon on right, new radius)</li>
+            </ul>
+
+            <h4>3. Guideline Summaries</h4>
+            <ul>
+                <li><strong>Accessibility rules:</strong> Contrast thresholds, minimum font sizes</li>
+                <li><strong>Brand-specific rules:</strong> "Primary button is pill-shaped", component-specific constraints</li>
+                <li><strong>LLM-generated summaries:</strong> Concise extractions from full design documentation</li>
+            </ul>
+
+            <h3>How It Learns & Updates</h3>
+            
+            <h4>Signals Feeding Evolution</h4>
+            <ul>
+                <li><strong>Updated token JSON files:</strong> New palette, new spacing, typography changes</li>
+                <li><strong>Updated design guidelines:</strong> Written by designers in Markdown/Confluence</li>
+                <li><strong>Static analysis (optional):</strong> Detection of existing component code drift or violations</li>
+            </ul>
+
+            <h4>Mechanism: Design-System Watcher Job</h4>
+            <p>The watcher continuously monitors token and guideline file locations. On change:</p>
+            
+            <ol>
+                <li><strong>Re-ingest tokens & docs:</strong> Refresh index in Azure AI Search or local embeddings</li>
+                <li><strong>Use LLM to regenerate:</strong>
+                    <ul>
+                        <li>Concise guidelines summary for prompts</li>
+                        <li>Base component examples for key components (Button, Card, Input)</li>
+                    </ul>
+                </li>
+                <li><strong>Update prompt templates:</strong> Insert fresh examples rather than manually editing text</li>
+                <li><strong>Validate outputs:</strong> Ensure new examples follow updated token values</li>
+            </ol>
+
+            <h3>Observable Before/After Behavior</h3>
+            <div class="comparison">
+                <div class="comparison-card">
+                    <h4>Before Tokens v2 (Blue Theme)</h4>
+                    <p><strong>Token Values:</strong></p>
+                    <ul>
+                        <li>Primary color: <code>#0078D4</code> (blue)</li>
+                        <li>Border radius: <code>4px</code></li>
+                        <li>Font size: <code>14px</code> (smaller)</li>
+                    </ul>
+                    <p><strong>Generated Button Component:</strong></p>
+                    <div class="code-block">
+                        <pre><code>&lt;button className="bg-blue-600 rounded-md text-sm px-4 py-2"&gt;
+  Primary Action
+&lt;/button&gt;</code></pre>
+                    </div>
+                </div>
+                <div class="comparison-card after">
+                    <h4>After Tokens v2 (Teal Theme)</h4>
+                    <p><strong>Updated Token Values:</strong></p>
+                    <ul>
+                        <li>Primary color: <code>#00A3A3</code> (teal)</li>
+                        <li>Border radius: <code>9999px</code> (pill)</li>
+                        <li>Font size: <code>16px</code> (larger)</li>
+                    </ul>
+                    <p><strong>Generated Button Component:</strong></p>
+                    <div class="code-block">
+                        <pre><code>&lt;button className="bg-teal-600 rounded-full text-base px-4 py-2"&gt;
+  Primary Action
+&lt;/button&gt;</code></pre>
+                    </div>
+                    <p><em>No manual prompt edits required—same spec, new tokens!</em></p>
+                </div>
+            </div>
+
+            <div class="callout">
+                <h4>Key Evolution Insight</h4>
+                <p>The agent doesn't require manual prompt updates when design tokens change. By automatically <span class="highlight">regenerating examples and updating few-shots</span>, it ensures that all generated components reflect the current design system—whether it's a color refresh, typography update, or complete rebrand.</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: ARCHITECTURE & FLOW
+             ======================================== -->
+        <div class="section" id="architecture">
+            <h2>Architecture & Flow</h2>
+            
+            <h3>System Modules</h3>
+            
+            <h4>Inputs</h4>
+            <ul>
+                <li><strong>Design tokens JSON:</strong> <code>color.primary = #0078D4</code>, <code>radius.lg = 9999px</code>, <code>spacing.md = 16px</code></li>
+                <li><strong>Design guidelines:</strong> Markdown/PDF docs for component behavior, accessibility, do/don't examples</li>
+                <li><strong>Component spec:</strong> Name, props, state requirements, variant types (primary/secondary, small/large)</li>
+                <li><strong>Existing component code (optional):</strong> For refactoring scenarios</li>
+            </ul>
+
+            <h4>Core Components</h4>
+            <ol>
+                <li><strong>Spec Interpreter:</strong> Takes textual spec ("Primary button with label, icon, disabled state"); normalizes to structured representation (<code>component_name</code>, <code>props</code>, <code>states</code>, <code>slots</code>)</li>
+                
+                <li><strong>Design-Context Retriever (RAG):</strong> Uses Azure AI Search / embeddings over token docs, design guidelines, example component docs; retrieves relevant tokens and guideline snippets</li>
+                
+                <li><strong>Code Generator Agent (LLM):</strong> Prompt includes component spec struct, retrieved tokens & guidelines, current base examples (few-shots); generates component code (React with JSX and Tailwind/Fluent) and optional usage example</li>
+                
+                <li><strong>Code Critic / Linter Agent (optional):</strong> Re-reads generated code; checks token usage consistency and accessibility issues; suggests fixes or re-requests generation</li>
+                
+                <li><strong>Design-System Watcher / Evolution Job:</strong> Periodically detects updated token JSON or guideline docs; re-runs "regenerate examples & prompt materials" pipeline; writes updated examples to prompt-library</li>
+            </ol>
+
+            <h4>Outputs</h4>
+            <ul>
+                <li>Ready-to-use component code snippets</li>
+                <li>Updated example library for future generations</li>
+                <li>Optional: Lint reports and accessibility warnings</li>
+            </ul>
+
+            <h3>Component Generation Flow</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph TB
+    Spec[Component Spec:<br/>Button, Card, etc.] --> Interpreter[Spec Interpreter:<br/>Normalize to Struct]
+    
+    Interpreter --> Retriever[Design-Context Retriever:<br/>RAG Layer]
+    
+    Tokens[(Design Tokens<br/>JSON)] -.Indexed.-> Retriever
+    Guidelines[(Design Guidelines<br/>Docs)] -.Indexed.-> Retriever
+    Examples[(Component Examples<br/>Few-Shots)] -.Loaded.-> Generator
+    
+    Retriever --> Generator[Code Generator Agent:<br/>LLM]
+    Interpreter -.Struct.-> Generator
+    
+    Generator --> Critic[Code Critic /<br/>Linter Agent]
+    Critic --> ComponentCode[Component Code:<br/>React + Tailwind]
+    
+    Critic -.Issues?.-> Generator
+    
+    style Spec fill:#E3F2FD
+    style Tokens fill:#FFF8E1
+    style Guidelines fill:#FFF8E1
+    style Examples fill:#FFE0B2
+    style ComponentCode fill:#E8F5E9
+                </pre>
+                <p class="diagram-caption">Figure 1: Component generation flow from spec to production-ready code</p>
+            </div>
+
+            <h3>Design-System Evolution Loop</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph LR
+    V1[Tokens v1 +<br/>Guidelines v1] --> Watcher1[Design-System<br/>Watcher]
+    Watcher1 --> Examples1[Examples v1:<br/>Generated Code]
+    Examples1 --> Prompts1[Agent Prompts v1:<br/>Few-Shots]
+    
+    Prompts1 -.In use.-> Gen1[Component<br/>Generation v1]
+    
+    V2[Tokens v2 +<br/>Guidelines v2] --> Watcher2[Design-System<br/>Watcher]
+    Watcher2 --> Examples2[Examples v2:<br/>Regenerated Code]
+    Examples2 --> Prompts2[Agent Prompts v2:<br/>Updated Few-Shots]
+    
+    Prompts2 -.In use.-> Gen2[Component<br/>Generation v2]
+    
+    style V1 fill:#E3F2FD
+    style V2 fill:#C8E6C9
+    style Watcher1 fill:#FFE0B2
+    style Watcher2 fill:#FFE0B2
+    style Gen1 fill:#F3F3F3
+    style Gen2 fill:#E8F5E9
+                </pre>
+                <p class="diagram-caption">Figure 2: Evolution loop showing how token and guideline updates automatically refresh the agent's behavior</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: HACKATHON SCOPE & TASKS
+             ======================================== -->
+        <div class="section" id="hackathon-scope">
+            <h2>Hackathon Scope & Tasks</h2>
+            
+            <h3>Hackathon MVP (1-2 Days)</h3>
+            <p>Keep it small and concrete:</p>
+            
+            <h4>Component Set</h4>
+            <p><strong>2 components only:</strong></p>
+            <ul>
+                <li><strong>Button:</strong> Primary / secondary variants with disabled state</li>
+                <li><strong>Card:</strong> Title, description, CTA button</li>
+            </ul>
+
+            <h4>Themes</h4>
+            <p><strong>Two token versions</strong> with obvious differences:</p>
+            <ul>
+                <li><code>tokens_v1.json</code>: Blue palette, 4px radius, standard spacing</li>
+                <li><code>tokens_v2.json</code>: Teal palette, pill radius (9999px), larger spacing</li>
+            </ul>
+
+            <h4>Teams Implement</h4>
+            <ul>
+                <li><strong>CLI or notebook pipeline</strong> that:
+                    <ul>
+                        <li>Loads tokens and guidelines</li>
+                        <li>Given component spec (Button/Card), generates React/HTML/Tailwind snippet</li>
+                    </ul>
+                </li>
+                <li><strong>Evolution step:</strong>
+                    <ul>
+                        <li>Switch from tokens v1 → v2</li>
+                        <li>Regenerate base examples and show code differences</li>
+                    </ul>
+                </li>
+                <li><strong>Simple tests:</strong> Check that no hard-coded colors remain; all use tokens</li>
+            </ul>
+
+            <h3>Core Tasks for Participants</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Category</th>
+                        <th>Specific Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Token Parsing</strong></td>
+                        <td>Parse token JSON and expose to LLM (summarized view in prompt or RAG retrieval)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Spec Interpretation</strong></td>
+                        <td>Implement Spec Interpreter (could be simple manual struct for hackathon)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Code Generation</strong></td>
+                        <td>Implement Code Generator call to Azure OpenAI with token context</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Watcher Simulation</strong></td>
+                        <td>Script that replaces <code>tokens_current.json</code> with v2, calls generation again, shows side-by-side comparison</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Stretch Goals</h3>
+            <div class="callout warning">
+                <h4>Advanced Features (Time Permitting)</h4>
+                <ul>
+                    <li><strong>Accessibility constraints:</strong> Add min font sizes, contrast ratios to guidelines</li>
+                    <li><strong>Automatic lint step:</strong> LLM-based critic or simple string checks for token compliance</li>
+                    <li><strong>Multi-framework support:</strong> Generate code for both React + Tailwind AND plain HTML + CSS</li>
+                    <li><strong>Micro-UI:</strong> Form where user types a spec and sees generated code for current tokens</li>
+                    <li><strong>Dark mode:</strong> Support multiple theme variants (light/dark) from same token structure</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: DATA & EVALUATION
+             ======================================== -->
+        <div class="section" id="data-evaluation">
+            <h2>Data & Evaluation</h2>
+            
+            <h3>Data Sources</h3>
+            
+            <h4>Design Tokens (Synthetic or Borrowed)</h4>
+            <p>Example structure (simplified):</p>
+            <div class="code-block">
+                <pre><code>// tokens_v1.json (Blue Theme)
+{
+  "color": {
+    "primary": "#0078D4",
+    "primaryHover": "#005A9E",
+    "background": "#FFFFFF",
+    "text": "#333333"
+  },
+  "radius": {
+    "sm": "2px",
+    "md": "4px",
+    "lg": "8px"
+  },
+  "spacing": {
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px"
+  },
+  "font": {
+    "heading": "20px",
+    "body": "14px"
+  }
+}
+
+// tokens_v2.json (Teal Theme, Pill Radius)
+{
+  "color": {
+    "primary": "#00A3A3",
+    "primaryHover": "#008080",
+    "background": "#FFFFFF",
+    "text": "#333333"
+  },
+  "radius": {
+    "sm": "4px",
+    "md": "8px",
+    "lg": "9999px"
+  },
+  "spacing": {
+    "sm": "12px",
+    "md": "20px",
+    "lg": "32px"
+  },
+  "font": {
+    "heading": "24px",
+    "body": "16px"
+  }
+}</code></pre>
+            </div>
+
+            <h4>Design Guidelines (Synthetic Text Docs)</h4>
+            <p>Short Markdown docs per component with:</p>
+            <ul>
+                <li><strong>Do/don't rules:</strong> "Primary button always uses <code>color.primary</code>"</li>
+                <li><strong>Accessibility hints:</strong> "Ensure text contrast >= 4.5:1"</li>
+                <li><strong>Layout hints:</strong> Padding, spacing, icon placement rules</li>
+            </ul>
+
+            <h4>Optional Existing Example Code</h4>
+            <p>Minimal initial implementation for Button/Card that the agent can refactor or use as baseline.</p>
+
+            <h3>Evaluation Approach</h3>
+            
+            <h4>Functional Evaluation</h4>
+            <ul>
+                <li><strong>Code validity:</strong> Does generated code compile/run (in principle)?</li>
+                <li><strong>Token usage:</strong> Does it use token-based classes/variables for color, spacing, radius?</li>
+                <li><strong>Component completeness:</strong> Are props & states implemented reasonably?</li>
+            </ul>
+
+            <h4>Evolution Evaluation</h4>
+            <p>Fix component spec and guidelines; vary tokens v1 vs v2:</p>
+            <ul>
+                <li><strong>Compare generated code:</strong>
+                    <ul>
+                        <li>Class names / CSS variables should change according to new tokens</li>
+                        <li>No stale references to old colors or radii</li>
+                    </ul>
+                </li>
+                <li><strong>Simple assertions:</strong>
+                    <ul>
+                        <li>In v2, ensure <code>rounded-full</code> or equivalent appears for primary button</li>
+                        <li>Colors/variables are updated to v2 values</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4>Engineering Discussion Points</h4>
+            <ul>
+                <li><strong>Prompt size:</strong> How large can token JSON be before it impacts performance?</li>
+                <li><strong>Token strategy:</strong> Trade-off between passing full tokens vs pre-summarizing per component</li>
+                <li><strong>Determinism:</strong> Consistency of LLM-generated code across multiple runs</li>
+            </ul>
+
+            <div class="callout">
+                <h4>Success Criteria</h4>
+                <ul>
+                    <li>✓ Generated components use token references, not hard-coded values</li>
+                    <li>✓ Switching from v1 to v2 tokens produces visibly different code</li>
+                    <li>✓ No manual prompt editing required when tokens change</li>
+                    <li>✓ Code follows accessibility and design guidelines</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: RISKS & SIMPLIFICATIONS
+             ======================================== -->
+        <div class="section" id="risks">
+            <h2>Risks & Simplifications</h2>
+            
+            <h3>Risks & Complexity Hotspots</h3>
+            <div class="callout warning">
+                <h4>⚠️ Potential Challenges</h4>
+                <ul>
+                    <li><strong>Prompt bloat:</strong> Passing entire token sets and guidelines wholesale can exceed context limits</li>
+                    <li><strong>Framework complexity:</strong> Supporting too many frameworks (React + Angular + Vue) adds unnecessary complexity</li>
+                    <li><strong>Visual perfection:</strong> Over-focusing on pixel-perfect output vs demonstrating evolving AI behavior</li>
+                    <li><strong>Code consistency:</strong> LLM-generated code may not be deterministic or consistent enough</li>
+                    <li><strong>Integration overhead:</strong> Real design system integration requires significant setup</li>
+                </ul>
+            </div>
+
+            <h3>Planned Simplifications for Hackathon</h3>
+            <ul>
+                <li><strong>Single stack:</strong> Use ONE framework only for codegen (e.g., React + Tailwind OR HTML + CSS, choose one per team)</li>
+                <li><strong>Small token sets:</strong> Keep tokens readable—10-20 key tokens, not hundreds</li>
+                <li><strong>Minimal component surface:</strong> 2 simple components with 2-3 props each</li>
+                <li><strong>Focus on evolution:</strong> Clear difference between v1 and v2 outputs, not full design-system complexity</li>
+                <li><strong>Synthetic data:</strong> Use made-up tokens and guidelines, not production design systems</li>
+            </ul>
+
+            <h3>Fit with Audience & Training</h3>
+            <div class="callout">
+                <h4>Why This Use Case Works</h4>
+                <p>Excellent fit for frontend-leaning engineers and those interested in dev tooling. Demonstrates:</p>
+                <ul>
+                    <li><strong>RAG over structured docs:</strong> Tokens + guidelines (non-traditional RAG use case)</li>
+                    <li><strong>Codegen with evolving context:</strong> LLM-generated code that adapts to changing design systems</li>
+                    <li><strong>Agents and watcher patterns:</strong> Continuous adaptation through automated monitoring</li>
+                    <li><strong>Visual storytelling:</strong> Easy to show "before vs after rebrand" demo</li>
+                    <li><strong>Practical value:</strong> Directly applicable to real frontend development workflows</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: OWNERSHIP & NEXT STEPS
+             ======================================== -->
+        <div class="section" id="next-steps">
+            <h2>Ownership & Next Steps</h2>
+            
+            <h3>Internal Ownership</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Responsibilities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Design/System Owner</strong></td>
+                        <td>
+                            • Define synthetic token sets (v1, v2) with clear differences<br>
+                            • Write short component guidelines docs<br>
+                            • Provide design rationale for token changes
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tech Owner</strong></td>
+                        <td>
+                            • Prep starter repo with token loader<br>
+                            • Create simple "spec → prompt → code" script<br>
+                            • Build example test script to compare v1 vs v2 outputs<br>
+                            • Deploy Azure OpenAI models for codegen
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Prep Work Before Hackathon</h3>
+            <ul>
+                <li><strong>Finalize token JSONs:</strong> Create <code>tokens_v1.json</code> and <code>tokens_v2.json</code> with obvious visual differences</li>
+                <li><strong>Write guidelines docs:</strong> Short Markdown files with do/don't rules and accessibility hints</li>
+                <li><strong>Define canonical specs:</strong> 1-2 component specs (Button, Card) as examples</li>
+                <li><strong>Deploy Azure OpenAI:</strong> Set up model(s) for codegen with appropriate context window</li>
+                <li><strong>Optional baseline:</strong> Provide minimal non-AI implementation for comparison</li>
+                <li><strong>Test infrastructure:</strong> Verify token parsing, LLM calls, and code generation pipeline</li>
+            </ul>
+
+            <h3>Post-Hackathon Potential</h3>
+            <div class="callout">
+                <h4>Future Applications</h4>
+                <ul>
+                    <li><strong>Internal design-system assistant:</strong> Deploy as production tool for frontend teams</li>
+                    <li><strong>Training reference:</strong> Use pattern for "LLM + design tokens + RAG" systems</li>
+                    <li><strong>Dev-productivity agents:</strong> Keep code in sync with evolving design systems</li>
+                    <li><strong>Multi-brand support:</strong> Generate components for different brand guidelines from shared logic</li>
+                    <li><strong>Migration tooling:</strong> Automate large-scale component updates during rebrands</li>
+                    <li><strong>Documentation generation:</strong> Auto-generate Storybook stories and usage examples</li>
+                </ul>
+            </div>
+
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=480&h=320&fit=crop" alt="Web development with design system components and UI toolkit">
+                <p class="image-caption">Design system components automatically generated and kept in sync with evolving brand guidelines</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             PAGE NAVIGATION
+             ======================================== -->
+        <div class="page-navigation">
+            <a href="Adaptive_Ecommerce_Offer_Generator.html" class="nav-button secondary">← Previous: Offers & Copy</a>
+            <a href="index.html" class="nav-button">Back to Overview</a>
+            <a href="Brand_Aware_Slide_Transformer.html" class="nav-button secondary">Next: Brand Slides →</a>
+        </div>
+
+        <!-- ========================================
+             FOOTER
+             ======================================== -->
+        <div style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E0E0E0; color: #888888; font-size: 14px;">
+            <strong>Use Case:</strong> Design-System Code Agent for On-Brand UI Components | <strong>Last Updated:</strong> November 2025
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         MERMAID INITIALIZATION
+         ======================================== -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+
+</body>
+</html>

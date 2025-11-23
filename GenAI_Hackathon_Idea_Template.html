@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Hackathon Idea Template - Documentation</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ========================================
+           MAIN CONTAINER & LAYOUT
+           ======================================== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #0078D4;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #444444;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #444444;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #444444;
+        }
+
+        strong {
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           PAGE HEADER
+           ======================================== */
+        .page-header {
+            background: linear-gradient(135deg, #F9F9F9 0%, #FFFFFF 100%);
+            padding: 32px 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-header-content {
+            flex: 1;
+        }
+
+        .page-header-image {
+            max-width: 280px;
+            margin-left: 24px;
+        }
+
+        .page-header-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #666666;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        /* ========================================
+           PILL TAGS
+           ======================================== */
+        .pill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-tag.secondary {
+            background-color: #FF8C42;
+        }
+
+        .pill-tag.neutral {
+            background-color: #666666;
+        }
+
+        /* ========================================
+           METADATA ROW
+           ======================================== */
+        .metadata-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 16px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888888;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .metadata-value {
+            font-size: 15px;
+            color: #333333;
+            font-weight: 500;
+        }
+
+        /* ========================================
+           TABLE OF CONTENTS / NAVIGATION
+           ======================================== */
+        .toc {
+            background-color: #F3F3F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            border-left: 4px solid #00A3A3;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #00A3A3;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #0078D4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #00A3A3;
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            /* Styles applied via h2 */
+        }
+
+        /* ========================================
+           CALLOUT BOXES
+           ======================================== */
+        .callout {
+            background-color: #F9F9F9;
+            border-left: 4px solid #00A3A3;
+            padding: 20px 24px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .callout h4 {
+            font-size: 18px;
+            color: #00A3A3;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .callout ul {
+            margin-left: 20px;
+        }
+
+        .callout.warning {
+            border-left-color: #FF8C42;
+            background-color: #FFF8F3;
+        }
+
+        .callout.warning h4 {
+            color: #FF8C42;
+        }
+
+        /* ========================================
+           METRIC CARDS
+           ======================================== */
+        .metric-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .metric-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .metric-card.highlight {
+            background-color: #FFF8F3;
+            border-color: #FF8C42;
+        }
+
+        .metric-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #888888;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 4px;
+        }
+
+        .metric-card.highlight .value {
+            color: #FF8C42;
+        }
+
+        .metric-card .description {
+            font-size: 13px;
+            color: #666666;
+        }
+
+        /* ========================================
+           TABLES
+           ======================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid #E0E0E0;
+            color: #444444;
+        }
+
+        tbody tr:hover {
+            background-color: #F9F9F9;
+        }
+
+        /* ========================================
+           CODE BLOCKS
+           ======================================== */
+        .code-block {
+            background-color: #F3F3F3;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333333;
+        }
+
+        .code-block code {
+            font-family: inherit;
+        }
+
+        /* ========================================
+           DIAGRAMS (Mermaid)
+           ======================================== */
+        .diagram {
+            margin: 32px 0;
+            padding: 24px;
+            background-color: #FAFAFA;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .diagram-caption {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           IMAGES
+           ======================================== */
+        .image-block {
+            margin: 24px auto;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .image-caption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           HIGHLIGHT SPAN
+           ======================================== */
+        .highlight {
+            background-color: #FFF8E1;
+            color: #333333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           BEFORE / AFTER COMPARISON
+           ======================================== */
+        .comparison {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .comparison-card {
+            flex: 1;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .comparison-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        .comparison-card.after h4 {
+            color: #00A3A3;
+        }
+
+        .comparison-card p {
+            font-size: 14px;
+            color: #555555;
+            margin: 0;
+        }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .page-header-image {
+                margin-left: 0;
+                margin-top: 16px;
+                max-width: 100%;
+            }
+
+            .comparison {
+                flex-direction: column;
+            }
+
+            .metric-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- ========================================
+             PAGE HEADER
+             ======================================== -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1>GenAI Hackathon Idea Template</h1>
+                <p class="tagline">A comprehensive reference for creating clean, professional HTML one-pagers for your GenAI hackathon use cases.</p>
+                <div class="pill-tags">
+                    <span class="pill-tag">Documentation</span>
+                    <span class="pill-tag secondary">Template</span>
+                    <span class="pill-tag neutral">Reference</span>
+                </div>
+            </div>
+            <div class="page-header-image">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" alt="Modern workspace with data visualization on computer screens">
+            </div>
+        </div>
+
+        <!-- ========================================
+             TABLE OF CONTENTS
+             ======================================== -->
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#overview">Overview & Purpose</a></li>
+                <li><a href="#visual-style">Visual Style & Layout Principles</a></li>
+                <li><a href="#components">Reusable Components Library</a></li>
+                <li><a href="#template-structure">Content Template Structure</a></li>
+                <li><a href="#diagrams">Working with Diagrams</a></li>
+                <li><a href="#images">Image Guidelines</a></li>
+                <li><a href="#technical">Technical Implementation</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             SECTION: OVERVIEW & PURPOSE
+             ======================================== -->
+        <div class="section" id="overview">
+            <h2>Overview & Purpose</h2>
+            
+            <p>This template provides a <strong>consistent, professional structure</strong> for creating GenAI hackathon idea one-pagers. Each idea page follows the same visual style and content organization, making it easy to:</p>
+            
+            <ul>
+                <li>Communicate complex AI concepts clearly and professionally</li>
+                <li>Maintain visual consistency across multiple use case pages</li>
+                <li>Highlight business impact, technical architecture, and evolution mechanisms</li>
+                <li>Provide actionable guidance for hackathon participants</li>
+            </ul>
+
+            <div class="callout">
+                <h4>Key Design Philosophy</h4>
+                <ul>
+                    <li><strong>Clean & professional</strong> – No sci-fi AI effects, neon glows, or heavy shadows</li>
+                    <li><strong>White space matters</strong> – Generous padding and margins for readability</li>
+                    <li><strong>Accent colors with purpose</strong> – Strategic use of teal, blue, and orange</li>
+                    <li><strong>Content-first</strong> – Typography and layout enhance understanding</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: VISUAL STYLE & LAYOUT
+             ======================================== -->
+        <div class="section" id="visual-style">
+            <h2>Visual Style & Layout Principles</h2>
+
+            <h3>Color Palette</h3>
+            <div class="metric-cards">
+                <div class="metric-card">
+                    <h4>Primary Accent</h4>
+                    <div class="value" style="color: #0078D4;">#0078D4</div>
+                    <p class="description">Blue - Headers, links, key elements</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Secondary Accent</h4>
+                    <div class="value" style="color: #00A3A3;">#00A3A3</div>
+                    <p class="description">Teal - Section borders, callouts</p>
+                </div>
+                <div class="metric-card highlight">
+                    <h4>Highlight Accent</h4>
+                    <div class="value">#FF8C42</div>
+                    <p class="description">Orange - Important metrics, badges</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Neutral Gray</h4>
+                    <div class="value" style="color: #666666;">#F3F3F3</div>
+                    <p class="description">Light gray - Backgrounds, borders</p>
+                </div>
+            </div>
+
+            <h3>Typography Scale</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Size</th>
+                        <th>Weight</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>H1</td>
+                        <td>32px</td>
+                        <td>Bold (700)</td>
+                        <td>Page title</td>
+                    </tr>
+                    <tr>
+                        <td>H2</td>
+                        <td>24px</td>
+                        <td>Semi-bold (600)</td>
+                        <td>Section headers</td>
+                    </tr>
+                    <tr>
+                        <td>H3</td>
+                        <td>20px</td>
+                        <td>Semi-bold (600)</td>
+                        <td>Subsection headers</td>
+                    </tr>
+                    <tr>
+                        <td>Body</td>
+                        <td>16px</td>
+                        <td>Normal (400)</td>
+                        <td>Regular text</td>
+                    </tr>
+                    <tr>
+                        <td>Small/Caption</td>
+                        <td>13-14px</td>
+                        <td>Normal (400)</td>
+                        <td>Metadata, captions</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Layout Principles</h3>
+            <ul>
+                <li><strong>Content width:</strong> Centered container with max-width of 1100px</li>
+                <li><strong>Main padding:</strong> 32px vertical, 24px horizontal</li>
+                <li><strong>Section spacing:</strong> 32-40px between major sections</li>
+                <li><strong>Responsive:</strong> Stacks gracefully on mobile devices</li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             SECTION: REUSABLE COMPONENTS
+             ======================================== -->
+        <div class="section" id="components">
+            <h2>Reusable Components Library</h2>
+
+            <h3>1. Pill Tags</h3>
+            <p>Use pill tags to quickly communicate key themes or technologies:</p>
+            <div class="pill-tags">
+                <span class="pill-tag">RAG</span>
+                <span class="pill-tag">Agents</span>
+                <span class="pill-tag">Multimodal</span>
+                <span class="pill-tag secondary">SLM vs LLM</span>
+                <span class="pill-tag neutral">Evaluation</span>
+            </div>
+            <div class="code-block">
+                <pre><code>&lt;div class="pill-tags"&gt;
+    &lt;span class="pill-tag"&gt;RAG&lt;/span&gt;
+    &lt;span class="pill-tag secondary"&gt;SLM vs LLM&lt;/span&gt;
+    &lt;span class="pill-tag neutral"&gt;Evaluation&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <h3>2. Metadata Row</h3>
+            <p>Display structured metadata about the idea:</p>
+            <div class="metadata-row">
+                <div class="metadata-item">
+                    <span class="metadata-label">Domain</span>
+                    <span class="metadata-value">Customer Support</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Target Users</span>
+                    <span class="metadata-value">Support Agents, Managers</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Difficulty</span>
+                    <span class="metadata-value">Intermediate</span>
+                </div>
+                <div class="metadata-item">
+                    <span class="metadata-label">Estimated Time</span>
+                    <span class="metadata-value">1-2 Days</span>
+                </div>
+            </div>
+
+            <h3>3. Callout Boxes</h3>
+            <p>Highlight important information or impact statements:</p>
+            
+            <div class="callout">
+                <h4>Business Impact</h4>
+                <ul>
+                    <li><strong>↓ 20%</strong> average resolution time</li>
+                    <li><strong>↑ 15%</strong> customer satisfaction scores</li>
+                    <li><strong>↓ 30%</strong> escalation rate</li>
+                </ul>
+            </div>
+
+            <div class="callout warning">
+                <h4>⚠️ Important Consideration</h4>
+                <p>This is a warning-style callout for risks, complexity hotspots, or critical notes that require special attention.</p>
+            </div>
+
+            <h3>4. Metric Cards</h3>
+            <p>Showcase key metrics or targets in an eye-catching format:</p>
+            
+            <div class="metric-cards">
+                <div class="metric-card">
+                    <h4>Resolution Time</h4>
+                    <div class="value">-20%</div>
+                    <p class="description">Target reduction in handling time</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Accuracy</h4>
+                    <div class="value">95%</div>
+                    <p class="description">Policy compliance target</p>
+                </div>
+                <div class="metric-card highlight">
+                    <h4>Cost Savings</h4>
+                    <div class="value">$50K</div>
+                    <p class="description">Projected annual savings</p>
+                </div>
+            </div>
+
+            <h3>5. Comparison Cards (Before/After)</h3>
+            <p>Show evolution clearly with side-by-side comparisons:</p>
+            
+            <div class="comparison">
+                <div class="comparison-card">
+                    <h4>Before Evolution</h4>
+                    <p><strong>Static prompt:</strong> "You are a helpful support assistant. Answer questions about our products."</p>
+                </div>
+                <div class="comparison-card after">
+                    <h4>After Evolution</h4>
+                    <p><strong>Personalized prompt:</strong> "You are a support assistant specializing in enterprise accounts. Prioritize SLA compliance and proactive solutions based on account history."</p>
+                </div>
+            </div>
+
+            <h3>6. Data Tables</h3>
+            <p>Present structured information clearly:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Training Theme</th>
+                        <th>How This Idea Exercises It</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>RAG (Retrieval)</td>
+                        <td>Searches knowledge base and past tickets for relevant context</td>
+                    </tr>
+                    <tr>
+                        <td>Agents</td>
+                        <td>Orchestrates multi-step workflows: classify, retrieve, respond, log</td>
+                    </tr>
+                    <tr>
+                        <td>SLM vs LLM Trade-offs</td>
+                        <td>Fast SLM for classification, powerful LLM for complex responses</td>
+                    </tr>
+                    <tr>
+                        <td>Evaluation</td>
+                        <td>Tracks resolution time, accuracy, and user satisfaction metrics</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>7. Inline Highlights</h3>
+            <p>Use <span class="highlight">.highlight</span> class to emphasize <span class="highlight">key terms</span> or <span class="highlight">important concepts</span> within running text.</p>
+        </div>
+
+        <!-- ========================================
+             SECTION: CONTENT TEMPLATE STRUCTURE
+             ======================================== -->
+        <div class="section" id="template-structure">
+            <h2>Content Template Structure</h2>
+
+            <p>Every idea page follows this <strong>standardized structure</strong> with nine main sections:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>Purpose</th>
+                        <th>Key Components</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Page Header</strong></td>
+                        <td>Introduce the idea with title, tagline, and quick context</td>
+                        <td>Title (H1), tagline, pill tags, metadata row, optional hero image</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Business Context</strong></td>
+                        <td>Explain the problem, users, and business impact</td>
+                        <td>Story paragraph, user table, business impact callout, metric cards</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. AI Solution Overview</strong></td>
+                        <td>Describe the AI system and how it addresses the problem</td>
+                        <td>Solution description, training themes mapping table</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. What Evolves?</strong></td>
+                        <td>Show dynamic behavior and evolution mechanisms</td>
+                        <td>Before/after comparisons, evolution narrative, signal descriptions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Architecture & Flow</strong></td>
+                        <td>Visualize the technical architecture</td>
+                        <td>Text description, mermaid diagrams, module breakdowns</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Hackathon Scope</strong></td>
+                        <td>Define MVP, core tasks, and stretch goals</td>
+                        <td>Bulleted task lists, core vs stretch table</td>
+                    </tr>
+                    <tr>
+                        <td><strong>7. Data & Evaluation</strong></td>
+                        <td>Specify data sources and evaluation approach</td>
+                        <td>Data source table, evaluation types, code snippets</td>
+                    </tr>
+                    <tr>
+                        <td><strong>8. Risks & Simplifications</strong></td>
+                        <td>Acknowledge complexity and planned scope reductions</td>
+                        <td>Risk bullets, simplification callout</td>
+                    </tr>
+                    <tr>
+                        <td><strong>9. Next Steps</strong></td>
+                        <td>Define ownership and preparation work</td>
+                        <td>Owner list, prep work bullets, post-hackathon usage</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <h4>Content Writing Guidelines</h4>
+                <ul>
+                    <li><strong>Be concise:</strong> 3-6 sentences for stories, 2-3 paragraphs for overviews</li>
+                    <li><strong>Use active voice:</strong> "The agent retrieves context" vs "Context is retrieved"</li>
+                    <li><strong>Highlight metrics:</strong> Use bold and color for numbers and impact statements</li>
+                    <li><strong>Balance detail:</strong> Provide enough for understanding without overwhelming</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: WORKING WITH DIAGRAMS
+             ======================================== -->
+        <div class="section" id="diagrams">
+            <h2>Working with Diagrams</h2>
+
+            <p>Diagrams use <strong>Mermaid.js</strong> for creating flowcharts, sequence diagrams, and architecture visualizations directly in HTML.</p>
+
+            <h3>Example: Simple Flow Diagram</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph LR
+    U[User Query] --> C[Classifier/Router]
+    C --> R[RAG Search]
+    R --> L[LLM Generation]
+    L --> O[Response Output]
+    O --> F[Feedback Loop]
+    F --> E[Evolution Job]
+    E -.Updates.-> C
+                </pre>
+                <p class="diagram-caption">Figure 1: High-level system flow with evolution feedback loop</p>
+            </div>
+
+            <h3>Example: Multi-Agent Architecture</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph TB
+    Input[User Input] --> Planner[Planner Agent]
+    Planner --> Executor[Executor Agent]
+    Executor --> Tool1[Tool: Search]
+    Executor --> Tool2[Tool: Calculator]
+    Executor --> Tool3[Tool: API Call]
+    Tool1 --> Critic[Critic Agent]
+    Tool2 --> Critic
+    Tool3 --> Critic
+    Critic -->|Approved| Output[Final Response]
+    Critic -->|Needs Revision| Planner
+                </pre>
+                <p class="diagram-caption">Figure 2: Multi-agent system with planner, executor, and critic roles</p>
+            </div>
+
+            <h3>Implementation Code</h3>
+            <div class="code-block">
+                <pre><code>&lt;div class="diagram"&gt;
+    &lt;pre class="mermaid"&gt;
+graph LR
+    A[Start] --&gt; B[Process]
+    B --&gt; C[End]
+    &lt;/pre&gt;
+    &lt;p class="diagram-caption"&gt;Figure: Simple flow&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Include Mermaid script once at end of body --&gt;
+&lt;script type="module"&gt;
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true });
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="callout">
+                <h4>Diagram Best Practices</h4>
+                <ul>
+                    <li>Keep diagrams <strong>simple and focused</strong> – max 8-10 nodes per diagram</li>
+                    <li>Use <strong>consistent naming</strong> for nodes across all idea pages</li>
+                    <li>Include <strong>captions</strong> to explain what the diagram shows</li>
+                    <li>Use different arrow styles for different relationships (solid, dashed, etc.)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: IMAGE GUIDELINES
+             ======================================== -->
+        <div class="section" id="images">
+            <h2>Image Guidelines</h2>
+
+            <p>Images should be used <strong>sparingly and purposefully</strong> to support understanding, not as decoration.</p>
+
+            <h3>When to Use Images</h3>
+            <ul>
+                <li><strong>Header area:</strong> One hero-style image (200-300px wide) that represents the domain</li>
+                <li><strong>Section illustrations:</strong> Conceptual diagrams that clarify complex flows</li>
+                <li><strong>Icons:</strong> Small visual markers for section types (data, architecture, risks)</li>
+            </ul>
+
+            <h3>Image Style Requirements</h3>
+            <div class="metric-cards">
+                <div class="metric-card">
+                    <h4>Professional</h4>
+                    <div class="value">✓</div>
+                    <p class="description">Clean, business-appropriate imagery</p>
+                </div>
+                <div class="metric-card">
+                    <h4>No Sci-Fi AI</h4>
+                    <div class="value">✗</div>
+                    <p class="description">Avoid neon, glowing effects, robots</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Generic</h4>
+                    <div class="value">✓</div>
+                    <p class="description">No specific brand logos or trademarks</p>
+                </div>
+            </div>
+
+            <h3>Example: Image Block</h3>
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=480&h=320&fit=crop" alt="Team collaboration meeting with diverse professionals">
+                <p class="image-caption">Example: Clean, professional team collaboration image suitable for business context sections</p>
+            </div>
+
+            <div class="code-block">
+                <pre><code>&lt;div class="image-block"&gt;
+    &lt;img src="https://example.com/image.jpg" 
+         alt="Descriptive alt text for accessibility"&gt;
+    &lt;p class="image-caption"&gt;Caption explaining the image's relevance&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="callout warning">
+                <h4>⚠️ Image Accessibility</h4>
+                <p>Always include <strong>meaningful alt text</strong> that describes the image's purpose and content. This is critical for screen readers and when images fail to load.</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: TECHNICAL IMPLEMENTATION
+             ======================================== -->
+        <div class="section" id="technical">
+            <h2>Technical Implementation</h2>
+
+            <h3>HTML Document Structure</h3>
+            <div class="code-block">
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;[Idea Name] - GenAI Hackathon&lt;/title&gt;
+    &lt;style&gt;
+        /* All CSS styles here */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;!-- Content sections --&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Mermaid initialization at end --&gt;
+    &lt;script type="module"&gt;
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h3>CSS Organization</h3>
+            <p>The CSS is organized into logical sections within the <code>&lt;style&gt;</code> block:</p>
+            <ol>
+                <li><strong>Global styles & reset</strong> – Base styles, box-sizing, body defaults</li>
+                <li><strong>Main container & layout</strong> – Content width, padding, centering</li>
+                <li><strong>Typography</strong> – H1-H6, paragraphs, lists, links</li>
+                <li><strong>Component styles</strong> – Each reusable component (pills, cards, tables, etc.)</li>
+                <li><strong>Responsive adjustments</strong> – Mobile breakpoints and adaptations</li>
+            </ol>
+
+            <h3>Key CSS Classes Reference</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class Name</th>
+                        <th>Purpose</th>
+                        <th>Common Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>.container</code></td>
+                        <td>Main content wrapper</td>
+                        <td>Wraps entire page content</td>
+                    </tr>
+                    <tr>
+                        <td><code>.page-header</code></td>
+                        <td>Top section with title and intro</td>
+                        <td>First element in container</td>
+                    </tr>
+                    <tr>
+                        <td><code>.tagline</code></td>
+                        <td>One-sentence pitch</td>
+                        <td>Under H1 in page header</td>
+                    </tr>
+                    <tr>
+                        <td><code>.pill-tag</code></td>
+                        <td>Colored badge/tag</td>
+                        <td>Tech themes, categories</td>
+                    </tr>
+                    <tr>
+                        <td><code>.metadata-row</code></td>
+                        <td>Key-value metadata display</td>
+                        <td>Domain, users, difficulty, time</td>
+                    </tr>
+                    <tr>
+                        <td><code>.toc</code></td>
+                        <td>Table of contents navigation</td>
+                        <td>After page header</td>
+                    </tr>
+                    <tr>
+                        <td><code>.section</code></td>
+                        <td>Major content section wrapper</td>
+                        <td>Each numbered section</td>
+                    </tr>
+                    <tr>
+                        <td><code>.callout</code></td>
+                        <td>Highlighted information box</td>
+                        <td>Impact statements, notes</td>
+                    </tr>
+                    <tr>
+                        <td><code>.metric-card</code></td>
+                        <td>Key metric display card</td>
+                        <td>Business metrics, targets</td>
+                    </tr>
+                    <tr>
+                        <td><code>.comparison</code></td>
+                        <td>Before/after comparison container</td>
+                        <td>Evolution examples</td>
+                    </tr>
+                    <tr>
+                        <td><code>.code-block</code></td>
+                        <td>Code snippet container</td>
+                        <td>Config examples, pseudo-code</td>
+                    </tr>
+                    <tr>
+                        <td><code>.diagram</code></td>
+                        <td>Mermaid diagram wrapper</td>
+                        <td>Architecture visualizations</td>
+                    </tr>
+                    <tr>
+                        <td><code>.image-block</code></td>
+                        <td>Image with caption container</td>
+                        <td>Illustrations, photos</td>
+                    </tr>
+                    <tr>
+                        <td><code>.highlight</code></td>
+                        <td>Inline text highlight</td>
+                        <td>Important terms in paragraphs</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Responsive Design</h3>
+            <p>The template includes mobile-responsive adjustments that activate at <strong>768px width</strong>:</p>
+            <ul>
+                <li>Page header switches to single column (image below text)</li>
+                <li>Metric cards stack vertically</li>
+                <li>Comparison cards stack vertically</li>
+                <li>Font sizes slightly reduced for mobile readability</li>
+                <li>Padding adjusted for smaller screens</li>
+            </ul>
+
+            <div class="callout">
+                <h4>Self-Contained Design</h4>
+                <p>Each HTML file is completely <strong>self-contained</strong> with all CSS inline and external dependencies limited to:</p>
+                <ul>
+                    <li>Mermaid.js CDN for diagrams</li>
+                    <li>Optional images from trusted sources (Unsplash, etc.)</li>
+                </ul>
+                <p>No frameworks like Bootstrap or Tailwind are used, ensuring full control and lightweight files.</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             FINAL NOTES
+             ======================================== -->
+        <div class="section">
+            <h2>Next Steps: Creating Idea Pages</h2>
+            
+            <p>Now that you have this template as reference, you can create individual idea pages by:</p>
+            
+            <ol>
+                <li><strong>Providing the content</strong> for your specific use case (Support Co-pilot, Policy Assistant, etc.)</li>
+                <li><strong>Following the 9-section structure</strong> documented above</li>
+                <li><strong>Using the reusable components</strong> (pills, callouts, metric cards, tables, diagrams)</li>
+                <li><strong>Maintaining the visual style</strong> (colors, typography, spacing)</li>
+            </ol>
+
+            <div class="callout">
+                <h4>Quality Checklist for New Pages</h4>
+                <ul>
+                    <li>✓ All 9 sections present and properly structured</li>
+                    <li>✓ At least one mermaid diagram in Architecture section</li>
+                    <li>✓ Business impact callout with specific metrics</li>
+                    <li>✓ Before/after comparison for evolution mechanisms</li>
+                    <li>✓ Training themes mapping table completed</li>
+                    <li>✓ Table of contents with working anchor links</li>
+                    <li>✓ Meaningful alt text on all images</li>
+                    <li>✓ Consistent use of accent colors and highlights</li>
+                </ul>
+            </div>
+
+            <p style="text-align: center; margin-top: 48px; color: #888888; font-size: 14px;">
+                <strong>Template Version:</strong> 1.0 | <strong>Last Updated:</strong> November 2025
+            </p>
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         MERMAID INITIALIZATION
+         ======================================== -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learning Coach for Engineers - GenAI Hackathon</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ========================================
+           MAIN CONTAINER & LAYOUT
+           ======================================== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #0078D4;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #444444;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #555555;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #444444;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #444444;
+        }
+
+        strong {
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           PAGE HEADER
+           ======================================== */
+        .page-header {
+            background: linear-gradient(135deg, #F9F9F9 0%, #FFFFFF 100%);
+            padding: 32px 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-header-content {
+            flex: 1;
+        }
+
+        .page-header-image {
+            max-width: 280px;
+            margin-left: 24px;
+        }
+
+        .page-header-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #666666;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        /* ========================================
+           PILL TAGS
+           ======================================== */
+        .pill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-tag.secondary {
+            background-color: #FF8C42;
+        }
+
+        .pill-tag.neutral {
+            background-color: #666666;
+        }
+
+        /* ========================================
+           METADATA ROW
+           ======================================== */
+        .metadata-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 16px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888888;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .metadata-value {
+            font-size: 15px;
+            color: #333333;
+            font-weight: 500;
+        }
+
+        /* ========================================
+           TABLE OF CONTENTS / NAVIGATION
+           ======================================== */
+        .toc {
+            background-color: #F3F3F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            border-left: 4px solid #00A3A3;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #00A3A3;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #0078D4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #00A3A3;
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        /* ========================================
+           CALLOUT BOXES
+           ======================================== */
+        .callout {
+            background-color: #F9F9F9;
+            border-left: 4px solid #00A3A3;
+            padding: 20px 24px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .callout h4 {
+            font-size: 18px;
+            color: #00A3A3;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .callout ul {
+            margin-left: 20px;
+        }
+
+        .callout.warning {
+            border-left-color: #FF8C42;
+            background-color: #FFF8F3;
+        }
+
+        .callout.warning h4 {
+            color: #FF8C42;
+        }
+
+        /* ========================================
+           METRIC CARDS
+           ======================================== */
+        .metric-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .metric-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .metric-card.highlight {
+            background-color: #FFF8F3;
+            border-color: #FF8C42;
+        }
+
+        .metric-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #888888;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 4px;
+        }
+
+        .metric-card.highlight .value {
+            color: #FF8C42;
+        }
+
+        .metric-card .description {
+            font-size: 13px;
+            color: #666666;
+        }
+
+        /* ========================================
+           TABLES
+           ======================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid #E0E0E0;
+            color: #444444;
+        }
+
+        tbody tr:hover {
+            background-color: #F9F9F9;
+        }
+
+        /* ========================================
+           CODE BLOCKS
+           ======================================== */
+        .code-block {
+            background-color: #F3F3F3;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333333;
+        }
+
+        .code-block code {
+            font-family: inherit;
+        }
+
+        /* ========================================
+           DIAGRAMS (Mermaid)
+           ======================================== */
+        .diagram {
+            margin: 32px 0;
+            padding: 24px;
+            background-color: #FAFAFA;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .diagram-caption {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           IMAGES
+           ======================================== */
+        .image-block {
+            margin: 24px auto;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .image-caption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           HIGHLIGHT SPAN
+           ======================================== */
+        .highlight {
+            background-color: #FFF8E1;
+            color: #333333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           BEFORE / AFTER COMPARISON
+           ======================================== */
+        .comparison {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .comparison-card {
+            flex: 1;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .comparison-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        .comparison-card.after h4 {
+            color: #00A3A3;
+        }
+
+        .comparison-card p {
+            font-size: 14px;
+            color: #555555;
+            margin-bottom: 8px;
+        }
+
+        .comparison-card ul {
+            margin: 8px 0 0 20px;
+            font-size: 14px;
+        }
+
+        /* ========================================
+           SITE NAVIGATION
+           ======================================== */
+        .site-nav {
+            background-color: #FFFFFF;
+            border-bottom: 2px solid #E0E0E0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .site-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .site-nav-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0078D4;
+            text-decoration: none;
+            margin-right: 24px;
+        }
+
+        .site-nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .site-nav-link {
+            color: #555555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .site-nav-link:hover {
+            background-color: #F3F9FF;
+            color: #0078D4;
+        }
+
+        .site-nav-link.active {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 16px 0;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .breadcrumb a {
+            color: #0078D4;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Page Navigation */
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 48px;
+            padding: 24px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .nav-button:hover {
+            background-color: #005A9E;
+        }
+
+        .nav-button.secondary {
+            background-color: #00A3A3;
+        }
+
+        .nav-button.secondary:hover {
+            background-color: #008080;
+        }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .site-nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .site-nav-links {
+                gap: 8px;
+            }
+
+            .site-nav-link {
+                font-size: 13px;
+                padding: 5px 10px;
+            }
+
+            .page-navigation {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .page-header-image {
+                margin-left: 0;
+                margin-top: 16px;
+                max-width: 100%;
+            }
+
+            .comparison {
+                flex-direction: column;
+            }
+
+            .metric-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Site Navigation -->
+    <nav class="site-nav">
+        <div class="site-nav-container">
+            <a href="index.html" class="site-nav-title">GenAI Hackathon Use Cases</a>
+            <div class="site-nav-links">
+                <a href="index.html" class="site-nav-link">Overview</a>
+                <a href="Brand_Aware_Slide_Transformer.html" class="site-nav-link">Brand Slides</a>
+                <a href="Hyper_Personalized_Support_Copilot.html" class="site-nav-link">Support Co-pilot</a>
+                <a href="Dynamic_Policy_Compliance_Assistant.html" class="site-nav-link">Policy Assistant</a>
+                <a href="Adaptive_Learning_Coach.html" class="site-nav-link active">Learning Coach</a>
+                <a href="Adaptive_Ecommerce_Offer_Generator.html" class="site-nav-link">Offers & Copy</a>
+                <a href="Design_System_Code_Agent.html" class="site-nav-link">Design Agent</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Overview</a> ▸ Adaptive Learning Coach for Engineers
+        </div>
+        
+        <!-- ========================================
+             PAGE HEADER
+             ======================================== -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1>Adaptive Learning Coach for Engineers</h1>
+                <p class="tagline">A GenAI learning assistant that adapts its explanations, difficulty, and tools to each engineer's learning style and progress over time.</p>
+                <div class="pill-tags">
+                    <span class="pill-tag">RAG</span>
+                    <span class="pill-tag">Agents</span>
+                    <span class="pill-tag secondary">Memory / Profile</span>
+                    <span class="pill-tag">Evaluation</span>
+                    <span class="pill-tag neutral">SLM vs LLM</span>
+                </div>
+                <div class="metadata-row">
+                    <div class="metadata-item">
+                        <span class="metadata-label">Domain</span>
+                        <span class="metadata-value">Internal L&D / Training</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Target Users</span>
+                        <span class="metadata-value">Engineers, New Hires, Training Teams</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Difficulty</span>
+                        <span class="metadata-value">Intermediate</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Estimated Time</span>
+                        <span class="metadata-value">1-2 Days</span>
+                    </div>
+                </div>
+            </div>
+            <div class="page-header-image">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=300&fit=crop" alt="Engineers collaborating and learning together in modern workspace">
+            </div>
+        </div>
+
+        <!-- ========================================
+             TABLE OF CONTENTS
+             ======================================== -->
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#business-context">Business Context & Impact</a></li>
+                <li><a href="#ai-solution">AI Solution Overview</a></li>
+                <li><a href="#what-evolves">What Evolves? (Dynamic Behavior)</a></li>
+                <li><a href="#architecture">Architecture & Flow</a></li>
+                <li><a href="#hackathon-scope">Hackathon Scope & Tasks</a></li>
+                <li><a href="#data-evaluation">Data & Evaluation</a></li>
+                <li><a href="#risks">Risks & Simplifications</a></li>
+                <li><a href="#next-steps">Ownership & Next Steps</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             SECTION: BUSINESS CONTEXT & IMPACT
+             ======================================== -->
+        <div class="section" id="business-context">
+            <h2>Business Context & Impact</h2>
+            
+            <h3>Business Scenario</h3>
+            <p>Engineering teams are bombarded with new technologies—like the GenAI stack itself. People learn differently: some want quick code examples, others prefer conceptual diagrams; some skim docs, others ask lots of "why?" questions. Today, most trainings are static slides or videos, maybe a shared Q&A channel. Trainers struggle to give personalized support at scale, and learners either get bored (too basic) or lost (too advanced).</p>
+            
+            <p>An <strong>Adaptive Learning Coach</strong> sits alongside a course (like your GenAI training). Engineers can ask it questions, request examples, or get practice tasks. The coach <span class="highlight">remembers interaction patterns</span> and gradually forms a "teaching profile" for each learner (or persona), adjusting its explanations, depth, and tools accordingly. Over time, the same question from the same learner gets a better-targeted answer.</p>
+
+            <h3>Who Benefits?</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Engineers in Training</strong></td>
+                        <td>Get personalized explanations that match their learning style and current skill level</td>
+                    </tr>
+                    <tr>
+                        <td><strong>New Hires</strong></td>
+                        <td>Onboard faster to complex technology stacks with adaptive guidance</td>
+                    </tr>
+                    <tr>
+                        <td><strong>L&D / Training Teams</strong></td>
+                        <td>Scale personalized support without proportional increases in instructor time</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Engineering Managers</strong></td>
+                        <td>Track skill ramp-up and identify knowledge gaps across teams</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tech Leads</strong></td>
+                        <td>Ensure consistent understanding and reduce repeated explanations</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <h4>Business Impact</h4>
+                <ul>
+                    <li><strong>Faster ramp-up</strong> on complex topics (shorter time-to-productivity)</li>
+                    <li><strong>Fewer repeated questions</strong> to instructors on the same topics</li>
+                    <li><strong>Higher training completion</strong> and satisfaction rates</li>
+                    <li><strong>More consistent understanding</strong> across teams (gap reduction)</li>
+                </ul>
+            </div>
+
+            <div class="metric-cards">
+                <div class="metric-card">
+                    <h4>Quiz Scores</h4>
+                    <div class="value">+20%</div>
+                    <p class="description">Improvement after using the coach</p>
+                </div>
+                <div class="metric-card highlight">
+                    <h4>Repeated Questions</h4>
+                    <div class="value">-30%</div>
+                    <p class="description">Reduction on the same topic</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Completion Rate</h4>
+                    <div class="value">+15%</div>
+                    <p class="description">For self-paced training tracks</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: AI SOLUTION OVERVIEW
+             ======================================== -->
+        <div class="section" id="ai-solution">
+            <h2>AI Solution Overview</h2>
+            
+            <h3>High-Level Description</h3>
+            <p>The Learning Coach is a <strong>RAG + profile-aware assistant</strong> that:</p>
+            
+            <ol>
+                <li><strong>Uses course materials</strong> (slides, READMEs, labs, docs, example code) as its knowledge base</li>
+                <li><strong>Answers technical questions</strong> with context-aware explanations</li>
+                <li><strong>Maintains a profile</strong> for each learner (or persona) capturing:
+                    <ul>
+                        <li>Skill level per topic</li>
+                        <li>Preferred explanation style (code-first, concept-first, visual-first)</li>
+                        <li>Signs of confusion or boredom</li>
+                    </ul>
+                </li>
+                <li><strong>Runs a reflection step</strong> after each interaction that updates the learner's profile</li>
+                <li><strong>Adapts over multiple sessions:</strong>
+                    <ul>
+                        <li>Explanation depth</li>
+                        <li>Use of examples vs theory</li>
+                        <li>When to suggest practice exercises or quizzes</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Training Themes Mapping</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Training Theme</th>
+                        <th>How This Idea Exercises It</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RAG (Retrieval)</strong></td>
+                        <td>Uses Azure AI Search (or simple retriever) over course docs, labs, code examples</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agents</strong></td>
+                        <td>Question Answering Agent, Profile Updater / Reflection Agent, Quiz/Exercise Generator Agent</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Memory / Personalization</strong></td>
+                        <td>Per-learner profile stored and updated over time; injected into prompts and routing decisions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Model Trade-offs (SLM vs LLM)</strong></td>
+                        <td>SLM for tagging question difficulty/topic; LLM for rich explanations and profile summarization</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evaluation & Metrics</strong></td>
+                        <td>Simple learning metrics (quiz results, number of clarifications) tied to profile changes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================
+             SECTION: WHAT EVOLVES?
+             ======================================== -->
+        <div class="section" id="what-evolves">
+            <h2>What Evolves? (Dynamic Behavior)</h2>
+            
+            <h3>Evolving Elements</h3>
+            
+            <h4>1. Learner Profile (per user or persona)</h4>
+            <ul>
+                <li><strong>Topics seen:</strong> Tracking which topics have been covered and difficulty level</li>
+                <li><strong>Preferred format:</strong> "code-heavy", "diagram-first", "step-by-step explanation", "short summaries"</li>
+                <li><strong>Sensitivity:</strong> How often they ask follow-up "I don't get it" questions</li>
+            </ul>
+
+            <h4>2. Explanation Strategy</h4>
+            <ul>
+                <li><strong>For Profile A:</strong> Start with analogy + diagram → then code</li>
+                <li><strong>For Profile B:</strong> Jump straight to code + minimal explanation</li>
+                <li><strong>For Profile C:</strong> Slower, step-by-step, with check questions ("Does this make sense?")</li>
+            </ul>
+
+            <h4>3. Tool Routing</h4>
+            <p>When to use:</p>
+            <ul>
+                <li>Q&A on docs only</li>
+                <li>Show code snippets</li>
+                <li>Generate a small quiz</li>
+                <li>Suggest a practical exercise</li>
+            </ul>
+
+            <h3>How It Learns & Updates</h3>
+            
+            <h4>Signals Feeding Evolution</h4>
+            <ul>
+                <li><strong>Question history:</strong> Topics, frequency, "why" vs "how" questions</li>
+                <li><strong>Number of follow-ups:</strong> Per topic ("I'm still confused")</li>
+                <li><strong>Quiz results:</strong> Correct/incorrect answers</li>
+                <li><strong>Learner preferences:</strong> Explicit statements (e.g., "show me code examples first")</li>
+            </ul>
+
+            <h4>Mechanism (Reflection / Per-Session Update)</h4>
+            <p>After each interaction or session:</p>
+            <ol>
+                <li><strong>Log interaction summary:</strong> Question topic, response type, follow-ups, feedback</li>
+                <li><strong>Update profile summary:</strong> Use a small LLM or heuristic rules to update a natural-language profile summary, e.g.:</li>
+            </ol>
+            
+            <div class="code-block">
+                <pre><code>// Example profile summary
+"Learner prefers concise explanations with code examples; 
+struggles with theory-heavy explanations on RAG; 
+has mastered basics of prompts but not agents yet."</code></pre>
+            </div>
+
+            <ol start="3">
+                <li><strong>Store and reuse:</strong> Save this profile summary (per user ID/persona) and feed it into future system prompts</li>
+                <li><strong>Adjust routing rules:</strong> Optionally modify routing (e.g., "if learner prefers code, favor code examples")</li>
+            </ol>
+
+            <h3>Observable Before/After Behavior</h3>
+            <div class="comparison">
+                <div class="comparison-card">
+                    <h4>First Session (No Profile Yet)</h4>
+                    <p><strong>Question:</strong> "What is RAG?"</p>
+                    <p><strong>Answer:</strong> Generic, textbook explanation with bullet points:</p>
+                    <ul>
+                        <li>Definition of Retrieval-Augmented Generation</li>
+                        <li>General benefits and use cases</li>
+                        <li>High-level architecture overview</li>
+                    </ul>
+                    <p><em>Standard response for all learners</em></p>
+                </div>
+                <div class="comparison-card after">
+                    <h4>Later Session (Profile: Backend Engineer, Code-Focused)</h4>
+                    <p><strong>Same Question:</strong> "What is RAG?"</p>
+                    <p><strong>Adapted Answer includes:</strong></p>
+                    <ul>
+                        <li>Short definition (2 lines)</li>
+                        <li>Simple architecture sketch</li>
+                        <li>Concrete pseudo-code example with Azure Search + LLM</li>
+                        <li>Follow-up: "Want a simple demo query to try in your code?"</li>
+                    </ul>
+                    <p><em>Personalized for learner's code-first preference</em></p>
+                </div>
+            </div>
+
+            <div class="callout">
+                <h4>Key Evolution Insight</h4>
+                <p>The coach doesn't just answer questions—it <strong>learns from each interaction</strong>. By maintaining a profile that captures learning style, pace, and progress, it provides <span class="highlight">increasingly personalized guidance</span> that adapts to each engineer's unique needs, making training more effective and engaging.</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: ARCHITECTURE & FLOW
+             ======================================== -->
+        <div class="section" id="architecture">
+            <h2>Architecture & Flow</h2>
+            
+            <h3>System Modules</h3>
+            
+            <h4>Inputs</h4>
+            <ul>
+                <li><strong>User queries / chat history:</strong> Questions and conversation context</li>
+                <li><strong>Course documents:</strong>
+                    <ul>
+                        <li>Slides, READMEs, lab instructions, code samples</li>
+                        <li>Conceptual diagrams and explanations</li>
+                    </ul>
+                </li>
+                <li><strong>Learner profile data:</strong> Keyed by user ID or persona (e.g., "BackendDev", "DataScientist", "NewGraduate")</li>
+            </ul>
+
+            <h4>Core Components</h4>
+            <ol>
+                <li><strong>Profile Store:</strong> Holds a record per learner/persona with skill tags (RAG: beginner; Agents: intermediate), preferred explanation style, and short natural-language summary</li>
+                <li><strong>Question Classifier (SLM / simple rules):</strong> Determines topic (RAG, Agents, SLM vs LLM, Evaluation) and difficulty (basic vs advanced) based on keywords</li>
+                <li><strong>RAG Layer:</strong> Uses Azure AI Search or simple embedding index; retrieves relevant course content (docs, code snippets, diagram descriptions) for the topic</li>
+                <li><strong>Learning Coach / Q&A Agent (LLM):</strong> System prompt includes generic teaching style description + current learner profile summary; generates explanation tailored to the profile (format, depth, tone)</li>
+                <li><strong>Exercise / Quiz Generator (optional Agent):</strong> Given topic + profile, generates short quiz question or small coding exercise</li>
+                <li><strong>Reflection / Profile Update Agent:</strong> After interaction, summarizes what happened (topic, confusion, style used); updates learner profile summary; can run at end of session or after N interactions</li>
+            </ol>
+
+            <h4>Outputs</h4>
+            <ul>
+                <li>Tailored explanation or answer</li>
+                <li>Optional quiz / exercise</li>
+                <li>Updated learner profile in the store</li>
+            </ul>
+
+            <h3>Interaction Flow Diagram</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph TB
+    Learner[Learner Query] --> Classifier[Question Classifier<br/>SLM/Rules]
+    Classifier --> RAG[RAG Layer:<br/>Course Content]
+    
+    ProfileStore[(Profile Store:<br/>Learner Profiles)] -.Loads.-> Coach[Learning Coach<br/>Q&A Agent LLM]
+    
+    RAG --> Coach
+    Classifier -.Topic + Difficulty.-> Coach
+    
+    Coach --> Answer[Personalized<br/>Answer]
+    Answer --> Learner2[Learner<br/>Receives Answer]
+    
+    Learner2 --> Interaction[Interaction<br/>Log]
+    Interaction --> Reflection[Reflection /<br/>Profile Update Agent]
+    Reflection -.Updates.-> ProfileStore
+    
+    style Learner fill:#E3F2FD
+    style Learner2 fill:#E8F5E9
+    style ProfileStore fill:#FFF8E1
+    style Reflection fill:#FFE0B2
+                </pre>
+                <p class="diagram-caption">Figure 1: Complete interaction flow showing how learner profiles influence responses and get updated through reflection</p>
+            </div>
+
+            <h3>Profile-Centric Evolution View</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph LR
+    Profile1[Profile v1:<br/>Initial State] --> Prompt1[Prompt with<br/>Profile v1]
+    Prompt1 --> Interaction1[Interaction &<br/>Response]
+    Interaction1 --> Signals[Signals:<br/>Questions, Follow-ups,<br/>Quiz Results]
+    Signals --> Reflection[Reflection<br/>Agent]
+    Reflection --> Profile2[Profile v2:<br/>Updated]
+    Profile2 -.Next session.-> Prompt2[Prompt with<br/>Profile v2]
+    Prompt2 -.Better match.-> Interaction2[Improved<br/>Interaction]
+    
+    style Profile1 fill:#FFF8E1
+    style Profile2 fill:#C8E6C9
+    style Reflection fill:#FFE0B2
+    style Interaction1 fill:#E3F2FD
+    style Interaction2 fill:#E8F5E9
+                </pre>
+                <p class="diagram-caption">Figure 2: Profile evolution cycle showing how learner profiles improve over time based on interaction signals</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: HACKATHON SCOPE & TASKS
+             ======================================== -->
+        <div class="section" id="hackathon-scope">
+            <h2>Hackathon Scope & Tasks</h2>
+            
+            <h3>Hackathon MVP (1-2 Days)</h3>
+            <p>Keep this very manageable:</p>
+            
+            <h4>Personas (Instead of Real Identities)</h4>
+            <ul>
+                <li><strong>BackendDev:</strong> Code-first learner</li>
+                <li><strong>DataScientist:</strong> Concept + math oriented</li>
+                <li><strong>NewGrad:</strong> Needs slow, step-by-step explanations</li>
+            </ul>
+
+            <h4>Topics</h4>
+            <p>Choose 2-3 course topics:</p>
+            <ul>
+                <li>Basic RAG</li>
+                <li>Basic Agents</li>
+                <li>Evaluation concepts</li>
+            </ul>
+
+            <h4>Teams Build</h4>
+            <ul>
+                <li><strong>Single chat flow:</strong> Learner selects persona at start; asks 2-3 questions</li>
+                <li><strong>Profile object:</strong> Initial stub per persona (short description); after each question or small session, a reflection step updates this stub</li>
+                <li><strong>Demonstration:</strong> Use the profile on subsequent questions to change explanation style</li>
+            </ul>
+
+            <h3>Core Tasks for Participants</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Category</th>
+                        <th>Specific Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RAG Setup</strong></td>
+                        <td>Build simple RAG index over training docs (or a subset)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Profile Management</strong></td>
+                        <td>Create <code>profile</code> JSON blob per persona with learning preferences</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q&A Pipeline</strong></td>
+                        <td>Build pipeline that retrieves relevant chunks and calls Azure OpenAI with prompt containing profile + content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reflection Step</strong></td>
+                        <td>Implement reflection that reads interactions (question + answer + tags like "confused") and uses LLM or simple rules to update profile summary text</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Stretch Goals</h3>
+            <div class="callout warning">
+                <h4>Advanced Features (Time Permitting)</h4>
+                <ul>
+                    <li><strong>User-based profiles:</strong> Switch from persona-based to user-based profile keyed by login or session ID</li>
+                    <li><strong>Quiz generator:</strong> After explanation, offer a quiz question; store quiz result and feed it into profile (e.g., "mastered RAG basics")</li>
+                    <li><strong>Simple UI:</strong> Build chat window with profile summary display panel that updates after each session</li>
+                    <li><strong>Advanced routing:</strong> Dynamic tool selection based on learner profile (when to show code vs diagrams)</li>
+                    <li><strong>Progress tracking:</strong> Visual display of skill progression across topics</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: DATA & EVALUATION
+             ======================================== -->
+        <div class="section" id="data-evaluation">
+            <h2>Data & Evaluation</h2>
+            
+            <h3>Data Sources</h3>
+            
+            <h4>Course Content</h4>
+            <p>Use your real GenAI training materials (or sanitized version) as knowledge base:</p>
+            <ul>
+                <li>Markdown documents, slides, lab READMEs</li>
+                <li>Code snippets and examples</li>
+                <li>Conceptual diagrams and explanations</li>
+            </ul>
+            <p><em>Alternative:</em> If you can't share internal materials, use public GenAI + Azure docs or any tutorial content.</p>
+
+            <h4>Persona / Profile Data</h4>
+            <p>Initial persona definitions with simple JSON:</p>
+            <div class="code-block">
+                <pre><code>// personas.json
+{
+  "BackendDev": {
+    "role": "Backend Engineer",
+    "experience": "5 years",
+    "preferred_style": "code-first",
+    "notes": "Values concise explanations with working examples"
+  },
+  "DataScientist": {
+    "role": "Data Scientist",
+    "experience": "3 years",
+    "preferred_style": "concept-first with math",
+    "notes": "Appreciates theoretical foundations and statistical context"
+  },
+  "NewGrad": {
+    "role": "Junior Engineer",
+    "experience": "0-1 years",
+    "preferred_style": "step-by-step",
+    "notes": "Needs patient explanations and frequent check-ins"
+  }
+}</code></pre>
+            </div>
+
+            <h4>Interaction Logs (Synthetic for Hackathon)</h4>
+            <p>For testing, pre-create 2-3 "question sequences" per persona that simulate:</p>
+            <ul>
+                <li><strong>Confusion:</strong> Multiple similar questions on same topic</li>
+                <li><strong>Mastery:</strong> One question, no follow-ups</li>
+                <li><strong>Style mismatch:</strong> Questions indicating preference for different format</li>
+            </ul>
+
+            <h3>Evaluation Approach</h3>
+            
+            <h4>Functional Evaluation</h4>
+            <ul>
+                <li>For each persona, ask the same question and confirm:
+                    <ul>
+                        <li>Explanation style differences (code vs concept)</li>
+                        <li>Depth differences (short vs detailed)</li>
+                    </ul>
+                </li>
+                <li>Check that answers are grounded in course content via RAG (no hallucination)</li>
+            </ul>
+
+            <h4>Evolution Evaluation</h4>
+            <p>Run a mini-scenario:</p>
+            <ol>
+                <li>Start with default profile for a persona</li>
+                <li>Interact with the coach for 2-3 questions; run reflection</li>
+                <li>Ask again on same topic</li>
+                <li><strong>Confirm:</strong> Explanation style changed in the direction indicated by profile updates</li>
+            </ol>
+
+            <h4>Learning Metrics (Optional)</h4>
+            <ul>
+                <li>If you use quiz questions:
+                    <ul>
+                        <li>Compare pre-/post- quiz scores (synthetic) for each persona</li>
+                        <li>Use these to discuss how to evaluate such a system more rigorously</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="callout">
+                <h4>Success Criteria</h4>
+                <ul>
+                    <li>✓ Same question produces different explanations based on learner profile</li>
+                    <li>✓ Profile updates reflect interaction patterns (confusion, preferences)</li>
+                    <li>✓ Later interactions show more personalized responses than initial ones</li>
+                    <li>✓ All answers grounded in retrieved course content</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: RISKS & SIMPLIFICATIONS
+             ======================================== -->
+        <div class="section" id="risks">
+            <h2>Risks & Simplifications</h2>
+            
+            <h3>Risks & Complexity Hotspots</h3>
+            <div class="callout warning">
+                <h4>⚠️ Potential Challenges</h4>
+                <ul>
+                    <li><strong>Overly detailed profiles:</strong> Trying to model too many traits with complicated update logic</li>
+                    <li><strong>RAG complexity:</strong> Overcomplicating retrieval with large corpora</li>
+                    <li><strong>UI focus:</strong> Spending too much time on interface vs core AI logic</li>
+                    <li><strong>Analytics depth:</strong> Getting stuck on robust learning analytics rather than simple demonstration</li>
+                    <li><strong>Personalization scope:</strong> Attempting to handle too many learning dimensions at once</li>
+                </ul>
+            </div>
+
+            <h3>Planned Simplifications for Hackathon</h3>
+            <ul>
+                <li><strong>Simple personas:</strong> Use 3 fixed personas instead of real identity-based profiles</li>
+                <li><strong>Minimal profile representation:</strong> Keep profiles as 3-6 lines of natural-language summary, not complex schema</li>
+                <li><strong>Small RAG corpus:</strong> Only 2-3 docs / topics for the knowledge base</li>
+                <li><strong>Single model:</strong> Use 1 LLM model for all tasks (Q&A + reflection) if needed</li>
+                <li><strong>Clear demonstration:</strong> Focus on one clear demo: same question, different explanation before vs after profile evolution</li>
+                <li><strong>Limited interaction scope:</strong> 2-3 questions per session rather than extended conversations</li>
+            </ul>
+
+            <h3>Fit with Audience & Training</h3>
+            <div class="callout">
+                <h4>Meta-Learning Opportunity</h4>
+                <p>This use case is <strong>directly connected to your own training</strong> (meta-demo) and shows:</p>
+                <ul>
+                    <li><strong>RAG over technical docs:</strong> Practical retrieval from training materials</li>
+                    <li><strong>Profile/memory pattern:</strong> Stateful system that learns about users</li>
+                    <li><strong>Simple agentic decomposition:</strong> Q&A agent + Reflection agent working together</li>
+                    <li><strong>Relatable scenario:</strong> Everyone's experienced both good and bad explanations</li>
+                    <li><strong>Training value:</strong> Demonstrates how AI can adapt to different learning styles</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: OWNERSHIP & NEXT STEPS
+             ======================================== -->
+        <div class="section" id="next-steps">
+            <h2>Ownership & Next Steps</h2>
+            
+            <h3>Internal Ownership</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Responsibilities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Content Owner</strong></td>
+                        <td>
+                            • Select/sanitize course documents for indexing<br>
+                            • Define the 3 personas with clear characteristics<br>
+                            • Create 2-3 canonical question flows for demonstration
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tech Owner</strong></td>
+                        <td>
+                            • Prep simple RAG index over course materials<br>
+                            • Create stubs for <code>get_profile</code>, <code>update_profile</code>, <code>qa_with_profile</code><br>
+                            • Build starter pipeline with Azure OpenAI integration
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Prep Work Before Hackathon</h3>
+            <ul>
+                <li>Decide which training topics to use (recommend: RAG, Agents, Evaluation)</li>
+                <li>Prepare small corpora:
+                    <ul>
+                        <li><code>rag_basics.md</code> - Introduction to RAG concepts</li>
+                        <li><code>agents_intro.md</code> - Agent patterns and orchestration</li>
+                        <li><code>eval_basics.md</code> - Evaluation metrics and approaches</li>
+                    </ul>
+                </li>
+                <li>Write persona JSONs with initial profiles</li>
+                <li>Prepare 1-2 example "before vs after" flows to demonstrate in instructions</li>
+                <li>Deploy Azure OpenAI models (1 LLM for Q&A and reflection)</li>
+                <li>Document expected interaction patterns and success criteria</li>
+            </ul>
+
+            <h3>Post-Hackathon Potential</h3>
+            <div class="callout">
+                <h4>Future Applications</h4>
+                <ul>
+                    <li><strong>Real GenAI training assistant:</strong> Deploy for actual future cohorts of the training</li>
+                    <li><strong>Cross-training expansion:</strong> Generalize to other internal trainings (security, cloud, data engineering)</li>
+                    <li><strong>Template pattern:</strong> Use as reference for "profile-aware RAG systems" in Microsoft projects</li>
+                    <li><strong>Learning analytics:</strong> Build dashboard showing skill progression and knowledge gaps</li>
+                    <li><strong>Integration opportunities:</strong> Connect with learning management systems, skill assessments</li>
+                    <li><strong>Team-level insights:</strong> Aggregate profiles to identify common learning challenges</li>
+                </ul>
+            </div>
+
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=480&h=320&fit=crop" alt="Students learning with laptop showing adaptive educational technology">
+                <p class="image-caption">Engineers receiving personalized, adaptive guidance through AI-powered learning coach</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             PAGE NAVIGATION
+             ======================================== -->
+        <div class="page-navigation">
+            <a href="Dynamic_Policy_Compliance_Assistant.html" class="nav-button secondary">← Previous: Policy Assistant</a>
+            <a href="index.html" class="nav-button">Back to Overview</a>
+            <a href="Adaptive_Ecommerce_Offer_Generator.html" class="nav-button secondary">Next: Offers & Copy →</a>
+        </div>
+
+        <!-- ========================================
+             FOOTER
+             ======================================== -->
+        <div style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E0E0E0; color: #888888; font-size: 14px;">
+            <strong>Use Case:</strong> Adaptive Learning Coach for Engineers | <strong>Last Updated:</strong> November 2025
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         MERMAID INITIALIZATION
+         ======================================== -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+
+</body>
+</html>

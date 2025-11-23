@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand-Aware Slide / Page Transformer - GenAI Hackathon</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ========================================
+           MAIN CONTAINER & LAYOUT
+           ======================================== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333333;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #0078D4;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #444444;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #444444;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #444444;
+        }
+
+        strong {
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           PAGE HEADER
+           ======================================== */
+        .page-header {
+            background: linear-gradient(135deg, #F9F9F9 0%, #FFFFFF 100%);
+            padding: 32px 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            border: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-header-content {
+            flex: 1;
+        }
+
+        .page-header-image {
+            max-width: 280px;
+            margin-left: 24px;
+        }
+
+        .page-header-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #666666;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        /* ========================================
+           PILL TAGS
+           ======================================== */
+        .pill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-tag.secondary {
+            background-color: #FF8C42;
+        }
+
+        .pill-tag.neutral {
+            background-color: #666666;
+        }
+
+        /* ========================================
+           METADATA ROW
+           ======================================== */
+        .metadata-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 16px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888888;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .metadata-value {
+            font-size: 15px;
+            color: #333333;
+            font-weight: 500;
+        }
+
+        /* ========================================
+           TABLE OF CONTENTS / NAVIGATION
+           ======================================== */
+        .toc {
+            background-color: #F3F3F3;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            border-left: 4px solid #00A3A3;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #00A3A3;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #0078D4;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #00A3A3;
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        /* ========================================
+           CALLOUT BOXES
+           ======================================== */
+        .callout {
+            background-color: #F9F9F9;
+            border-left: 4px solid #00A3A3;
+            padding: 20px 24px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .callout h4 {
+            font-size: 18px;
+            color: #00A3A3;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .callout ul {
+            margin-left: 20px;
+        }
+
+        .callout.warning {
+            border-left-color: #FF8C42;
+            background-color: #FFF8F3;
+        }
+
+        .callout.warning h4 {
+            color: #FF8C42;
+        }
+
+        /* ========================================
+           METRIC CARDS
+           ======================================== */
+        .metric-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .metric-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .metric-card.highlight {
+            background-color: #FFF8F3;
+            border-color: #FF8C42;
+        }
+
+        .metric-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #888888;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 4px;
+        }
+
+        .metric-card.highlight .value {
+            color: #FF8C42;
+        }
+
+        .metric-card .description {
+            font-size: 13px;
+            color: #666666;
+        }
+
+        /* ========================================
+           TABLES
+           ======================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid #E0E0E0;
+            color: #444444;
+        }
+
+        tbody tr:hover {
+            background-color: #F9F9F9;
+        }
+
+        /* ========================================
+           CODE BLOCKS
+           ======================================== */
+        .code-block {
+            background-color: #F3F3F3;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 24px 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333333;
+        }
+
+        .code-block code {
+            font-family: inherit;
+        }
+
+        /* ========================================
+           DIAGRAMS (Mermaid)
+           ======================================== */
+        .diagram {
+            margin: 32px 0;
+            padding: 24px;
+            background-color: #FAFAFA;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .diagram-caption {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           IMAGES
+           ======================================== */
+        .image-block {
+            margin: 24px auto;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .image-caption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           HIGHLIGHT SPAN
+           ======================================== */
+        .highlight {
+            background-color: #FFF8E1;
+            color: #333333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           BEFORE / AFTER COMPARISON
+           ======================================== */
+        .comparison {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .comparison-card {
+            flex: 1;
+            background-color: #F9F9F9;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .comparison-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        .comparison-card.after h4 {
+            color: #00A3A3;
+        }
+
+        .comparison-card p {
+            font-size: 14px;
+            color: #555555;
+            margin: 0;
+        }
+
+        /* ========================================
+           SITE NAVIGATION
+           ======================================== */
+        .site-nav {
+            background-color: #FFFFFF;
+            border-bottom: 2px solid #E0E0E0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .site-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .site-nav-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0078D4;
+            text-decoration: none;
+            margin-right: 24px;
+        }
+
+        .site-nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .site-nav-link {
+            color: #555555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .site-nav-link:hover {
+            background-color: #F3F9FF;
+            color: #0078D4;
+        }
+
+        .site-nav-link.active {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 16px 0;
+            font-size: 14px;
+            color: #666666;
+        }
+
+        .breadcrumb a {
+            color: #0078D4;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Page Navigation */
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 48px;
+            padding: 24px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .nav-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .nav-button:hover {
+            background-color: #005A9E;
+        }
+
+        .nav-button.secondary {
+            background-color: #00A3A3;
+        }
+
+        .nav-button.secondary:hover {
+            background-color: #008080;
+        }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .site-nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .site-nav-links {
+                gap: 8px;
+            }
+
+            .site-nav-link {
+                font-size: 13px;
+                padding: 5px 10px;
+            }
+
+            .page-navigation {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .page-header-image {
+                margin-left: 0;
+                margin-top: 16px;
+                max-width: 100%;
+            }
+
+            .comparison {
+                flex-direction: column;
+            }
+
+            .metric-cards {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Site Navigation -->
+    <nav class="site-nav">
+        <div class="site-nav-container">
+            <a href="index.html" class="site-nav-title">GenAI Hackathon Use Cases</a>
+            <div class="site-nav-links">
+                <a href="index.html" class="site-nav-link">Overview</a>
+                <a href="Brand_Aware_Slide_Transformer.html" class="site-nav-link active">Brand Slides</a>
+                <a href="Hyper_Personalized_Support_Copilot.html" class="site-nav-link">Support Co-pilot</a>
+                <a href="Dynamic_Policy_Compliance_Assistant.html" class="site-nav-link">Policy Assistant</a>
+                <a href="Adaptive_Learning_Coach.html" class="site-nav-link">Learning Coach</a>
+                <a href="Adaptive_Ecommerce_Offer_Generator.html" class="site-nav-link">Offers & Copy</a>
+                <a href="Design_System_Code_Agent.html" class="site-nav-link">Design Agent</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Overview</a> ▸ Brand-Aware Slide / Page Transformer
+        </div>
+        
+        <!-- ========================================
+             PAGE HEADER
+             ======================================== -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1>Brand-Aware Slide / Page Transformer</h1>
+                <p class="tagline">Transform rough or legacy slides into clean, on-brand decks that automatically keep up with evolving corporate design and compliance guidelines.</p>
+                <div class="pill-tags">
+                    <span class="pill-tag">RAG</span>
+                    <span class="pill-tag">Multimodal</span>
+                    <span class="pill-tag">Agents</span>
+                    <span class="pill-tag secondary">Dynamic Prompts</span>
+                    <span class="pill-tag neutral">Design Tokens</span>
+                </div>
+                <div class="metadata-row">
+                    <div class="metadata-item">
+                        <span class="metadata-label">Domain</span>
+                        <span class="metadata-value">Internal Communication / Productivity</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Target Users</span>
+                        <span class="metadata-value">Consultants, Product Teams, Marketing</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Difficulty</span>
+                        <span class="metadata-value">Intermediate → Advanced</span>
+                    </div>
+                    <div class="metadata-item">
+                        <span class="metadata-label">Estimated Time</span>
+                        <span class="metadata-value">1-2 Days</span>
+                    </div>
+                </div>
+            </div>
+            <div class="page-header-image">
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop" alt="Professional presentation on laptop with clean design slides">
+            </div>
+        </div>
+
+        <!-- ========================================
+             TABLE OF CONTENTS
+             ======================================== -->
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#business-context">Business Context & Impact</a></li>
+                <li><a href="#ai-solution">AI Solution Overview</a></li>
+                <li><a href="#what-evolves">What Evolves? (Dynamic Behavior)</a></li>
+                <li><a href="#architecture">Architecture & Flow</a></li>
+                <li><a href="#hackathon-scope">Hackathon Scope & Tasks</a></li>
+                <li><a href="#data-evaluation">Data & Evaluation</a></li>
+                <li><a href="#risks">Risks & Simplifications</a></li>
+                <li><a href="#next-steps">Ownership & Next Steps</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             SECTION: BUSINESS CONTEXT & IMPACT
+             ======================================== -->
+        <div class="section" id="business-context">
+            <h2>Business Context & Impact</h2>
+            
+            <h3>Business Scenario</h3>
+            <p>Modern engineering and business teams spend a lot of time turning rough content—email summaries, Jira reports, old PPTs—into polished, on-brand presentations. Branding, tone, and compliance requirements change frequently, so old templates go out of date and individuals end up manually tweaking slides. This is especially painful in large organizations where every deck must follow strict visual identity, logo usage rules, and legal disclaimers.</p>
+            
+            <p>A <strong>brand-aware slide transformer</strong> acts like an internal "deck refactorer": you give it dense or rough slides (or just structured content), and it returns clean slides that match current branding and compliance rules. When design or policy teams update the brand guide, the system updates its behavior automatically, without every engineer having to change their prompts or templates by hand.</p>
+
+            <h3>Who Benefits?</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Consultants / Architects</strong></td>
+                        <td>Create client-facing decks faster with guaranteed brand compliance</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Product & Engineering Teams</strong></td>
+                        <td>Generate polished status updates without manual formatting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Marketing / Enablement</strong></td>
+                        <td>Produce internal playbooks that stay on-brand automatically</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Brand / Design Team</strong></td>
+                        <td>Update guidelines once and see changes propagate instantly</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Legal / Compliance</strong></td>
+                        <td>Ensure disclaimers and logo usage rules are always followed</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <h4>Business Impact</h4>
+                <ul>
+                    <li><strong>↓ 30-50%</strong> reduction in manual formatting time for presentations</li>
+                    <li><strong>↑ Brand consistency</strong> across all internal and external decks</li>
+                    <li><strong>Automatic propagation</strong> of new brand changes (colors, logos, tone, legal text) without re-training users</li>
+                    <li><strong>↓ Risk</strong> of off-brand or non-compliant slides appearing in exec/customer meetings</li>
+                </ul>
+            </div>
+
+            <div class="metric-cards">
+                <div class="metric-card">
+                    <h4>Formatting Time</h4>
+                    <div class="value">-30%</div>
+                    <p class="description">Less time spent on slide formatting</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Brand Compliance</h4>
+                    <div class="value">90%+</div>
+                    <p class="description">Slides pass brand checks on first review</p>
+                </div>
+                <div class="metric-card highlight">
+                    <h4>Guideline Rollout</h4>
+                    <div class="value">&lt;1 Week</div>
+                    <p class="description">From brand update to full deployment</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: AI SOLUTION OVERVIEW
+             ======================================== -->
+        <div class="section" id="ai-solution">
+            <h2>AI Solution Overview</h2>
+            
+            <h3>High-Level Description</h3>
+            <p>This solution is a pipeline that takes <strong>rough slide content</strong> (or an existing "old" slide) and generates a new, <strong>brand-compliant slide</strong> in HTML or PPT format. The AI system:</p>
+            
+            <ol>
+                <li><strong>Understands</strong> the input content (text, structure, optionally from images or PPT files via multimodal/vision)</li>
+                <li><strong>Plans</strong> a slide layout (title, body, chart, supporting blocks) according to best practices and brand patterns</li>
+                <li><strong>Applies</strong> brand visual identity (colors, typography, logo placement) using <span class="highlight">design tokens</span> and templates</li>
+                <li><strong>Ensures</strong> wording and tone align with the current brand voice and compliance requirements</li>
+                <li><strong>Evolves automatically</strong> when brand tokens or guidelines change (e.g., new primary color, new tone of voice, updated disclaimer)</li>
+            </ol>
+
+            <h3>Training Themes Mapping</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Training Theme</th>
+                        <th>How This Idea Exercises It</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Model Trade-offs (SLM vs LLM)</strong></td>
+                        <td>Small model for classification / content extraction, larger model for layout planning and rewriting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RAG (Retrieval)</strong></td>
+                        <td>Retrieve brand guidelines, tone of voice, logo rules, layout rules, legal snippets from indexed docs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Multimodal</strong></td>
+                        <td>Optionally parse existing slides or screenshots using vision → structured JSON (titles, bullets, tables, charts)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agents</strong></td>
+                        <td>Separate agents for content planning, layout decision, brand compliance checking, and code/HTML/PPT generation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evaluation & Metrics</strong></td>
+                        <td>Measure brand correctness, layout quality, and impact of brand-version changes on outputs</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================
+             SECTION: WHAT EVOLVES?
+             ======================================== -->
+        <div class="section" id="what-evolves">
+            <h2>What Evolves? (Dynamic Behavior)</h2>
+            
+            <h3>Evolving Elements</h3>
+            <ul>
+                <li><strong>Brand design tokens:</strong> Colors, typography, spacing, radii, etc. stored as JSON or in a PPT theme</li>
+                <li><strong>Brand voice / tone instructions:</strong> System messages and prompt snippets summarizing tone of voice, dos and don'ts</li>
+                <li><strong>Templates / layout patterns:</strong> Canonical slide layouts or HTML templates used for assembly</li>
+                <li><strong>Workflow (optional):</strong> For critical decks (e.g., exec/board), extra compliance checks or stricter layout rules</li>
+            </ul>
+
+            <h3>How It Learns & Updates</h3>
+            <p>The system monitors brand assets and automatically incorporates changes through a <span class="highlight">scheduled "brand watcher" job</span>:</p>
+            
+            <ul>
+                <li><strong>Inputs for evolution:</strong>
+                    <ul>
+                        <li>New brand guideline docs (PDF/MD/web) from design/brand team</li>
+                        <li>Updated design tokens JSON or PPTX template</li>
+                        <li>Optional feedback from reviewers (e.g., "off-brand" flags)</li>
+                    </ul>
+                </li>
+                <li><strong>Mechanism:</strong>
+                    <ul>
+                        <li>Detects updated guideline docs or token files</li>
+                        <li>Re-indexes guideline docs into Azure Search</li>
+                        <li>Regenerates CSS / token mappings used by the renderer</li>
+                        <li>Regenerates concise brand voice snippets used in prompts (using an LLM to summarize the new tone)</li>
+                        <li><strong>No manual prompt edits:</strong> prompts are composed from live guideline summaries and token values</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>Observable Before/After Behavior</h3>
+            <div class="comparison">
+                <div class="comparison-card">
+                    <h4>Before Brand v2</h4>
+                    <p><strong>Configuration:</strong> Primary color = blue; tone = formal; logo = old mark in footer</p>
+                    <p><strong>Output:</strong> Generated slide uses blue accent, formal sentences, old logo placement</p>
+                </div>
+                <div class="comparison-card after">
+                    <h4>After Brand v2</h4>
+                    <p><strong>Configuration:</strong> Primary color = teal; tone = conversational; new logo; new legal footer</p>
+                    <p><strong>Output:</strong> With <em>no code changes</em>, regenerated slide uses teal, friendlier phrasing, new logo, and updated disclaimer</p>
+                </div>
+            </div>
+
+            <div class="callout">
+                <h4>Key Evolution Insight</h4>
+                <p>The magic is that the pipeline <strong>never hardcodes</strong> brand-specific values. Instead, it always reads from the latest brand configuration files and guideline summaries. When those files change, behavior changes instantly—demonstrating a truly <span class="highlight">evolving AI system</span>.</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: ARCHITECTURE & FLOW
+             ======================================== -->
+        <div class="section" id="architecture">
+            <h2>Architecture & Flow</h2>
+            
+            <h3>System Modules</h3>
+            
+            <h4>Inputs</h4>
+            <ul>
+                <li><strong>Rough slide content:</strong> text outline, bullets, notes OR existing slide/PPT screenshot (multimodal path)</li>
+                <li><strong>Brand assets:</strong>
+                    <ul>
+                        <li>Design tokens JSON (colors, typography, spacing)</li>
+                        <li>Brand guideline docs (tone, logo usage, legal, layout principles)</li>
+                        <li>Example slide templates</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4>Core Processing Modules</h4>
+            <ol>
+                <li><strong>Content Structuring:</strong> LLM that cleans up and structures raw input into <code>slides[]</code> with <code>title</code>, <code>bullets</code>, <code>notes</code>, <code>data</code> fields</li>
+                <li><strong>Layout Planner:</strong> LLM or rule-based module that chooses a layout type per slide (e.g., title + bullets, 2-column, chart-centric) based on content</li>
+                <li><strong>Brand Knowledge Retrieval (RAG):</strong> Uses Azure AI Search to fetch relevant brand snippets: tone of voice, layout rules, logo/usage, required disclaimers</li>
+                <li><strong>Brand Compliance & Tone Rewriter:</strong> LLM rewrites text to match tone and inject any required phrases; optionally verifies content against brand guidelines</li>
+                <li><strong>Renderer (HTML/PPT Generator):</strong> Local Python code that reads design tokens JSON, applies tokens to HTML templates or PPT slide layouts, inserts content</li>
+                <li><strong>Evolution Job / Brand Watcher:</strong> Monitors token files + guideline docs; rebuilds token map, CSS, and prompt snippets when versions change</li>
+            </ol>
+
+            <h4>Outputs</h4>
+            <ul>
+                <li>Brand-compliant HTML slide(s) or PPT file ready to use</li>
+                <li>Optional: QA report listing any brand/compliance issues</li>
+            </ul>
+
+            <h3>System Flow Diagram</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph LR
+    User[User Input:<br/>Rough Content] --> Parser[Content<br/>Parser]
+    Parser --> Planner[Layout<br/>Planner]
+    Planner --> RAG[Brand RAG:<br/>Azure Search]
+    RAG --> Rewriter[Tone<br/>Rewriter]
+    Rewriter --> Renderer[HTML/PPT<br/>Renderer]
+    Renderer --> Output[Brand-Compliant<br/>Slide Output]
+    
+    BrandAssets[Brand Assets:<br/>Tokens + Guidelines] -.Monitors.-> Watcher[Brand<br/>Watcher Job]
+    Watcher -.Updates.-> RAG
+    Watcher -.Updates.-> Renderer
+    
+    style User fill:#E3F2FD
+    style Output fill:#E8F5E9
+    style BrandAssets fill:#FFF8E1
+    style Watcher fill:#FFE0B2
+                </pre>
+                <p class="diagram-caption">Figure 1: End-to-end pipeline showing content transformation and evolution feedback loop</p>
+            </div>
+
+            <h3>Agent Architecture View</h3>
+            <div class="diagram">
+                <pre class="mermaid">
+graph TB
+    Input[Rough Content] --> PlannerAgent[Planner Agent:<br/>Layout Strategy]
+    PlannerAgent --> SlideSpec[Shared State:<br/>Slide Specification]
+    
+    SlideSpec --> ComplianceAgent[Compliance Agent:<br/>Brand Checking]
+    SlideSpec --> GeneratorAgent[Generator Agent:<br/>HTML/PPT Creation]
+    
+    BrandConfig[Brand Config:<br/>Tokens + Guidelines] --> ComplianceAgent
+    BrandConfig --> GeneratorAgent
+    
+    ComplianceAgent --> Review{Compliant?}
+    Review -->|Yes| FinalOutput[Final Slide Output]
+    Review -->|No| PlannerAgent
+    
+    GeneratorAgent --> FinalOutput
+    
+    EvolutionJob[Evolution Job] -.Updates.-> BrandConfig
+    
+    style Input fill:#E3F2FD
+    style FinalOutput fill:#E8F5E9
+    style BrandConfig fill:#FFF8E1
+    style EvolutionJob fill:#FFE0B2
+                </pre>
+                <p class="diagram-caption">Figure 2: Multi-agent architecture with planner, compliance checker, and generator agents sharing brand configuration</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: HACKATHON SCOPE & TASKS
+             ======================================== -->
+        <div class="section" id="hackathon-scope">
+            <h2>Hackathon Scope & Tasks</h2>
+            
+            <h3>Hackathon MVP (1-2 Days)</h3>
+            <p>For hackathon teams, the <strong>minimal viable demonstration</strong> includes:</p>
+            
+            <ul>
+                <li><strong>Input:</strong> One slide's worth of rough content (title + bullets or a simple JSON)</li>
+                <li><strong>Output:</strong> A single HTML slide styled according to Brand v1 or Brand v2</li>
+                <li><strong>Brand assets:</strong>
+                    <ul>
+                        <li>Two small brand JSONs (v1, v2) for tokens (color, font, radius)</li>
+                        <li>Two short tone descriptions or guideline snippets (v1 formal, v2 conversational)</li>
+                    </ul>
+                </li>
+                <li><strong>Required dynamic behavior:</strong> Switching the active brand version changes the output's visual style and phrasing <strong>without modifying any hard-coded prompt text</strong> in the main pipeline</li>
+            </ul>
+
+            <h3>Core Tasks for Participants</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task Category</th>
+                        <th>Specific Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Azure OpenAI Setup</strong></td>
+                        <td>Connect to Azure OpenAI deployment for content structuring (optional) and tone/style rewriting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RAG Implementation</strong></td>
+                        <td>Implement simple RAG or config-lookup over brand guideline snippets</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Renderer Development</strong></td>
+                        <td>Build small renderer (Python → HTML) that reads design tokens from JSON</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evolution Mechanism</strong></td>
+                        <td>Implement one evolution mechanism: when brand JSON or guideline text is swapped, pipeline automatically uses the new tokens and tone</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Stretch Goals</h3>
+            <div class="callout warning">
+                <h4>Advanced Features (Time Permitting)</h4>
+                <ul>
+                    <li><strong>Multimodal parsing:</strong> Parse an actual PPT or image of a legacy slide into a structured representation</li>
+                    <li><strong>Multi-slide deck:</strong> Handle 2-3 different slide types (title slide, content slide, chart slide)</li>
+                    <li><strong>Agentization:</strong> Separate planner, compliance, and generator agents with their own prompts</li>
+                    <li><strong>Brand compliance checking:</strong> Additional LLM step to check output against guidelines and suggest/fix issues</li>
+                    <li><strong>Performance comparison:</strong> Explicitly compare SLM vs LLM for different tasks and log metrics</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: DATA & EVALUATION
+             ======================================== -->
+        <div class="section" id="data-evaluation">
+            <h2>Data & Evaluation</h2>
+            
+            <h3>Data Sources</h3>
+            
+            <h4>Brand Data (Synthetic)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Asset Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>brand_v1.json</code>, <code>brand_v2.json</code></td>
+                        <td>Primary/secondary colors, fonts (heading/body), border radius, spacing tokens</td>
+                    </tr>
+                    <tr>
+                        <td><code>brand_voice_v1.md</code>, <code>brand_voice_v2.md</code></td>
+                        <td>Short tone of voice snippets (formal vs conversational)</td>
+                    </tr>
+                    <tr>
+                        <td><code>brand_rules.md</code> (optional)</td>
+                        <td>Logo placement rules, disclaimer text, layout preferences</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Content Data</h4>
+            <ul>
+                <li><strong>Text outlines:</strong> Simple path with structured bullet points and notes</li>
+                <li><strong>Screenshots or PPT extracts:</strong> 1-2 examples for multimodal path (optional)</li>
+                <li><strong>Example scenarios:</strong> Financial Insights example + 2-3 synthetic examples</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code>// Example brand_v1.json
+{
+  "version": "1.0",
+  "colors": {
+    "primary": "#0078D4",
+    "secondary": "#666666",
+    "background": "#FFFFFF"
+  },
+  "typography": {
+    "heading": "Segoe UI Bold",
+    "body": "Segoe UI Regular"
+  },
+  "spacing": {
+    "unit": "16px",
+    "borderRadius": "4px"
+  },
+  "tone": "formal"
+}</code></pre>
+            </div>
+
+            <h3>Evaluation Approach</h3>
+            
+            <h4>Functional Evaluation</h4>
+            <ul>
+                <li>Check that generated HTML matches the input content structure (titles/bullets preserved, numbers accurate)</li>
+                <li>Check that all required brand elements appear (logo placeholder, disclaimer text, correct primary color, correct font names)</li>
+            </ul>
+
+            <h4>Evolution Evaluation</h4>
+            <ul>
+                <li><strong>Before/After comparison:</strong> Fix input content, run pipeline with Brand v1 vs Brand v2
+                    <ul>
+                        <li>Compare color codes and CSS classes: must change as tokens change</li>
+                        <li>Compare text: tone markers (e.g., presence of contractions, more friendly phrases) must change</li>
+                    </ul>
+                </li>
+                <li><strong>Style unit tests:</strong> For each brand version, assert that certain CSS variables appear, and certain phrases are present/absent</li>
+            </ul>
+
+            <h4>Engineering Evaluation</h4>
+            <ul>
+                <li>Log token usage and latency to discuss SLM for simple rewriting vs LLM for complex layout</li>
+                <li>Analyze trade-offs between model sizes and quality</li>
+            </ul>
+
+            <div class="callout">
+                <h4>Success Criteria</h4>
+                <ul>
+                    <li>✓ Same input content produces visually different outputs when brand version switches</li>
+                    <li>✓ No hardcoded brand values in pipeline code—all driven by configuration</li>
+                    <li>✓ Generated slides are readable, properly formatted, and match expected brand tokens</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: RISKS & SIMPLIFICATIONS
+             ======================================== -->
+        <div class="section" id="risks">
+            <h2>Risks & Simplifications</h2>
+            
+            <h3>Risks & Complexity Hotspots</h3>
+            <div class="callout warning">
+                <h4>⚠️ Potential Challenges</h4>
+                <ul>
+                    <li><strong>Over-engineering the front-end:</strong> Too much time on fancy HTML/CSS instead of AI logic</li>
+                    <li><strong>PPT automation complexity:</strong> python-pptx quirks and time sink vs just doing HTML</li>
+                    <li><strong>Complex multimodal parsing:</strong> Vision model integration and PPT parsing causing delays</li>
+                    <li><strong>Manual orchestration overhead:</strong> Managing multiple LLM calls and state manually in limited time</li>
+                    <li><strong>Scope creep:</strong> Attempting to build full production system instead of demonstrating core concepts</li>
+                </ul>
+            </div>
+
+            <h3>Planned Simplifications for Hackathon</h3>
+            <ul>
+                <li><strong>HTML only:</strong> Start with HTML, not PPT, with 1-2 simple layouts</li>
+                <li><strong>Small synthetic brand guides:</strong> Use a few lines each instead of huge PDFs</li>
+                <li><strong>Minimal design tokens:</strong> Small JSON with 5-10 keys (colors, fonts, radius)</li>
+                <li><strong>Simulated RAG:</strong> If Azure Search setup is heavy, simulate with in-memory lookups (simple Python dicts)</li>
+                <li><strong>Two brand versions only:</strong> Hardcode just two brand versions instead of a full history</li>
+                <li><strong>Single slide focus:</strong> Perfect one slide type before attempting multiple layouts</li>
+            </ul>
+
+            <div class="callout">
+                <h4>Fit with Audience & Training</h4>
+                <p>This use case strongly aligns with training goals:</p>
+                <ul>
+                    <li>Uses <strong>RAG</strong> for guideline retrieval</li>
+                    <li>Uses <strong>agents</strong> for modular architecture</li>
+                    <li>Demonstrates <strong>model trade-offs</strong> (SLM vs LLM comparison opportunities)</li>
+                    <li>Resonates with real internal/product scenarios (Copilot, PowerPoint, internal tooling)</li>
+                    <li>Clear story for <span class="highlight">"evolving system"</span> that's easy to explain to both technical and non-technical stakeholders</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             SECTION: OWNERSHIP & NEXT STEPS
+             ======================================== -->
+        <div class="section" id="next-steps">
+            <h2>Ownership & Next Steps</h2>
+            
+            <h3>Internal Ownership</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Responsibilities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Training Team Owner</strong></td>
+                        <td>
+                            • Prepare synthetic brand v1/v2 assets<br>
+                            • Provide 2-3 example input slides (like Financial Insights)<br>
+                            • Create documentation and setup guide
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Technical Owner</strong></td>
+                        <td>
+                            • Prepare starter repo with Azure OpenAI connection<br>
+                            • Build simple config loader for brand JSON<br>
+                            • Create skeleton pipeline (load_brand, generate_text, render_html functions)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Prep Work Before Hackathon</h3>
+            <ul>
+                <li>Deploy at least one SLM and one LLM model in Azure (e.g., gpt-4o + gpt-4o-mini or similar)</li>
+                <li>Prepare small sample brand guides and content examples</li>
+                <li>Decide on RAG approach: pre-configure Azure AI Search index for guideline snippets, or plan to simulate with in-memory lookups</li>
+                <li>Create starter repository with basic project structure and authentication scaffolding</li>
+                <li>Document expected inputs/outputs and brand token structure</li>
+            </ul>
+
+            <h3>Post-Hackathon Potential</h3>
+            <div class="callout">
+                <h4>Future Applications</h4>
+                <ul>
+                    <li><strong>Internal tool:</strong> Turn into an actual "deck refactoring" helper for real teams</li>
+                    <li><strong>Training example:</strong> Use as canonical demonstration in GenAI training repo for RAG + agents + evolving configuration</li>
+                    <li><strong>Extensibility:</strong> Expand into more general "brand-aware content transformer" for emails, microsites, documents</li>
+                    <li><strong>Product integration:</strong> Potential integration with PowerPoint or internal presentation tools</li>
+                </ul>
+            </div>
+
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=480&h=320&fit=crop" alt="Diverse team collaborating on presentation content with laptop and documents">
+                <p class="image-caption">Teams collaborating to transform rough content into polished, brand-compliant presentations</p>
+            </div>
+        </div>
+
+        <!-- ========================================
+             PAGE NAVIGATION
+             ======================================== -->
+        <div class="page-navigation">
+            <a href="Design_System_Code_Agent.html" class="nav-button secondary">← Previous: Design Agent</a>
+            <a href="index.html" class="nav-button">Back to Overview</a>
+            <a href="Hyper_Personalized_Support_Copilot.html" class="nav-button secondary">Next: Support Co-pilot →</a>
+        </div>
+
+        <!-- ========================================
+             FOOTER
+             ======================================== -->
+        <div style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E0E0E0; color: #888888; font-size: 14px;">
+            <strong>Use Case:</strong> Brand-Aware Slide / Page Transformer | <strong>Last Updated:</strong> November 2025
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         MERMAID INITIALIZATION
+         ======================================== -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+
+</body>
+</html>

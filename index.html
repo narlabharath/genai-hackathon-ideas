@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Hackathon – Use Case Overview & Design Rationale</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ========================================
+           MAIN CONTAINER & LAYOUT
+           ======================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+            color: #0078D4;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #333333;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #0078D4;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #444444;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #555555;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #444444;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #444444;
+        }
+
+        strong {
+            color: #0078D4;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           HERO / PAGE HEADER
+           ======================================== */
+        .page-header {
+            background: linear-gradient(135deg, #F9F9F9 0%, #FFFFFF 100%);
+            padding: 48px 32px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .page-header h1 {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .hero-tagline {
+            font-size: 22px;
+            color: #0078D4;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-intro {
+            font-size: 17px;
+            color: #555555;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            max-width: 900px;
+        }
+
+        /* ========================================
+           PILL TAGS
+           ======================================== */
+        .pill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill-tag {
+            display: inline-block;
+            background-color: #0078D4;
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pill-tag.secondary {
+            background-color: #FF8C42;
+        }
+
+        .pill-tag.neutral {
+            background-color: #666666;
+        }
+
+        .pill-tag.teal {
+            background-color: #00A3A3;
+        }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        /* ========================================
+           CALLOUT BOXES
+           ======================================== */
+        .callout {
+            background-color: #F9F9F9;
+            border-left: 4px solid #00A3A3;
+            padding: 20px 24px;
+            border-radius: 6px;
+            margin: 24px 0;
+        }
+
+        .callout h4 {
+            font-size: 18px;
+            color: #00A3A3;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .callout ul {
+            margin-left: 20px;
+        }
+
+        .callout.warning {
+            border-left-color: #FF8C42;
+            background-color: #FFF8F3;
+        }
+
+        .callout.warning h4 {
+            color: #FF8C42;
+        }
+
+        .callout.info {
+            border-left-color: #0078D4;
+            background-color: #F3F9FF;
+        }
+
+        .callout.info h4 {
+            color: #0078D4;
+        }
+
+        /* ========================================
+           TABLES
+           ======================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid #E0E0E0;
+            color: #444444;
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background-color: #F9F9F9;
+        }
+
+        /* ========================================
+           USE CASE GRID
+           ======================================== */
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 32px 0;
+        }
+
+        .use-case-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .use-case-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .use-case-card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .use-case-card-content {
+            padding: 20px;
+        }
+
+        .use-case-card h3 {
+            font-size: 18px;
+            color: #0078D4;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .use-case-card p {
+            font-size: 14px;
+            color: #555555;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .use-case-card .pill-tags {
+            margin-bottom: 0;
+        }
+
+        .use-case-card .pill-tag {
+            font-size: 11px;
+            padding: 4px 10px;
+        }
+
+        /* ========================================
+           PEOPLE BADGES
+           ======================================== */
+        .people-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+            padding: 20px;
+            background-color: #F9F9F9;
+            border-radius: 8px;
+        }
+
+        .person-badge {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            background-color: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+        }
+
+        .person-badge .name {
+            font-weight: 600;
+            color: #0078D4;
+            margin-bottom: 6px;
+        }
+
+        .person-badge .quote {
+            font-size: 13px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           USE CASE DETAIL SECTION
+           ======================================== */
+        .use-case-detail {
+            padding: 24px;
+            background-color: #FAFAFA;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .use-case-detail h3 {
+            margin-top: 0;
+            color: #0078D4;
+        }
+
+        .use-case-detail .label {
+            font-weight: 600;
+            color: #0078D4;
+            margin-top: 12px;
+            display: block;
+        }
+
+        .use-case-detail .fit-note {
+            margin-top: 12px;
+            padding: 12px;
+            background-color: #FFF8F3;
+            border-left: 3px solid #FF8C42;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #666666;
+            font-style: italic;
+        }
+
+        /* ========================================
+           HIGHLIGHT SPAN
+           ======================================== */
+        .highlight {
+            background-color: #FFF8E1;
+            color: #333333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           HORIZONTAL RULE
+           ======================================== */
+        hr {
+            border: none;
+            border-top: 1px solid #E0E0E0;
+            margin: 40px 0;
+        }
+
+        /* ========================================
+           SITE NAVIGATION
+           ======================================== */
+        .site-nav {
+            background-color: #FFFFFF;
+            border-bottom: 2px solid #E0E0E0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .site-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .site-nav-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0078D4;
+            text-decoration: none;
+            margin-right: 24px;
+        }
+
+        .site-nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .site-nav-link {
+            color: #555555;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .site-nav-link:hover {
+            background-color: #F3F9FF;
+            color: #0078D4;
+        }
+
+        .site-nav-link.active {
+            background-color: #0078D4;
+            color: #FFFFFF;
+        }
+
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .site-nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .site-nav-links {
+                gap: 8px;
+            }
+
+            .site-nav-link {
+                font-size: 13px;
+                padding: 5px 10px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .hero-tagline {
+                font-size: 18px;
+            }
+
+            .use-case-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .people-strip {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Site Navigation -->
+    <nav class="site-nav">
+        <div class="site-nav-container">
+            <a href="index.html" class="site-nav-title">GenAI Hackathon Use Cases</a>
+            <div class="site-nav-links">
+                <a href="index.html" class="site-nav-link active">Overview</a>
+                <a href="Brand_Aware_Slide_Transformer.html" class="site-nav-link">Brand Slides</a>
+                <a href="Hyper_Personalized_Support_Copilot.html" class="site-nav-link">Support Co-pilot</a>
+                <a href="Dynamic_Policy_Compliance_Assistant.html" class="site-nav-link">Policy Assistant</a>
+                <a href="Adaptive_Learning_Coach.html" class="site-nav-link">Learning Coach</a>
+                <a href="Adaptive_Ecommerce_Offer_Generator.html" class="site-nav-link">Offers & Copy</a>
+                <a href="Design_System_Code_Agent.html" class="site-nav-link">Design Agent</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- ========================================
+             HERO SECTION
+             ======================================== -->
+        <div class="page-header">
+            <h1>GenAI Hackathon – Use Case Overview & Design Rationale</h1>
+            <p class="hero-tagline">From deep-dive training to evolving, real-world GenAI systems on Azure.</p>
+            <p class="hero-intro">
+                Over this program, we've taken Microsoft engineers through a deep dive on modern GenAI: model fundamentals, finetuning, distillation and quantization, RAG, multimodal models, and agentic workflows. From the very first scoping call, the ask was clear: <em>"Make it technically deep and practical."</em> We were told to expect a strongly technical audience (roughly 70% very hands-on coders, 30% less advanced but still using Azure in their work), and to anchor everything in real-world scenarios, not toy demos.
+            </p>
+            <p class="hero-intro">
+                The hackathon is the capstone: a space where participants connect all of these ideas into end-to-end systems that <strong>actually evolve over time</strong>, not just static demos.
+            </p>
+            <div class="pill-tags">
+                <span class="pill-tag">Azure-Hosted Models</span>
+                <span class="pill-tag teal">Local Dev (Python / VS Code)</span>
+                <span class="pill-tag">RAG</span>
+                <span class="pill-tag secondary">Agents</span>
+                <span class="pill-tag neutral">Evaluation</span>
+            </div>
+        </div>
+
+        <!-- ========================================
+             BACKGROUND & REALITY CHECK
+             ======================================== -->
+        <div class="section">
+            <h2>Background & Reality Check</h2>
+            
+            <h3>What We Were Told Initially</h3>
+            <ul>
+                <li>The client wants a <strong>"fairly deep and technical"</strong> GenAI program, not basic intros</li>
+                <li>They expect <strong>70% of participants</strong> to be very strong in coding and GenAI usage, and ~30% to be less advanced but still familiar with Azure</li>
+                <li>The stack should be <strong>Azure-hosted models</strong>, with participants free to use <strong>local Python / VS Code</strong> or other Microsoft-friendly stacks</li>
+                <li>The program should culminate in a <strong>hackathon</strong>, not just lectures and labs</li>
+            </ul>
+
+            <h3>What We Actually Observed After Module 1–2</h3>
+            <p>Skill levels are <strong>more heterogeneous</strong> than the initial description:</p>
+            <ul>
+                <li>Some participants are already comfortable with Azure OpenAI and model internals</li>
+                <li>Some are still figuring out <strong>how to wire models into VS Code</strong> and deploy simple apps</li>
+            </ul>
+            <p>Interest levels:</p>
+            <ul>
+                <li>A strong group wanting <strong>architectural depth</strong>: tradeoffs, cost/latency/quality, scaling patterns</li>
+                <li>Another group wanting <strong>hands-on clarity</strong>: "How do I actually build this workflow end-to-end?"</li>
+            </ul>
+
+            <div class="callout info">
+                <h4>How We Responded</h4>
+                <p>Keep the hackathon <strong>technically rich</strong>, but choose use cases where:</p>
+                <ul>
+                    <li>Each team can build a <strong>thin but meaningful slice</strong> in 1–2 days</li>
+                    <li>There is clear room for <strong>stretch depth</strong> (agents, evaluation, bandit-like evolution, etc.)</li>
+                    <li>The same scenario can support both "minimum working demo" and "advanced extensions"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             VOICES FROM PLANNING
+             ======================================== -->
+        <div class="section">
+            <h2>Voices from the Internal Planning Discussion</h2>
+            
+            <div class="people-strip">
+                <div class="person-badge">
+                    <div class="name">Soma</div>
+                    <div class="quote">Emphasized the program should be deep and technical, with mostly strong engineers but some less advanced in coding.</div>
+                </div>
+                <div class="person-badge">
+                    <div class="name">Murthy</div>
+                    <div class="quote">Pushed for going under the hood of LLMs with project patterns comparing classical ML vs BERT vs distilled models, plus agentic patterns like policy-watchers.</div>
+                </div>
+                <div class="person-badge">
+                    <div class="name">Siddharth</div>
+                    <div class="quote">Grounded modules in concrete tasks like quantization/distillation with sentiment analysis and multi-source contradiction detection.</div>
+                </div>
+                <div class="person-badge">
+                    <div class="name">Bharath</div>
+                    <div class="quote">Argued for agentic, end-to-end systems like hotel concierge/CRM apps built "agentic-first" with systems that evolve—not just static workflows.</div>
+                </div>
+                <div class="person-badge">
+                    <div class="name">Venkatesh</div>
+                    <div class="quote">Anchored hackathon ownership and feasibility: teams need a well-defined business problem and solution approach, not necessarily a fully built product.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             HACKATHON DESIGN PRINCIPLES
+             ======================================== -->
+        <div class="section">
+            <h2>Our Hackathon Design Takeaways</h2>
+            
+            <div class="callout">
+                <h4>Hackathon Design Principles</h4>
+                <ul>
+                    <li><strong>Scenario-first:</strong> Not "play with APIs", but solve a clear business problem</li>
+                    <li><strong>Exercise the full stack:</strong> Azure models, local Python/VS Code, RAG, multimodal, agentic orchestration where relevant, evaluation and trade-offs (SLM vs LLM, cost vs quality vs latency)</li>
+                    <li><strong>Showcase evolving systems:</strong> Prompts, retrieval strategies, tool routing, or design tokens <span class="highlight">change over time</span> based on new data, docs, or feedback</li>
+                    <li><strong>Layered depth:</strong> Baseline teams can complete in 1–2 days; advanced teams can go deeper with agents, bandits, fine-tuning, and richer evaluation</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             PHILOSOPHY FOR CHOOSING USE CASES
+             ======================================== -->
+        <div class="section">
+            <h2>How We Picked These Six Use Cases</h2>
+            
+            <p>Every use case was chosen with deliberate design principles to ensure technical depth, practical relevance, and alignment with training modules:</p>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0;">
+                <span class="pill-tag">Realistic</span>
+                <span class="pill-tag">Evolving</span>
+                <span class="pill-tag secondary">Breadth</span>
+                <span class="pill-tag neutral">Module-Aligned</span>
+            </div>
+
+            <h3>Key Design Principles</h3>
+            
+            <h4>1. Realistic Enterprise Scenarios</h4>
+            <p>Every use case should feel like something an Azure / Microsoft team might actually build: support co-pilots, policy assistants, training coaches, CRM systems, design-system tooling.</p>
+
+            <h4>2. Evolving Core AI Behavior</h4>
+            <p>We <strong>avoid</strong> examples where evolution is just "change a row in a DB". Instead, each use case has a clear answer to: <em>What actually evolves in the AI system?</em></p>
+            <ul>
+                <li>Prompts, profiles, retrieval configs, workflows, templates, design tokens, etc.</li>
+            </ul>
+
+            <h4>3. Breadth Over One Vertical</h4>
+            <p>Rather than going very deep into just one "branding" idea, we intentionally span:</p>
+            <ul>
+                <li>Communication/productivity</li>
+                <li>Support/CX</li>
+                <li>Compliance/governance</li>
+                <li>Learning/enablement</li>
+                <li>E-commerce/CRM</li>
+                <li>Developer productivity and design systems</li>
+            </ul>
+
+            <h4>4. Ties Back to Training Modules</h4>
+            <p>Each use case is a <strong>playground</strong> for:</p>
+            <ul>
+                <li>Finetuning / distillation / quantization (e.g., support or classification sub-tasks)</li>
+                <li>RAG (policies, docs, design guides, course content)</li>
+                <li>Multimodal (slides, screenshots, documents)</li>
+                <li>Agents (planners, critics, watchers)</li>
+            </ul>
+        </div>
+
+        <!-- ========================================
+             CONNECTING TO TRAINING SETUP
+             ======================================== -->
+        <div class="section">
+            <h2>Connecting to the Training Setup</h2>
+            
+            <p>Each use case is a way to <em>rehearse</em> module concepts in a realistic system. Here's how the training modules map to hackathon themes:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Module</th>
+                        <th>Key Ideas</th>
+                        <th>How Hackathon Use Cases Exercise Them</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Module 1</strong><br>Model & Evaluation Fundamentals</td>
+                        <td>SLM vs LLM, metrics, latency/cost trade-offs</td>
+                        <td>Support Co-pilot (SLM classifier + LLM responder), E-commerce offers (bandit-like template tuning), Policy Assistant (risk classifier + LLM synthesis)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Module 2</strong><br>Finetuning, Distillation, Quantization</td>
+                        <td>Optionally fine-tune classifiers or small task models; compare footprints</td>
+                        <td>Support ticket intent / policy classification, offensive email detection extension, segment classification</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Module 3</strong><br>RAG</td>
+                        <td>Indexing docs, retrieval strategies, chunking, citation</td>
+                        <td>Brand-Aware Slide Transformer (brand guides), Policy Assistant (policies), Learning Coach (course content), Design System Agent (tokens + guidelines)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Module 4</strong><br>Multimodal</td>
+                        <td>Images, PDFs, PPT, OCR, cross-modal retrieval</td>
+                        <td>Slide Transformer (existing slides/screenshots), contradiction detection extensions, graph/diagram understanding if teams go there</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Module 5</strong><br>Agents</td>
+                        <td>Task decomposition, tool calls, critic/repair loops, watcher jobs</td>
+                        <td>All "evolution" patterns – planners, critics, watchers, profile updaters across all use cases</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Module 6</strong><br>Hackathon</td>
+                        <td>Putting it all together with real constraints (Azure + local dev)</td>
+                        <td>These six use cases are the concrete canvases for end-to-end implementation</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========================================
+             USE CASE GRID
+             ======================================== -->
+        <div class="section">
+            <h2>Six Use Cases at a Glance</h2>
+            
+            <div class="use-case-grid">
+                <!-- Card 1 -->
+                <div class="use-case-card" onclick="window.location.href='Brand_Aware_Slide_Transformer.html'">
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop" alt="Professional presentation and branding" class="use-case-card-image">
+                    <div class="use-case-card-content">
+                        <h3>Brand-Aware Slide / Page Transformer</h3>
+                        <p>Transform rough decks into polished, brand-consistent slides that automatically track evolving design and compliance guidelines.</p>
+                        <div class="pill-tags">
+                            <span class="pill-tag">Productivity</span>
+                            <span class="pill-tag">RAG</span>
+                            <span class="pill-tag teal">Multimodal</span>
+                            <span class="pill-tag secondary">Agents</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="use-case-card" onclick="window.location.href='Hyper_Personalized_Support_Copilot.html'">
+                    <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&h=300&fit=crop" alt="Customer support and service" class="use-case-card-image">
+                    <div class="use-case-card-content">
+                        <h3>Hyper-Personalized Support Co-pilot</h3>
+                        <p>A segment-aware support assistant that adapts tone, actions, and escalation behavior over time, based on ticket outcomes.</p>
+                        <div class="pill-tags">
+                            <span class="pill-tag">Customer Support</span>
+                            <span class="pill-tag">RAG</span>
+                            <span class="pill-tag secondary">Prompt Evolution</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="use-case-card" onclick="window.location.href='Dynamic_Policy_Compliance_Assistant.html'">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=300&fit=crop" alt="Policy documents and compliance" class="use-case-card-image">
+                    <div class="use-case-card-content">
+                        <h3>Dynamic Policy & Compliance Assistant</h3>
+                        <p>An internal "Can I do X?" assistant whose retrieval and guardrails evolve as HR, security, and legal policies change.</p>
+                        <div class="pill-tags">
+                            <span class="pill-tag">Compliance</span>
+                            <span class="pill-tag">RAG</span>
+                            <span class="pill-tag neutral">Guardrails</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="use-case-card" onclick="window.location.href='Adaptive_Learning_Coach.html'">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=300&fit=crop" alt="Engineers learning and training" class="use-case-card-image">
+                    <div class="use-case-card-content">
+                        <h3>Adaptive Learning Coach for Engineers</h3>
+                        <p>A training sidekick that tailors explanations and practice tasks to each learner's style and evolves their profile over time.</p>
+                        <div class="pill-tags">
+                            <span class="pill-tag">L&D</span>
+                            <span class="pill-tag">RAG</span>
+                            <span class="pill-tag teal">Profile / Memory</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="use-case-card" onclick="window.location.href='Adaptive_Ecommerce_Offer_Generator.html'">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop" alt="E-commerce and marketing analytics" class="use-case-card-image">
+                    <div class="use-case-card-content">
+                        <h3>Adaptive E-commerce / CRM Offer & Copy Generator</h3>
+                        <p>A segment-aware offer generator whose copy and product selection strategies are continuously tuned from engagement signals.</p>
+                        <div class="pill-tags">
+                            <span class="pill-tag">Growth</span>
+                            <span class="pill-tag">Recsys</span>
+                            <span class="pill-tag secondary">Bandit / Evolution</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="use-case-card" onclick="window.location.href='Design_System_Code_Agent.html'">
+                    <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=400&h=300&fit=crop" alt="Design system and UI components" class="use-case-card-image">
+                    <div class="use-case-card-content">
+                        <h3>Design-System Code Agent (Tokens → Components)</h3>
+                        <p>A design-system-aware coding agent that generates and updates UI components as design tokens and guidelines evolve.</p>
+                        <div class="pill-tags">
+                            <span class="pill-tag">Dev Productivity</span>
+                            <span class="pill-tag">Codegen</span>
+                            <span class="pill-tag neutral">Design Tokens</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             USE CASE DETAILS
+             ======================================== -->
+        <div class="section">
+            <h2>Use Cases – Deeper View</h2>
+
+            <!-- Use Case 1 -->
+            <div class="use-case-detail">
+                <h3>1. Brand-Aware Slide / Page Transformer</h3>
+                
+                <span class="label">Business Lens:</span>
+                <p>Reduce time teams spend manually reformatting decks and ensure consistent branding and compliance, even as brand guidelines change.</p>
+                
+                <span class="label">What Evolves:</span>
+                <p>Design tokens, tone-of-voice snippets, layout templates and prompts, retrieved brand guideline sections.</p>
+                
+                <span class="label">Technical Themes:</span>
+                <p>RAG over brand docs, multimodal slide parsing, agentic planning (content vs layout vs brand checks), HTML/PPT generation.</p>
+                
+                <div class="fit-note">
+                    <strong>Why this fits:</strong> Familiar to everyone who builds slides, easy to demo before/after brand changes, touches RAG, multimodal, agents, and evaluation.
+                </div>
+            </div>
+
+            <!-- Use Case 2 -->
+            <div class="use-case-detail">
+                <h3>2. Hyper-Personalized Support Co-pilot</h3>
+                
+                <span class="label">Business Lens:</span>
+                <p>Improve support quality and consistency across high-value, standard, and at-risk customers while respecting policy and cost constraints.</p>
+                
+                <span class="label">What Evolves:</span>
+                <p>Segment-specific system prompts and playbooks, response strategies, routing/model choice based on outcomes and CSAT.</p>
+                
+                <span class="label">Technical Themes:</span>
+                <p>Segment-aware RAG, SLM vs LLM routing, prompt evolution based on ticket logs, simple metrics and bandit-like tuning.</p>
+                
+                <div class="fit-note">
+                    <strong>Why this fits:</strong> Classic enterprise use case; great playground for segmentation, outcome-driven evolution, and careful evaluation.
+                </div>
+            </div>
+
+            <!-- Use Case 3 -->
+            <div class="use-case-detail">
+                <h3>3. Dynamic Policy & Compliance Assistant</h3>
+                
+                <span class="label">Business Lens:</span>
+                <p>Make it easy for employees to get clear, up-to-date policy answers with citations, reducing compliance risk and HR/InfoSec load.</p>
+                
+                <span class="label">What Evolves:</span>
+                <p>Retrieval configuration (indexes, filters, top-k), policy summaries and guardrail prompts as docs and versions change.</p>
+                
+                <span class="label">Technical Themes:</span>
+                <p>RAG, dynamic retrieval, version-aware indexing, risk classification and guardrail design, end-to-end evaluation on policy Q&A.</p>
+                
+                <div class="fit-note">
+                    <strong>Why this fits:</strong> Directly aligned with real internal patterns (policy bots, security assistants), and showcases "dynamic RAG" rather than static retrieval.
+                </div>
+            </div>
+
+            <!-- Use Case 4 -->
+            <div class="use-case-detail">
+                <h3>4. Adaptive Learning Coach for Engineers</h3>
+                
+                <span class="label">Business Lens:</span>
+                <p>Help engineers ramp up faster on GenAI (and other topics) with explanations and exercises tuned to their learning style.</p>
+                
+                <span class="label">What Evolves:</span>
+                <p>Per-learner (or persona) profiles, explanation strategies, and suggested practice content based on interactions and quiz results.</p>
+                
+                <span class="label">Technical Themes:</span>
+                <p>RAG over course materials, profile/memory patterns, reflection agents that update profiles, "before vs after" explanation behavior.</p>
+                
+                <div class="fit-note">
+                    <strong>Why this fits:</strong> Meta-demo for your own training, connects content to practice, and introduces memory/personalization in a controlled way.
+                </div>
+            </div>
+
+            <!-- Use Case 5 -->
+            <div class="use-case-detail">
+                <h3>5. Adaptive E-commerce / CRM Offer & Copy Generator</h3>
+                
+                <span class="label">Business Lens:</span>
+                <p>Boost engagement by generating offers and copy that truly match segment behavior, and automatically refine strategies over time.</p>
+                
+                <span class="label">What Evolves:</span>
+                <p>Segment-specific templates, tone and framing, product retrieval biases, template selection policies based on engagement.</p>
+                
+                <span class="label">Technical Themes:</span>
+                <p>Simple recommender + LLM copygen, bandit-style template tuning, simulated CTR/conv evaluation, SLM vs LLM trade-offs.</p>
+                
+                <div class="fit-note">
+                    <strong>Why this fits:</strong> Bridges GenAI with growth/recsys thinking; good example of how prompts and retrieval policies evolve using live metrics.
+                </div>
+            </div>
+
+            <!-- Use Case 6 -->
+            <div class="use-case-detail">
+                <h3>6. Design-System Code Agent</h3>
+                
+                <span class="label">Business Lens:</span>
+                <p>Reduce manual churn during design system updates and ensure UI components stay on-brand and accessible.</p>
+                
+                <span class="label">What Evolves:</span>
+                <p>Design token values, guideline summaries, few-shot code examples; the agent's behavior updates when tokens/guides change.</p>
+                
+                <span class="label">Technical Themes:</span>
+                <p>RAG over tokens + design docs, codegen for React/HTML, watcher jobs that refresh prompts/examples, basic code evaluation.</p>
+                
+                <div class="fit-note">
+                    <strong>Why this fits:</strong> Concrete, dev-centric scenario that shows LLMs working with structured design data and evolving as the design system changes.
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+             CLOSING SECTION
+             ======================================== -->
+        <hr>
+
+        <div class="section">
+            <h2>How to Read This Document</h2>
+            
+            <p>This page is the <strong>landing view</strong> for the hackathon:</p>
+            <ul>
+                <li>It sets the context and design philosophy</li>
+                <li>It gives a <strong>thumbnail view</strong> of all six use cases</li>
+            </ul>
+
+            <p>Each use case has its own <strong>detailed HTML</strong> with:</p>
+            <ul>
+                <li>Business story</li>
+                <li>Architecture & agentic flow diagrams</li>
+                <li>Data & evaluation plan</li>
+                <li>Risks & simplifications</li>
+            </ul>
+
+            <p>Internal stakeholders can:</p>
+            <ul>
+                <li>Skim the grid to see breadth</li>
+                <li>Dive into individual pages to evaluate feasibility and alignment</li>
+                <li>Use this as a reference when assigning teams and preparing starter code</li>
+            </ul>
+
+            <div class="callout info">
+                <h4>Quick Links to Individual Use Cases</h4>
+                <ul style="margin-left: 0; list-style: none;">
+                    <li>→ <a href="Brand_Aware_Slide_Transformer.html" style="color: #0078D4; font-weight: 600;">Brand-Aware Slide Transformer</a></li>
+                    <li>→ <a href="Hyper_Personalized_Support_Copilot.html" style="color: #0078D4; font-weight: 600;">Hyper-Personalized Support Co-pilot</a></li>
+                    <li>→ <a href="Dynamic_Policy_Compliance_Assistant.html" style="color: #0078D4; font-weight: 600;">Dynamic Policy & Compliance Assistant</a></li>
+                    <li>→ <a href="Adaptive_Learning_Coach.html" style="color: #0078D4; font-weight: 600;">Adaptive Learning Coach</a></li>
+                    <li>→ <a href="Adaptive_Ecommerce_Offer_Generator.html" style="color: #0078D4; font-weight: 600;">Adaptive E-commerce Offer Generator</a></li>
+                    <li>→ <a href="Design_System_Code_Agent.html" style="color: #0078D4; font-weight: 600;">Design-System Code Agent</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================
+             FOOTER
+             ======================================== -->
+        <div style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid #E0E0E0; color: #888888; font-size: 14px;">
+            <strong>GenAI Hackathon</strong> – Use Case Overview & Design Rationale | <strong>Microsoft Training Program</strong> | November 2025
+        </div>
+
+    </div>
+</body>
+</html>
